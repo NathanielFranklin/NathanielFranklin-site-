@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nathaniel Franklin — Art · Stays · Prairie Punk Gallery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Bebas+Neue&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,500;1,8..60,300;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bone:#F2EDE4;--cream:#EDE6D8;--parchment:#E5DDD0;
+  --dark:#1C1714;--darker:#110E0C;
+  --rust:#8B3A1A;--rust-lt:#B04A22;--rust-pale:#C4724A;
+  --mid:#7A6E62;--dust:#A89880;--line:#D4CAB8;
+}
+html{scroll-behavior:smooth;}
+body{background:var(--bone);color:var(--dark);font-family:'Source Serif 4',Georgia,serif;overflow-x:hidden;cursor:none;}
+.cursor{position:fixed;width:6px;height:6px;background:var(--rust);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);}
+.cursor-ring{position:fixed;width:28px;height:28px;border:1px solid var(--rust);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);opacity:.4;transition:left .1s,top .1s;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;justify-content:space-between;align-items:center;padding:24px 56px;background:linear-gradient(to bottom,rgba(17,14,12,.75) 0%,transparent 100%);}
+.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:4px;color:var(--bone);text-decoration:none;opacity:0;animation:fadeUp .8s .2s forwards;}
+.nav-links{display:flex;gap:36px;list-style:none;opacity:0;animation:fadeUp .8s .4s forwards;}
+.nav-links a{font-family:'Cormorant Garamond',serif;font-size:12px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(242,237,228,.8);text-decoration:none;transition:color .3s;cursor:none;}
+.nav-links a:hover{color:var(--bone);}
+.nav-buy{background:var(--rust);padding:10px 22px;color:var(--bone)!important;}
+.nav-buy:hover{background:var(--rust-lt)!important;}
+
+/* HERO */
+.hero{height:100vh;min-height:700px;display:grid;grid-template-columns:50% 50%;overflow:hidden;}
+.hero-left{display:flex;flex-direction:column;justify-content:flex-end;padding:140px 64px 90px;background:var(--darker);position:relative;z-index:2;}
+.hero-eyebrow{font-family:'Cormorant Garamond',serif;font-size:11px;letter-spacing:5px;text-transform:uppercase;color:var(--rust-pale);margin-bottom:16px;opacity:0;animation:fadeUp .9s .5s forwards;}
+.hero-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(64px,7vw,108px);line-height:.9;letter-spacing:2px;color:var(--bone);margin-bottom:20px;opacity:0;animation:fadeUp .9s .7s forwards;}
+.hero-title span{display:block;color:var(--rust-pale);}
+.hero-rule{width:48px;height:1px;background:var(--rust);margin-bottom:22px;opacity:0;animation:expandLine .8s .95s forwards;}
+.hero-tagline{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:300;font-style:italic;color:rgba(242,237,228,.55);line-height:1.65;max-width:380px;margin-bottom:40px;opacity:0;animation:fadeUp .9s 1.1s forwards;}
+.hero-price-tag{font-family:'Bebas Neue',sans-serif;font-size:14px;letter-spacing:3px;color:var(--rust-pale);margin-bottom:28px;opacity:0;animation:fadeUp .9s 1.2s forwards;}
+.hero-ctas{display:flex;gap:20px;align-items:center;flex-wrap:wrap;opacity:0;animation:fadeUp .9s 1.3s forwards;}
+.btn-solid{font-family:'Cormorant Garamond',serif;font-size:11px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--bone);background:var(--rust);padding:16px 36px;text-decoration:none;display:inline-block;transition:background .3s,transform .2s;cursor:none;}
+.btn-solid:hover{background:var(--rust-lt);transform:translateY(-2px);}
+.btn-outline-light{font-family:'Cormorant Garamond',serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:rgba(242,237,228,.55);text-decoration:none;display:inline-flex;align-items:center;gap:10px;transition:color .3s,gap .3s;cursor:none;}
+.btn-outline-light:hover{color:var(--bone);gap:16px;}
+.btn-outline-light::after{content:'→';font-size:14px;}
+.hero-right{position:relative;overflow:hidden;background:#1a0e08;}
+.hero-right img{width:100%;height:100%;object-fit:cover;opacity:.9;}
+.hero-right-overlay{position:absolute;inset:0;background:linear-gradient(to right,rgba(17,14,12,.4) 0%,transparent 40%);}
+.hero-badge{position:absolute;top:40px;right:40px;background:var(--rust);padding:12px 20px;text-align:center;z-index:3;}
+.hero-badge-price{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:2px;color:var(--bone);display:block;line-height:1;}
+.hero-badge-label{font-family:'Cormorant Garamond',serif;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:rgba(242,237,228,.7);}
+
+/* MANIFESTO BAND */
+.manifesto{background:var(--rust);padding:52px 72px;display:flex;justify-content:space-between;align-items:center;gap:40px;}
+.manifesto-quote{font-family:'Playfair Display',serif;font-size:clamp(17px,1.8vw,23px);font-style:italic;color:var(--bone);line-height:1.55;max-width:700px;}
+.manifesto-quote em{font-style:normal;font-weight:700;}
+.manifesto-byline{text-align:right;flex-shrink:0;}
+.manifesto-name{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:2px;color:var(--bone);}
+.manifesto-loc{font-family:'Cormorant Garamond',serif;font-size:12px;letter-spacing:2px;color:rgba(242,237,228,.6);font-style:italic;}
+
+/* SECTION COMMON */
+.sec-head{margin-bottom:64px;padding-bottom:28px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-end;gap:40px;}
+.sec-eye{font-family:'Cormorant Garamond',serif;font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--rust);margin-bottom:10px;}
+.sec-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(40px,4.5vw,62px);letter-spacing:1px;color:var(--dark);line-height:.95;}
+.sec-desc{font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:300;font-style:italic;color:var(--mid);line-height:1.65;max-width:420px;text-align:right;}
+
+/* FEATURED / SHOP */
+.shop-sec{padding:100px 72px;max-width:1500px;margin:0 auto;}
+
+/* FEATURED PIECE */
+.featured{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-bottom:80px;background:var(--darker);}
+.featured-img{position:relative;overflow:hidden;min-height:480px;}
+.featured-img img{width:100%;height:100%;object-fit:contain;display:block;transition:transform .7s ease;}
+.featured:hover .featured-img img{transform:scale(1.03);}
+.featured-info{padding:64px 56px;display:flex;flex-direction:column;justify-content:center;}
+.featured-badge{display:inline-block;font-family:'Cormorant Garamond',serif;font-size:9px;letter-spacing:3px;text-transform:uppercase;background:var(--rust);color:var(--bone);padding:5px 14px;margin-bottom:24px;}
+.featured-series{font-family:'Cormorant Garamond',serif;font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--dust);margin-bottom:12px;}
+.featured-title{font-family:'Bebas Neue',sans-serif;font-size:52px;letter-spacing:1px;color:var(--bone);line-height:1;margin-bottom:16px;}
+.featured-dims{font-family:'Cormorant Garamond',serif;font-size:13px;letter-spacing:1px;color:var(--dust);margin-bottom:20px;}
+.featured-desc{font-family:'Source Serif 4',serif;font-size:15px;font-weight:300;color:rgba(242,237,228,.65);line-height:1.75;margin-bottom:32px;}
+.featured-price{font-family:'Bebas Neue',sans-serif;font-size:44px;letter-spacing:2px;color:var(--rust-pale);margin-bottom:8px;}
+.featured-print-note{font-family:'Cormorant Garamond',serif;font-size:12px;font-style:italic;color:var(--dust);margin-bottom:32px;}
+.featured-actions{display:flex;flex-direction:column;gap:12px;}
+.btn-buy{font-family:'Cormorant Garamond',serif;font-size:11px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--bone);background:var(--rust);padding:18px 40px;text-decoration:none;display:inline-block;transition:background .3s,transform .2s;cursor:none;text-align:center;border:none;}
+.btn-buy:hover{background:var(--rust-lt);transform:translateY(-2px);}
+.btn-inquiry{font-family:'Cormorant Garamond',serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--dust);text-decoration:none;text-align:center;padding:14px;border:1px solid rgba(255,255,255,.1);transition:color .3s,border-color .3s;cursor:none;}
+.btn-inquiry:hover{color:var(--bone);border-color:rgba(255,255,255,.3);}
+
+/* ART GRID */
+.series-label{font-family:'Bebas Neue',sans-serif;font-size:13px;letter-spacing:4px;color:var(--mid);margin-bottom:24px;padding-bottom:10px;border-bottom:1px solid var(--line);}
+.art-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-bottom:64px;}
+.art-grid-2{grid-template-columns:repeat(2,1fr);}
+.art-grid-4{grid-template-columns:repeat(4,1fr);}
+.art-card{position:relative;overflow:hidden;cursor:none;background:var(--darker);aspect-ratio:1;}
+.art-card-tall{aspect-ratio:.7;}
+.art-card img{width:100%;height:100%;object-fit:contain;transition:transform .6s ease;display:block;padding:12px;}
+.art-card:hover img{transform:scale(1.05);}
+.art-card-overlay{position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.85) 0%,transparent 55%);opacity:0;transition:opacity .4s;display:flex;flex-direction:column;justify-content:flex-end;padding:28px 24px;}
+.art-card:hover .art-card-overlay{opacity:1;}
+.art-card-series{font-family:'Cormorant Garamond',serif;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--rust-pale);margin-bottom:6px;}
+.art-card-name{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:1px;color:#fff;margin-bottom:4px;line-height:1.1;}
+.art-card-dims{font-family:'Cormorant Garamond',serif;font-size:11px;color:rgba(255,255,255,.5);margin-bottom:12px;}
+.art-card-price{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:1px;color:var(--rust-pale);margin-bottom:14px;}
+.art-card-btn{font-family:'Cormorant Garamond',serif;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--bone);background:var(--rust);padding:10px 20px;text-decoration:none;display:inline-block;cursor:none;transition:background .3s;}
+.art-card-btn:hover{background:var(--rust-lt);}
+
+/* PRINTS */
+.prints-sec{background:var(--cream);padding:100px 72px;}
+.prints-inner{max-width:1500px;margin:0 auto;}
+.prints-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:64px;}
+.print-card{background:var(--bone);cursor:none;transition:transform .3s,box-shadow .3s;}
+.print-card:hover{transform:translateY(-6px);box-shadow:0 20px 60px rgba(28,23,20,.12);}
+.print-img{width:100%;aspect-ratio:1;overflow:hidden;background:var(--cream);}
+.print-img img{width:100%;height:100%;object-fit:contain;transition:transform .5s;padding:8px;}
+.print-card:hover .print-img img{transform:scale(1.03);}
+.print-info{padding:20px 18px;}
+.print-series{font-family:'Cormorant Garamond',serif;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--dust);margin-bottom:6px;}
+.print-name{font-family:'Playfair Display',serif;font-size:15px;font-weight:700;color:var(--dark);margin-bottom:4px;line-height:1.25;}
+.print-sub{font-family:'Source Serif 4',serif;font-size:12px;font-weight:300;color:var(--mid);margin-bottom:14px;line-height:1.5;}
+.print-footer{display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid var(--line);}
+.print-price{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:1px;color:var(--rust);}
+.print-buy{font-family:'Cormorant Garamond',serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--rust);text-decoration:none;display:flex;align-items:center;gap:6px;transition:gap .3s;cursor:none;}
+.print-buy:hover{gap:10px;}
+.print-buy::after{content:'→';}
+
+/* COMMISSION */
+.commission-sec{background:var(--darker);padding:100px 72px;}
+.commission-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;}
+.commission-left .sec-title{color:var(--bone);}
+.commission-left .sec-eye{color:var(--rust-pale);}
+.commission-body{font-family:'Source Serif 4',serif;font-size:16px;font-weight:300;color:rgba(242,237,228,.6);line-height:1.8;margin-bottom:28px;}
+.commission-tiers{display:flex;flex-direction:column;gap:12px;margin-bottom:40px;}
+.tier{border:1px solid rgba(255,255,255,.08);padding:20px 24px;}
+.tier-name{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:2px;color:var(--bone);}
+.tier-range{font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--rust-pale);}
+.tier-desc{font-family:'Cormorant Garamond',serif;font-size:13px;font-style:italic;color:var(--dust);margin-top:4px;}
+
+/* COMMISSION FORM */
+.commission-form{background:rgba(255,255,255,.03);padding:40px;border:1px solid rgba(255,255,255,.07);}
+.form-title{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:2px;color:var(--bone);margin-bottom:28px;}
+.form-group{margin-bottom:20px;}
+.form-group label{display:block;font-family:'Cormorant Garamond',serif;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--dust);margin-bottom:8px;}
+.form-group input,.form-group select,.form-group textarea{width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:var(--bone);padding:14px 16px;font-family:'Source Serif 4',serif;font-size:14px;transition:border-color .3s;outline:none;cursor:none;}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--rust);}
+.form-group textarea{min-height:120px;resize:vertical;}
+.form-group select option{background:var(--darker);}
+.btn-submit{width:100%;font-family:'Cormorant Garamond',serif;font-size:12px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--bone);background:var(--rust);padding:18px;border:none;cursor:none;transition:background .3s;}
+.btn-submit:hover{background:var(--rust-lt);}
+.form-note{font-family:'Cormorant Garamond',serif;font-size:12px;font-style:italic;color:var(--dust);margin-top:12px;text-align:center;}
+
+/* EMAIL CAPTURE */
+.email-band{background:var(--rust);padding:72px;display:flex;justify-content:space-between;align-items:center;gap:48px;}
+.email-band-left h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(32px,3.5vw,52px);letter-spacing:1px;color:var(--bone);line-height:.95;margin-bottom:10px;}
+.email-band-left p{font-family:'Cormorant Garamond',serif;font-size:16px;font-style:italic;color:rgba(242,237,228,.65);}
+.email-form{display:flex;gap:0;flex-shrink:0;min-width:420px;}
+.email-input{flex:1;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.2);border-right:none;color:var(--bone);padding:16px 20px;font-family:'Source Serif 4',serif;font-size:14px;outline:none;cursor:none;}
+.email-input::placeholder{color:rgba(242,237,228,.4);}
+.email-submit{font-family:'Cormorant Garamond',serif;font-size:11px;font-weight:600;letter-spacing:3px;text-transform:uppercase;background:var(--darker);color:var(--bone);border:none;padding:16px 28px;cursor:none;transition:background .3s;white-space:nowrap;}
+.email-submit:hover{background:#000;}
+
+/* STAYS PREVIEW */
+.stays-sec{padding:100px 72px;background:var(--cream);}
+.stays-inner{max-width:1500px;margin:0 auto;}
+.stays-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;margin-top:64px;}
+.stay-card{background:var(--darker);position:relative;overflow:hidden;min-height:360px;display:flex;flex-direction:column;justify-content:flex-end;cursor:none;}
+.stay-bg{position:absolute;inset:0;}
+.stay-bg.s1{background:linear-gradient(145deg,#2A1810 0%,#3D2418 40%,#5C3622 70%,#2E1C10 100%);}
+.stay-bg.s2{background:linear-gradient(145deg,#1A2030 0%,#253045 40%,#304060 70%,#1A2535 100%);}
+.stay-bg.s3{background:linear-gradient(145deg,#1A2018 0%,#283025 40%,#354530 70%,#1E2820 100%);}
+.stay-bg.s4{background:linear-gradient(145deg,#2A1A0A 0%,#3D2810 40%,#C47840 70%,#2A1A0A 100%);}
+.stay-overlay{position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.75) 0%,transparent 60%);}
+.stay-content{position:relative;z-index:2;padding:36px 32px;}
+.stay-badge{display:inline-block;font-family:'Cormorant Garamond',serif;font-size:9px;letter-spacing:3px;text-transform:uppercase;padding:3px 10px;margin-bottom:12px;background:var(--rust);color:var(--bone);}
+.stay-name{font-family:'Bebas Neue',sans-serif;font-size:34px;letter-spacing:1px;color:#fff;line-height:1;margin-bottom:8px;}
+.stay-desc{font-family:'Cormorant Garamond',serif;font-size:13px;font-weight:300;color:rgba(255,255,255,.55);line-height:1.6;margin-bottom:20px;}
+.stay-link{font-family:'Cormorant Garamond',serif;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.4);text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:color .3s,gap .3s;cursor:none;}
+.stay-card:hover .stay-link{color:rgba(255,255,255,.9);gap:14px;}
+.stay-link::after{content:'→';}
+
+/* FOOTER */
+footer{background:var(--darker);padding:72px;}
+.footer-inner{max-width:1500px;margin:0 auto;}
+.footer-top{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,.07);margin-bottom:32px;}
+.fbrand{font-family:'Bebas Neue',sans-serif;font-size:36px;letter-spacing:3px;color:var(--bone);line-height:1;margin-bottom:12px;}
+.ftag{font-family:'Cormorant Garamond',serif;font-size:15px;font-style:italic;color:var(--dust);line-height:1.5;margin-bottom:12px;}
+.floc{font-family:'Cormorant Garamond',serif;font-size:12px;letter-spacing:1px;color:rgba(255,255,255,.3);}
+.fcol-title{font-family:'Bebas Neue',sans-serif;font-size:14px;letter-spacing:3px;color:var(--bone);margin-bottom:16px;}
+.fcol a{display:block;font-family:'Cormorant Garamond',serif;font-size:13px;color:rgba(255,255,255,.4);text-decoration:none;margin-bottom:8px;transition:color .3s;}
+.fcol a:hover{color:rgba(255,255,255,.8);}
+.footer-bot{display:flex;justify-content:space-between;align-items:center;}
+.fcopy{font-family:'Cormorant Garamond',serif;font-size:12px;color:rgba(255,255,255,.2);}
+
+/* REVEAL ANIMATIONS */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease;}
+.reveal.in{opacity:1;transform:translateY(0);}
+.reveal.d1{transition-delay:.1s;}
+.reveal.d2{transition-delay:.2s;}
+.reveal.d3{transition-delay:.3s;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes expandLine{from{width:0}to{width:48px}}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:1000;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s;}
+.modal-overlay.open{opacity:1;pointer-events:all;}
+.modal{background:var(--darker);max-width:520px;width:90%;padding:48px;position:relative;}
+.modal-close{position:absolute;top:20px;right:20px;background:none;border:none;color:var(--dust);font-size:24px;cursor:pointer;}
+.modal-title{font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:2px;color:var(--bone);margin-bottom:8px;}
+.modal-price{font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--rust-pale);margin-bottom:24px;}
+.modal-body{font-family:'Source Serif 4',serif;font-size:14px;color:rgba(242,237,228,.6);line-height:1.7;margin-bottom:28px;}
+.modal-actions{display:flex;flex-direction:column;gap:10px;}
+
+/* TOAST */
+.toast{position:fixed;bottom:40px;right:40px;background:var(--dark);color:var(--bone);padding:16px 28px;font-family:'Cormorant Garamond',serif;font-size:14px;letter-spacing:1px;z-index:2000;transform:translateY(80px);opacity:0;transition:all .4s;}
+.toast.show{transform:translateY(0);opacity:1;}
+
+@media(max-width:900px){
+  nav{padding:20px 24px;}
+  .nav-links{gap:20px;}
+  .hero{grid-template-columns:1fr;}
+  .hero-right{display:none;}
+  .hero-left{padding:120px 32px 72px;}
+  .manifesto{flex-direction:column;padding:48px 32px;}
+  .shop-sec,.prints-sec,.commission-sec,.stays-sec{padding:72px 32px;}
+  .featured{grid-template-columns:1fr;}
+  .art-grid{grid-template-columns:1fr 1fr;}
+  .prints-grid{grid-template-columns:1fr 1fr;}
+  .commission-inner{grid-template-columns:1fr;gap:48px;}
+  .email-band{flex-direction:column;padding:48px 32px;}
+  .email-form{min-width:unset;width:100%;}
+  .stays-grid{grid-template-columns:1fr;}
+  .footer-top{grid-template-columns:1fr 1fr;}
+}
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-logo"><img src="images/logo.png" alt="Nathaniel Franklin Art &amp; Design" style="height:48px;filter:brightness(0) invert(1);opacity:.9;"></a>
+  <ul class="nav-links">
+    <li><a href="#art">Art</a></li>
+    <li><a href="#prints">Prints</a></li>
+    <li><a href="#commission">Commission</a></li>
+    <li><a href="#stays">Stays</a></li>
+    <li><a href="#commission" class="nav-buy">Buy Art</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Prairie Punk Gallery · Northeastern New Mexico</p>
+    <h1 class="hero-title">Fire<span>in the Sky</span></h1>
+    <div class="hero-rule"></div>
+    <p class="hero-tagline">A sweeping 10-foot horizon work capturing the New Mexico sky in motion. Four panels that echo the way time fragments yet connects.</p>
+    <p class="hero-price-tag">Original Framed Work — 21" × 120" × 1"</p>
+    <div class="hero-ctas">
+      <a href="#" class="btn-solid" onclick="openModal('panel4')">Inquire to Purchase — $11,500</a>
+      <a href="#art" class="btn-outline-light">View All Work</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img src="images/panel4.jpg" alt="Fire in the Sky — 4 Panel Sunset by Nathaniel Franklin">
+    <div class="hero-right-overlay"></div>
+    <div class="hero-badge">
+      <span class="hero-badge-price">$11,500</span>
+      <span class="hero-badge-label">Original · Available</span>
+    </div>
+  </div>
+</section>
+
+<!-- MANIFESTO -->
+<div class="manifesto">
+  <p class="manifesto-quote">"Every structure, artwork, and stay is <em>physically built by hand</em> and rooted in place — turning overlooked materials and undervalued landscapes into enduring assets."</p>
+  <div class="manifesto-byline">
+    <div class="manifesto-name">Nathaniel Franklin</div>
+    <div class="manifesto-loc">Raton · Des Moines, New Mexico</div>
+  </div>
+</div>
+
+<!-- ART SHOP -->
+<section id="art">
+<div class="shop-sec">
+  <div class="sec-head reveal">
+    <div><p class="sec-eye">Available Originals</p><h2 class="sec-title">The Work</h2></div>
+    <p class="sec-desc">Large-scale originals, illuminated sculpture, and works on paper. Built by hand in northeastern New Mexico.</p>
+  </div>
+
+  <!-- FEATURED: FIRE IN THE SKY -->
+  <div class="featured reveal">
+    <div class="featured-img">
+      <img src="images/panel4.jpg" alt="Fire in the Sky">
+    </div>
+    <div class="featured-info">
+      <span class="featured-badge">Featured · Available Now</span>
+      <p class="featured-series">Facing West 2025</p>
+      <h2 class="featured-title">Fire in the Sky</h2>
+      <p class="featured-dims">Original framed work · 21" × 120" × 1" · Four panels</p>
+      <p class="featured-desc">A sweeping horizon work capturing the sky in motion — four panels that echo the way time fragments yet connects. This anchor piece marks the beginning of the Facing West series, painted from two decades of watching New Mexico sunsets.</p>
+      <div class="featured-price">$11,500</div>
+      <p class="featured-print-note">Also available as limited edition archival prints.</p>
+      <div class="featured-actions">
+        <a href="#" class="btn-buy" onclick="openModal('panel4_buy')">Purchase This Piece</a>
+        <a href="#" class="btn-inquiry" onclick="openPrintInquiry('Fire in the Sky')">Inquire About Archival Prints</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- FACING WEST SERIES -->
+  <p class="series-label reveal">Facing West / Horizons</p>
+  <div class="art-grid art-grid-2 reveal">
+    <div class="art-card" onclick="openModal('capulin_buy')">
+      <img src="images/capulin.jpg" alt="Capulin Volcano View I">
+      <div class="art-card-overlay">
+        <span class="art-card-series">Facing West</span>
+        <h3 class="art-card-name">Capulin Volcano View I — Dusk in Flame</h3>
+        <p class="art-card-dims">25" × 49" × 1" · Original framed</p>
+        <div class="art-card-price">$6,500</div>
+        <a href="#" class="art-card-btn">Purchase / Inquire</a>
+      </div>
+    </div>
+    <div class="art-card" onclick="openModal('monsoon_buy')">
+      <img src="images/monsoon.jpg" alt="Monsoon Skies I">
+      <div class="art-card-overlay">
+        <span class="art-card-series">Monsoon Skies</span>
+        <h3 class="art-card-name">Monsoon Skies I — Tower Rising</h3>
+        <p class="art-card-dims">21" × 21" × 1" · Original framed</p>
+        <div class="art-card-price">$1,200</div>
+        <a href="#" class="art-card-btn">Purchase / Inquire</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ILLUMINATED FORMS -->
+  <p class="series-label reveal d1">Illuminated Forms — Prairie Steel Sculpture</p>
+  <div class="art-grid reveal">
+    <div class="art-card art-card-tall" onclick="openModal('vanity_buy')">
+      <img src="images/vanity.jpg" alt="Illuminated Forms II: Vanity">
+      <div class="art-card-overlay">
+        <span class="art-card-series">Illuminated Forms</span>
+        <h3 class="art-card-name">Vanity</h3>
+        <p class="art-card-dims">90" × 24" × 4" · Illuminated sculpture</p>
+        <div class="art-card-price">$4,500</div>
+        <a href="#" class="art-card-btn">Purchase / Inquire</a>
+      </div>
+    </div>
+    <div class="art-card" onclick="openModal('illum1_buy')">
+      <img src="images/illum1.jpg" alt="Illuminated Forms I: Shadow and Light">
+      <div class="art-card-overlay">
+        <span class="art-card-series">Illuminated Forms</span>
+        <h3 class="art-card-name">Shadow and Light</h3>
+        <p class="art-card-dims">44" × 26" × 5" · Backlit prairie steel</p>
+        <div class="art-card-price">$4,800</div>
+        <a href="#" class="art-card-btn">Purchase / Inquire</a>
+      </div>
+    </div>
+    <div class="art-card" onclick="openModal('resonance_buy')">
+      <img src="images/resonance.jpg" alt="Illuminated Forms III: Resonance">
+      <div class="art-card-overlay">
+        <span class="art-card-series">Illuminated Forms</span>
+        <h3 class="art-card-name">Resonance</h3>
+        <p class="art-card-dims">60" × 12" × 4" · Warm wood + backlighting</p>
+        <div class="art-card-price">$3,200</div>
+        <a href="#" class="art-card-btn">Purchase / Inquire</a>
+      </div>
+    </div>
+    <div class="art-card" onclick="openModal('echo_buy')">
+      <img src="images/echo.jpg" alt="Illuminated Forms IV: Vanity's Echo">
+      <div class="art-card-overlay">
+        <span class="art-card-series">Illuminated Forms</span>
+        <h3 class="art-card-name">Vanity's Echo</h3>
+        <p class="art-card-dims">12" × 12" × 48" · Freestanding neon</p>
+        <div class="art-card-price">$4,200</div>
+        <a href="#" class="art-card-btn">Purchase / Inquire</a>
+      </div>
+    </div>
+    <div class="art-card" onclick="openModal('curves_buy')">
+      <img src="images/curves.jpg" alt="Illuminated Forms V: Vanity's Curves">
+      <div class="art-card-overlay">
+        <span class="art-card-series">Illuminated Forms</span>
+        <h3 class="art-card-name">Vanity's Curves</h3>
+        <p class="art-card-dims">12' × 60" × 4" · Hang vert or horiz</p>
+        <div class="art-card-price">$2,800</div>
+        <a href="#" class="art-card-btn">Purchase / Inquire</a>
+      </div>
+    </div>
+    <div class="art-card" onclick="openModal('chopper_buy')">
+      <img src="images/chopper.jpg" alt="The Chopper">
+      <div class="art-card-overlay">
+        <span class="art-card-series">Paint &amp; Patina · Flagship</span>
+        <h3 class="art-card-name">The Chopper</h3>
+        <p class="art-card-dims">18 ft · 2,000 lbs · Reclaimed prairie steel</p>
+        <div class="art-card-price">Price on Request</div>
+        <a href="#" class="art-card-btn">Inquire</a>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- PRINTS -->
+<section id="prints" class="prints-sec">
+  <div class="prints-inner">
+    <div class="sec-head reveal">
+      <div><p class="sec-eye">Archival Prints</p><h2 class="sec-title">Prairie Relics<br>&amp; Main Street</h2></div>
+      <p class="sec-desc">Watercolor series on the abandoned structures, vehicles, and fragments of small-town life across the High Plains. 8×8 and 8×10. $85 each or $225 for any set of 3.</p>
+    </div>
+    <div class="prints-grid">
+      <div class="print-card reveal">
+        <div class="print-img"><img src="images/gano.jpg" alt="Gano Elevator"></div>
+        <div class="print-info">
+          <p class="print-series">Prairie Relics</p>
+          <h3 class="print-name">Gano Elevator</h3>
+          <p class="print-sub">Ardell, KS · Weathered grain elevator, a quiet monument to rural agriculture.</p>
+          <div class="print-footer">
+            <span class="print-price">$85</span>
+            <a href="#" class="print-buy" onclick="openPrintBuy('Gano Elevator — Ardell, KS')">Buy Print</a>
+          </div>
+        </div>
+      </div>
+      <div class="print-card reveal d1">
+        <div class="print-img"><img src="images/abilene.jpg" alt="Abilene Purina"></div>
+        <div class="print-info">
+          <p class="print-series">Prairie Relics</p>
+          <h3 class="print-name">Abilene Purina</h3>
+          <p class="print-sub">Abilene, KS · The iconic Purina mill, a relic of industry and community.</p>
+          <div class="print-footer">
+            <span class="print-price">$85</span>
+            <a href="#" class="print-buy" onclick="openPrintBuy('Abilene Purina — Abilene, KS')">Buy Print</a>
+          </div>
+        </div>
+      </div>
+      <div class="print-card reveal d2">
+        <div class="print-img"><img src="images/truck.jpg" alt="International Truck"></div>
+        <div class="print-info">
+          <p class="print-series">Prairie Relics</p>
+          <h3 class="print-name">International Truck</h3>
+          <p class="print-sub">Rural NM · Rust and patina carrying the story of the high plains.</p>
+          <div class="print-footer">
+            <span class="print-price">$85</span>
+            <a href="#" class="print-buy" onclick="openPrintBuy('International Truck — Rural NM')">Buy Print</a>
+          </div>
+        </div>
+      </div>
+      <div class="print-card reveal d3">
+        <div class="print-img"><img src="images/blueshoe.jpg" alt="Left Behind (Blue Shoe)"></div>
+        <div class="print-info">
+          <p class="print-series">Prairie Relics</p>
+          <h3 class="print-name">Left Behind (Blue Shoe)</h3>
+          <p class="print-sub">Clayton, NM · A symbol of presence and absence intertwined.</p>
+          <div class="print-footer">
+            <span class="print-price">$85</span>
+            <a href="#" class="print-buy" onclick="openPrintBuy('Left Behind (Blue Shoe) — Clayton, NM')">Buy Print</a>
+          </div>
+        </div>
+      </div>
+      <div class="print-card reveal">
+        <div class="print-img"><img src="images/larkin.jpg" alt="Larkin General"></div>
+        <div class="print-info">
+          <p class="print-series">Main Street</p>
+          <h3 class="print-name">Larkin General</h3>
+          <p class="print-sub">Des Moines, NM · A deserted general store, relic of Main Street commerce.</p>
+          <div class="print-footer">
+            <span class="print-price">$85</span>
+            <a href="#" class="print-buy" onclick="openPrintBuy('Larkin General — Des Moines, NM')">Buy Print</a>
+          </div>
+        </div>
+      </div>
+      <div class="print-card reveal d1">
+        <div class="print-img"><img src="images/phillips66.jpg" alt="Phillips 66 Station"></div>
+        <div class="print-info">
+          <p class="print-series">Main Street</p>
+          <h3 class="print-name">Phillips 66 Station</h3>
+          <p class="print-sub">Des Moines, NM · Now reborn as the Prairie Punk Gallery.</p>
+          <div class="print-footer">
+            <span class="print-price">$85</span>
+            <a href="#" class="print-buy" onclick="openPrintBuy('Phillips 66 Station — Des Moines, NM')">Buy Print</a>
+          </div>
+        </div>
+      </div>
+      <div class="print-card reveal d2">
+        <div class="print-img"><img src="images/naravisa.jpg" alt="Nara Visa General Store"></div>
+        <div class="print-info">
+          <p class="print-series">Main Street</p>
+          <h3 class="print-name">General Store — Nara Visa</h3>
+          <p class="print-sub">Nara Visa, NM · The fading pulse of small-town America.</p>
+          <div class="print-footer">
+            <span class="print-price">$85</span>
+            <a href="#" class="print-buy" onclick="openPrintBuy('General Store — Nara Visa, NM')">Buy Print</a>
+          </div>
+        </div>
+      </div>
+      <div class="print-card reveal d3">
+        <div class="print-img"><img src="images/farley.jpg" alt="General Store Farley"></div>
+        <div class="print-info">
+          <p class="print-series">Main Street</p>
+          <h3 class="print-name">General Store — Farley</h3>
+          <p class="print-sub">Farley, NM · Empty but carrying the memory of the community it served.</p>
+          <div class="print-footer">
+            <span class="print-price">$85</span>
+            <a href="#" class="print-buy" onclick="openPrintBuy('General Store — Farley, NM')">Buy Print</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:40px;" class="reveal">
+      <p style="font-family:'Cormorant Garamond',serif;font-size:16px;font-style:italic;color:var(--mid);margin-bottom:20px;">Buy any 3 prints for $225 — mix and match series.</p>
+      <a href="#" class="btn-solid" onclick="openBundleBuy()">Buy a Set of 3 — $225</a>
+    </div>
+  </div>
+</section>
+
+<!-- EMAIL CAPTURE -->
+<div class="email-band">
+  <div class="email-band-left">
+    <h2>New work. First look.<br>No noise.</h2>
+    <p>Get notified when new pieces drop. Collectors get first access.</p>
+  </div>
+  <form class="email-form" onsubmit="handleEmailSubmit(event)">
+    <input type="email" class="email-input" placeholder="your@email.com" required id="emailInput">
+    <button type="submit" class="email-submit">Join the List</button>
+  </form>
+</div>
+
+<!-- COMMISSION -->
+<section id="commission" class="commission-sec">
+  <div class="commission-inner">
+    <div class="commission-left">
+      <p class="sec-eye">Custom Work</p>
+      <h2 class="sec-title" style="color:var(--bone)">Commission<br>a Piece</h2>
+      <div style="width:48px;height:1px;background:var(--rust);margin:24px 0;"></div>
+      <p class="commission-body">Every commission is a direct collaboration. I work from your space, your landscape, your story — building something that couldn't exist anywhere else.</p>
+      <p class="commission-body">Originals in reclaimed steel, large-scale painting, illuminated sculpture, or mixed media. Shipped or installed.</p>
+      <div class="commission-tiers">
+        <div class="tier">
+          <div class="tier-name">Works on Paper / Small Canvas</div>
+          <div class="tier-range">From $800</div>
+          <div class="tier-desc">Watercolor, archival prints, intimate scale</div>
+        </div>
+        <div class="tier">
+          <div class="tier-name">Mid-Scale Originals</div>
+          <div class="tier-range">$1,200 — $8,000</div>
+          <div class="tier-desc">Paintings, illuminated forms, mixed media</div>
+        </div>
+        <div class="tier">
+          <div class="tier-name">Large-Scale / Sculpture</div>
+          <div class="tier-range">$8,000+</div>
+          <div class="tier-desc">Prairie steel, architectural-scale work, installations</div>
+        </div>
+      </div>
+    </div>
+    <div class="commission-form">
+      <h3 class="form-title">Start a Conversation</h3>
+      <form onsubmit="handleCommissionSubmit(event)">
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" placeholder="Full name" required>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" placeholder="your@email.com" required>
+        </div>
+        <div class="form-group">
+          <label>Budget Range</label>
+          <select>
+            <option value="">Select a range</option>
+            <option>Under $1,000</option>
+            <option>$1,000 – $3,000</option>
+            <option>$3,000 – $8,000</option>
+            <option>$8,000 – $20,000</option>
+            <option>$20,000+</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Tell me about the piece</label>
+          <textarea placeholder="Space, size, medium preferences, what it needs to say..."></textarea>
+        </div>
+        <button type="submit" class="btn-submit">Send Inquiry</button>
+        <p class="form-note">I respond to every inquiry personally, usually within 48 hours.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- STAYS PREVIEW -->
+<section id="stays" class="stays-sec">
+  <div class="stays-inner">
+    <div class="sec-head reveal">
+      <div><p class="sec-eye">The Stays</p><h2 class="sec-title">Sleep Inside<br>the Work</h2></div>
+      <p class="sec-desc">Four historic properties across northeastern New Mexico. Restored and furnished by hand. Art-integrated interiors, direct booking, no third-party fees.</p>
+    </div>
+    <div class="stays-grid">
+      <div class="stay-card reveal">
+        <div class="stay-bg s1"></div>
+        <div class="stay-overlay"></div>
+        <div class="stay-content">
+          <span class="stay-badge">Raton · 1890s Victorian</span>
+          <h3 class="stay-name">Gallery House</h3>
+          <p class="stay-desc">Queen Anne Victorian. 20+ original works. FranklinFab furniture throughout. Sleep inside the studio.</p>
+          <a href="gallery-house.html" class="stay-link">View + Book</a>
+        </div>
+      </div>
+      <div class="stay-card reveal d1">
+        <div class="stay-bg s2"></div>
+        <div class="stay-overlay"></div>
+        <div class="stay-content">
+          <span class="stay-badge">Raton · 1890s Brick</span>
+          <h3 class="stay-name">Carriage House</h3>
+          <p class="stay-desc">1890s brick, two floors, private yard. Original art throughout. Warm light, quiet block.</p>
+          <a href="carriage-house.html" class="stay-link">View + Book</a>
+        </div>
+      </div>
+      <div class="stay-card reveal d2">
+        <div class="stay-bg s3"></div>
+        <div class="stay-overlay"></div>
+        <div class="stay-content">
+          <span class="stay-badge">Raton · 1950s Adobe</span>
+          <h3 class="stay-name">The Casita</h3>
+          <p class="stay-desc">Upstairs apartment above the garage bays. Warm, colorful, easy. Southwestern character throughout.</p>
+          <a href="casita.html" class="stay-link">View + Book</a>
+        </div>
+      </div>
+      <div class="stay-card reveal d3">
+        <div class="stay-bg s4"></div>
+        <div class="stay-overlay"></div>
+        <div class="stay-content">
+          <span class="stay-badge">40 min south · Working Ranch</span>
+          <h3 class="stay-name">Capulin View House</h3>
+          <p class="stay-desc">Volcano views, dark skies, hot tub. Bunk beds built from Billy the Kid-era fence posts. The ranch stay.</p>
+          <a href="bunkhouse.html" class="stay-link">View + Book</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="fbrand"><img src="images/logo.png" alt="Nathaniel Franklin" style="height:56px;filter:brightness(0) invert(1);opacity:.7;"></div>
+        <div class="ftag">Finding beauty<br>in the abandoned.</div>
+        <div class="floc" style="margin-top:16px;">Raton · Des Moines<br>Northeastern New Mexico</div>
+      </div>
+      <div class="fcol">
+        <p class="fcol-title">The Art</p>
+        <a href="#art">Available Originals</a>
+        <a href="#prints">Archival Prints</a>
+        <a href="#commission">Commission a Piece</a>
+        <a href="https://instagram.com/prairiepunkgallery" target="_blank">Prairie Punk Gallery</a>
+      </div>
+      <div class="fcol">
+        <p class="fcol-title">The Stays</p>
+        <a href="gallery-house.html">Gallery House</a>
+        <a href="carriage-house.html">Carriage House</a>
+        <a href="bunkhouse.html">Capulin View House</a>
+        <a href="casita.html">The Casita</a>
+        <a href="#stays">Coming Soon</a>
+      </div>
+      <div class="fcol">
+        <p class="fcol-title">Follow</p>
+        <a href="https://instagram.com/thenathanielfranklin" target="_blank">@thenathanielfranklin</a>
+        <a href="https://instagram.com/prairiepunkgallery" target="_blank">@prairiepunkgallery</a>
+        <a href="https://instagram.com/newmexicotrophyhunt" target="_blank">@newmexicotrophyhunt</a>
+        <a href="https://youtube.com" target="_blank">YouTube · Prairie Punk</a>
+        <a href="https://theboozybotanist.com" target="_blank">The Boozy Botanist</a>
+      </div>
+    </div>
+    <div class="footer-bot">
+      <p class="fcopy">© 2025 Nathaniel Franklin. All rights reserved.</p>
+      <p class="fcopy">nathanielfranklin.com</p>
+    </div>
+  </div>
+</footer>
+
+<!-- PURCHASE MODAL -->
+<div class="modal-overlay" id="purchaseModal" onclick="closeModal(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="document.getElementById('purchaseModal').classList.remove('open')">×</button>
+    <h3 class="modal-title" id="modalTitle">Fire in the Sky</h3>
+    <div class="modal-price" id="modalPrice">$11,500</div>
+    <p class="modal-body" id="modalBody">To purchase this piece, click below to pay securely via Stripe, or send an inquiry and Nathaniel will contact you directly.</p>
+    <div class="modal-actions">
+      <a href="#" class="btn-buy" id="modalStripeBtn" target="_blank">Pay Securely via Stripe</a>
+      <a href="#commission" class="btn-inquiry" onclick="document.getElementById('purchaseModal').classList.remove('open')">Send a Direct Inquiry Instead</a>
+    </div>
+    <p class="form-note" style="margin-top:16px;">All sales handled personally by Nathaniel Franklin. Shipping and installation available.</p>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// CURSOR
+const cur = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx=0,my=0;
+document.addEventListener('mousemove',e=>{ mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'; });
+setInterval(()=>{ring.style.left=mx+'px';ring.style.top=my+'px';},80);
+
+// REVEAL ON SCROLL
+const els=document.querySelectorAll('.reveal');
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');});},{threshold:0.06});
+els.forEach(el=>obs.observe(el));
+
+// PIECE DATA
+const pieces = {
+  'panel4': {title:'Fire in the Sky',price:'$11,500',stripe:'https://buy.stripe.com/YOUR_LINK_FIRE_IN_THE_SKY',desc:'21" × 120" × 1" · Four-panel original · Facing West 2025 series'},
+  'capulin': {title:'Capulin Volcano View I — Dusk in Flame',price:'$6,500',stripe:'https://buy.stripe.com/YOUR_LINK_CAPULIN',desc:'25" × 49" × 1" · Original framed · Facing West series'},
+  'monsoon': {title:'Monsoon Skies I — Tower Rising',price:'$1,200',stripe:'https://buy.stripe.com/YOUR_LINK_MONSOON',desc:'21" × 21" × 1" · Original framed · Monsoon Skies series'},
+  'vanity': {title:'Illuminated Forms II — Vanity',price:'$4,500',stripe:'https://buy.stripe.com/YOUR_LINK_VANITY',desc:'90" × 24" × 4" · Illuminated sculpture · Optional mirror insert'},
+  'illum1': {title:'Illuminated Forms I — Shadow and Light',price:'$4,800',stripe:'https://buy.stripe.com/YOUR_LINK_ILLUM1',desc:'44" × 26" × 5" · Backlit prairie steel · Hang vert or horiz'},
+  'resonance': {title:'Illuminated Forms III — Resonance',price:'$3,200',stripe:'https://buy.stripe.com/YOUR_LINK_RESONANCE',desc:'60" × 12" × 4" · Warm wood tones with blue line backlighting'},
+  'echo': {title:"Illuminated Forms IV — Vanity's Echo",price:'$4,200',stripe:'https://buy.stripe.com/YOUR_LINK_ECHO',desc:'12" × 12" × 48" tall · Freestanding neon curves'},
+  'curves': {title:"Illuminated Forms V — Vanity's Curves",price:'$2,800',stripe:'https://buy.stripe.com/YOUR_LINK_CURVES',desc:"12' × 60" × 4" · Two figures in quiet relation"},
+  'chopper': {title:'The Chopper — Paint & Patina',price:'Price on Request',stripe:null,desc:'18 ft · 2,000 lbs · Three-year build from prairie steel. Flagship work.'},
+};
+
+function openModal(key) {
+  const cleanKey = key.replace('_buy','');
+  const piece = pieces[cleanKey] || pieces['panel4'];
+  document.getElementById('modalTitle').textContent = piece.title;
+  document.getElementById('modalPrice').textContent = piece.price;
+  document.getElementById('modalBody').textContent = piece.desc + ' · Shipping and installation available. Nathaniel handles all sales personally.';
+  const btn = document.getElementById('modalStripeBtn');
+  if(piece.stripe) {
+    btn.href = piece.stripe;
+    btn.textContent = 'Pay Securely via Stripe — ' + piece.price;
+    btn.style.display='block';
+  } else {
+    btn.style.display='none';
+  }
+  document.getElementById('purchaseModal').classList.add('open');
+  return false;
+}
+
+function closeModal(e) {
+  if(e.target.id==='purchaseModal') document.getElementById('purchaseModal').classList.remove('open');
+}
+
+function openPrintBuy(name) {
+  showToast('Redirecting to purchase ' + name + ' — $85');
+  setTimeout(()=>window.open('https://buy.stripe.com/YOUR_PRINT_LINK','_blank'),1200);
+  return false;
+}
+
+function openPrintInquiry(name) {
+  showToast('Opening print inquiry for: ' + name);
+  document.getElementById('purchaseModal').classList.remove('open');
+  return false;
+}
+
+function openBundleBuy() {
+  showToast('Bundle: any 3 prints for $225 — contact to select');
+  document.getElementById('purchaseModal').classList.remove('open');
+  setTimeout(()=>document.getElementById('commission').scrollIntoView({behavior:'smooth'}),600);
+  return false;
+}
+
+function handleEmailSubmit(e) {
+  e.preventDefault();
+  const email = document.getElementById('emailInput').value;
+  showToast('You\'re on the list. First look on new work goes to you.');
+  document.getElementById('emailInput').value='';
+  // TODO: Wire to your email service (Mailchimp, ConvertKit, etc.)
+  console.log('Email captured:', email);
+}
+
+function handleCommissionSubmit(e) {
+  e.preventDefault();
+  showToast('Inquiry received. Nathaniel will be in touch within 48 hours.');
+  e.target.reset();
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 4000);
+}
+</script>
+</body>
+</html>
