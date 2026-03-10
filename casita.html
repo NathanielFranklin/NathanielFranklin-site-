@@ -3,508 +3,193 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Casita — Nathaniel Franklin · Raton, NM</title>
-<meta name="description" content="A 1950s adobe upstairs apartment in historic downtown Raton. Queen bed, full kitchen, bright southwestern interiors. Sleeps 4.">
+<title>The Casita — Nathaniel Franklin</title>
+<meta name="description" content="A mid-century southwestern casita in Raton, NM. Arched doorways, wide plank floors, Talavera pottery. Sleeps 4. Pets considered. 503 reviews.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Bebas+Neue&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,500;1,8..60,300;1,8..60,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;1,8..60,300&display=swap" rel="stylesheet">
 <style>
-*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
-:root{
-  --bone:#F2EDE4;--cream:#EDE6D8;
-  --dark:#1C1714;--darker:#110E0C;
-  --rust:#8B3A1A;--rust-lt:#B04A22;--rust-pale:#C4724A;
-  --mid:#7A6E62;--dust:#A89880;--line:#D4CAB8;
-  --adobe:#C47840;--adobe-lt:#D4905A;
-}
-html{scroll-behavior:smooth;}
-body{background:var(--bone);color:var(--dark);font-family:'Source Serif 4',Georgia,serif;overflow-x:hidden;cursor:none;}
-.cursor{position:fixed;width:6px;height:6px;background:var(--rust);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);}
-.cursor-ring{position:fixed;width:28px;height:28px;border:1px solid var(--rust);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);opacity:.4;transition:left .1s,top .1s;}
-
-/* NAV */
-nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;justify-content:space-between;align-items:center;padding:24px 56px;background:linear-gradient(to bottom,rgba(17,14,12,.75) 0%,transparent 100%);}
-.nav-logo{font-family:'Cormorant Garamond',serif;font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--bone);text-decoration:none;opacity:0;animation:fadeUp .8s .2s forwards;}
-.nav-links{display:flex;gap:36px;list-style:none;opacity:0;animation:fadeUp .8s .4s forwards;align-items:center;}
-.nav-links a{font-family:'Cormorant Garamond',serif;font-size:12px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(242,237,228,.75);text-decoration:none;transition:color .3s;cursor:none;}
-.nav-links a:hover{color:var(--bone);}
-.nav-book{background:var(--rust);padding:10px 22px;color:var(--bone)!important;}
-.nav-book:hover{background:var(--rust-lt)!important;}
-
-/* HERO — full bleed */
-.hero{height:100vh;min-height:700px;position:relative;overflow:hidden;}
-.hero-img{width:100%;height:100%;object-fit:cover;display:block;transform-origin:center;animation:slowZoom 12s ease-out forwards;}
-@keyframes slowZoom{from{transform:scale(1.06)}to{transform:scale(1)}}
-.hero-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(17,14,12,.85) 0%,rgba(17,14,12,.3) 45%,transparent 75%);}
-.hero-content{position:absolute;bottom:0;left:0;right:0;padding:0 72px 80px;display:grid;grid-template-columns:1fr auto;gap:48px;align-items:flex-end;}
-.hero-left{opacity:0;animation:fadeUp .9s .6s forwards;}
-.hero-eyebrow{font-family:'Cormorant Garamond',serif;font-size:11px;letter-spacing:5px;text-transform:uppercase;color:var(--adobe-lt);margin-bottom:14px;}
-.hero-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(80px,10vw,140px);line-height:.85;letter-spacing:2px;color:var(--bone);margin-bottom:20px;}
-.hero-sub{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:300;font-style:italic;color:rgba(242,237,228,.6);line-height:1.55;max-width:480px;margin-bottom:36px;}
-.hero-specs{display:flex;gap:32px;margin-bottom:36px;}
-.hero-spec-n{font-family:'Bebas Neue',sans-serif;font-size:30px;letter-spacing:2px;color:var(--bone);line-height:1;}
-.hero-spec-l{font-family:'Cormorant Garamond',serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--dust);}
-.hero-spec-div{width:1px;background:rgba(255,255,255,.12);align-self:stretch;}
-.hero-ctas{display:flex;gap:16px;align-items:center;flex-wrap:wrap;}
-.btn-solid{font-family:'Cormorant Garamond',serif;font-size:11px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--bone);background:var(--rust);padding:16px 32px;text-decoration:none;display:inline-block;transition:background .3s,transform .2s;cursor:none;}
-.btn-solid:hover{background:var(--rust-lt);transform:translateY(-2px);}
-.btn-ghost{font-family:'Cormorant Garamond',serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:rgba(242,237,228,.5);text-decoration:none;display:inline-flex;align-items:center;gap:10px;transition:color .3s,gap .3s;cursor:none;}
-.btn-ghost:hover{color:var(--bone);gap:16px;}
-.btn-ghost::after{content:'→';}
-.hero-right{opacity:0;animation:fadeUp .9s .9s forwards;text-align:right;}
-.hero-address{font-family:'Bebas Neue',sans-serif;font-size:80px;letter-spacing:4px;color:rgba(242,237,228,.08);line-height:1;}
-.hero-era{font-family:'Cormorant Garamond',serif;font-size:11px;letter-spacing:4px;text-transform:uppercase;color:rgba(242,237,228,.35);margin-top:4px;}
-
-/* INTRO BAND */
-.intro-band{background:var(--adobe);display:grid;grid-template-columns:1fr 1fr;}
-.intro-left{padding:56px 72px;border-right:1px solid rgba(242,237,228,.15);}
-.intro-right{padding:56px 72px;}
-.intro-quote{font-family:'Playfair Display',serif;font-size:clamp(17px,1.8vw,22px);font-style:italic;color:var(--bone);line-height:1.65;}
-.intro-quote em{font-style:normal;font-weight:700;}
-.intro-facts{display:flex;flex-direction:column;gap:16px;}
-.intro-fact-icon{font-family:'Cormorant Garamond',serif;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:rgba(242,237,228,.45);flex-shrink:0;width:80px;padding-top:2px;}
-.intro-fact-text{font-family:'Cormorant Garamond',serif;font-size:16px;color:rgba(242,237,228,.88);line-height:1.5;}
-.intro-fact{display:flex;align-items:flex-start;gap:16px;}
-
-/* GALLERY */
-.gallery-sec{background:var(--darker);padding:0;}
-.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;}
-.gcell{overflow:hidden;background:var(--darker);position:relative;cursor:none;}
-.gcell img{width:100%;height:auto;display:block;transition:transform .7s ease;}
-.gcell:hover img{transform:scale(1.05);}
-.gcell-span2{grid-column:span 2;}
-.gcell-label{position:absolute;bottom:14px;left:16px;font-family:'Cormorant Garamond',serif;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.4);}
-
-/* WHAT YOU GET */
-.rooms-sec{padding:100px 72px;max-width:1500px;margin:0 auto;}
-.sec-eye{font-family:'Cormorant Garamond',serif;font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--rust);margin-bottom:10px;}
-.sec-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(40px,4.5vw,60px);letter-spacing:1px;color:var(--dark);line-height:.95;}
-.rooms-grid{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-top:64px;}
-.room-panel{position:relative;overflow:hidden;background:var(--darker);cursor:none;}
-.room-panel img{width:100%;height:auto;display:block;transition:transform .7s;}
-.room-panel:hover img{transform:scale(1.04);}
-.room-overlay{position:absolute;inset:0;background:linear-gradient(0deg,rgba(17,14,12,.72) 0%,rgba(17,14,12,.08) 40%,transparent 68%);}
-.room-content{position:absolute;bottom:0;left:0;right:0;padding:36px 40px;}
-.room-floor{font-family:'Cormorant Garamond',serif;font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--adobe-lt);margin-bottom:8px;}
-.room-name{font-family:'Bebas Neue',sans-serif;font-size:38px;letter-spacing:1px;color:var(--bone);line-height:1;margin-bottom:10px;}
-.room-desc{font-family:'Cormorant Garamond',serif;font-size:14px;font-weight:300;color:rgba(242,237,228,.65);line-height:1.65;}
-.room-features{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;}
-.room-feat{font-family:'Cormorant Garamond',serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(242,237,228,.4);border:1px solid rgba(255,255,255,.1);padding:4px 10px;}
-
-/* HISTORY */
-.history-sec{background:var(--cream);padding:100px 72px;}
-.history-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1.4fr;gap:80px;align-items:start;}
-.history-year{font-family:'Bebas Neue',sans-serif;font-size:clamp(80px,10vw,140px);color:var(--line);line-height:.85;margin-bottom:24px;}
-.history-body{font-family:'Source Serif 4',serif;font-size:16px;font-weight:300;color:var(--mid);line-height:1.85;margin-bottom:20px;}
-.history-pull{font-family:'Playfair Display',serif;font-size:clamp(19px,2vw,26px);font-style:italic;color:var(--dark);line-height:1.55;border-left:3px solid var(--adobe);padding-left:32px;margin-bottom:40px;}
-.history-details{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
-.hd-label{font-family:'Cormorant Garamond',serif;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--dust);margin-bottom:6px;}
-.hd-value{font-family:'Source Serif 4',serif;font-size:15px;color:var(--dark);line-height:1.5;}
-
-/* AMENITIES */
-.amenities-sec{background:var(--darker);padding:100px 72px;}
-.amenities-inner{max-width:1400px;margin:0 auto;}
-.amenities-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.06);margin-top:64px;}
-.amenity-cell{background:var(--darker);padding:32px 28px;}
-.amenity-icon{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:2px;color:var(--adobe-lt);margin-bottom:10px;}
-.amenity-name{font-family:'Cormorant Garamond',serif;font-size:14px;font-weight:600;color:var(--bone);margin-bottom:6px;}
-.amenity-desc{font-family:'Cormorant Garamond',serif;font-size:13px;color:var(--dust);line-height:1.5;font-style:italic;}
-
-/* ROUTE */
-.route-sec{padding:100px 72px;background:var(--bone);}
-.route-inner{max-width:1400px;margin:0 auto;}
-.route-track{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:0;align-items:center;margin-top:48px;}
-.route-stop{text-align:center;padding:40px 32px;border:1px solid var(--line);background:var(--cream);}
-.route-stop.active{background:var(--darker);border-color:var(--rust);}
-.route-stop-n{font-family:'Bebas Neue',sans-serif;font-size:12px;letter-spacing:4px;color:var(--rust);margin-bottom:12px;}
-.route-stop.active .route-stop-n{color:var(--rust-pale);}
-.route-stop-name{font-family:'Playfair Display',serif;font-size:19px;font-weight:700;color:var(--dark);margin-bottom:8px;}
-.route-stop.active .route-stop-name{color:var(--bone);}
-.route-stop-desc{font-family:'Cormorant Garamond',serif;font-size:13px;font-style:italic;color:var(--mid);line-height:1.5;}
-.route-stop.active .route-stop-desc{color:var(--dust);}
-.route-arrow{text-align:center;padding:0 16px;font-family:'Bebas Neue',sans-serif;font-size:24px;color:var(--line);}
-
-/* BOOK CTA */
-.book-cta{background:var(--adobe);padding:100px 72px;display:grid;grid-template-columns:1fr auto;gap:60px;align-items:center;}
-.book-cta-left h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(48px,5vw,80px);letter-spacing:1px;color:var(--bone);line-height:.9;margin-bottom:16px;}
-.book-cta-left p{font-family:'Cormorant Garamond',serif;font-size:18px;font-style:italic;color:rgba(242,237,228,.65);line-height:1.6;max-width:480px;}
-.book-cta-right{display:flex;flex-direction:column;gap:14px;align-items:flex-end;}
-.btn-book-lg{font-family:'Cormorant Garamond',serif;font-size:12px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--adobe);background:var(--bone);padding:20px 48px;text-decoration:none;display:inline-block;transition:background .3s,transform .2s;cursor:none;white-space:nowrap;}
-.btn-book-lg:hover{background:var(--cream);transform:translateY(-2px);}
-.book-note{font-family:'Cormorant Garamond',serif;font-size:13px;font-style:italic;color:rgba(242,237,228,.5);text-align:right;}
-
-/* FOOTER */
-footer{background:var(--darker);padding:72px;}
-.footer-inner{max-width:1500px;margin:0 auto;}
-.footer-top{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,.07);margin-bottom:32px;}
-.fbrand{font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:3px;color:var(--bone);line-height:1;margin-bottom:12px;}
-.ftag{font-family:'Cormorant Garamond',serif;font-size:14px;font-style:italic;color:var(--dust);line-height:1.5;margin-bottom:12px;}
-.floc{font-family:'Cormorant Garamond',serif;font-size:12px;letter-spacing:1px;color:rgba(255,255,255,.3);}
-.fcol-title{font-family:'Bebas Neue',sans-serif;font-size:13px;letter-spacing:3px;color:var(--bone);margin-bottom:16px;}
-.fcol a{display:block;font-family:'Cormorant Garamond',serif;font-size:13px;color:rgba(255,255,255,.4);text-decoration:none;margin-bottom:8px;transition:color .3s;cursor:none;}
-.fcol a:hover{color:rgba(255,255,255,.8);}
-.footer-bot{display:flex;justify-content:space-between;}
-.fcopy{font-family:'Cormorant Garamond',serif;font-size:12px;color:rgba(255,255,255,.2);}
-
-/* REVEAL */
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease;}
-.reveal.in{opacity:1;transform:translateY(0);}
-.reveal.d1{transition-delay:.1s;}.reveal.d2{transition-delay:.2s;}.reveal.d3{transition-delay:.3s;}
-@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
-
-@media(max-width:900px){
-  nav{padding:20px 24px;}
-  .hero-content{padding:0 32px 64px;grid-template-columns:1fr;}
-  .hero-right{display:none;}
-  .intro-band{grid-template-columns:1fr;}
-  .intro-left{border-right:none;border-bottom:1px solid rgba(242,237,228,.15);padding:48px 32px;}
-  .intro-right{padding:48px 32px;}
-  .gallery-grid{}
-  .rooms-sec,.history-sec,.amenities-sec,.route-sec,.book-cta{padding:72px 32px;}
-  .rooms-grid{grid-template-columns:1fr;}
-  .history-inner{grid-template-columns:1fr;gap:40px;}
-  .amenities-grid{grid-template-columns:1fr 1fr;}
-  .route-track{grid-template-columns:1fr;}
-  .route-arrow{transform:rotate(90deg);padding:12px 0;}
-  .book-cta{grid-template-columns:1fr;}
-  .book-cta-right{align-items:flex-start;}
-  .footer-top{grid-template-columns:1fr 1fr;}
-}
+  :root {
+    --bone: #F2EDE4; --cream: #EDE6D8; --dark: #1C1714; --darker: #110E0C;
+    --rust: #8B3A1A; --rust-lt: #B04A22; --rust-pale: #C4724A;
+    --mid: #7A6E62; --dust: #A89880; --line: #D4CAB8;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--darker); color: var(--bone); font-family: 'Source Serif 4', Georgia, serif; font-weight: 300; overflow-x: hidden; }
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 1.25rem 2.5rem; background: linear-gradient(180deg, rgba(17,14,12,0.9) 0%, transparent 100%); }
+  nav .logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.2rem; letter-spacing: 0.12em; color: var(--bone); text-decoration: none; }
+  nav .back { font-family: 'Source Serif 4', serif; font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--dust); text-decoration: none; }
+  nav .back:hover { color: var(--bone); }
+  .hero { position: relative; height: 88vh; min-height: 520px; overflow: hidden; }
+  .hero img { width: 100%; height: 100%; object-fit: cover; object-position: center 35%; display: block; }
+  .hero-overlay { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(17,14,12,.78) 0%, rgba(17,14,12,.12) 40%, transparent 68%); }
+  .hero-text { position: absolute; bottom: 3.5rem; left: 4rem; }
+  .hero-tag { font-family: 'Source Serif 4', serif; font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--rust-pale); margin-bottom: 0.6rem; }
+  .hero-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(3rem, 7vw, 5.5rem); line-height: 0.92; letter-spacing: 0.02em; color: var(--bone); margin-bottom: 1rem; }
+  .hero-sub { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-style: italic; color: var(--dust); max-width: 480px; line-height: 1.6; }
+  .container { max-width: 1280px; margin: 0 auto; padding: 0 2.5rem; }
+  .booking-bar { background: var(--rust); padding: 1.25rem 2.5rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+  .booking-bar-meta { display: flex; gap: 2.5rem; flex-wrap: wrap; }
+  .meta-label { font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(242,237,228,0.65); }
+  .meta-val { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; color: var(--bone); }
+  .book-btn { display: inline-block; padding: 0.75rem 2.25rem; background: var(--bone); color: var(--rust); font-family: 'Source Serif 4', serif; font-size: 0.75rem; font-weight: 400; letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none; transition: background 0.2s, color 0.2s; }
+  .book-btn:hover { background: var(--darker); color: var(--bone); }
+  .gallery { padding: 4rem 0; background: var(--darker); }
+  .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.2rem; }
+  .g-wide { grid-column: span 2; }
+  .gallery-grid img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .g-tall img { aspect-ratio: 3/4; }
+  .g-wide img { aspect-ratio: 16/9; }
+  .g-sq img { aspect-ratio: 1; }
+  .about { padding: 5rem 0; background: var(--dark); }
+  .about-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .section-label { font-family: 'Source Serif 4', serif; font-size: 0.7rem; font-weight: 400; letter-spacing: 0.25em; text-transform: uppercase; color: var(--rust-pale); margin-bottom: 0.8rem; }
+  .section-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(2rem, 4vw, 3rem); letter-spacing: 0.04em; color: var(--bone); line-height: 1; margin-bottom: 1.5rem; }
+  .section-body { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; font-weight: 300; line-height: 1.8; color: var(--dust); }
+  .feature-list { list-style: none; margin-top: 2rem; display: flex; flex-direction: column; gap: 0.75rem; }
+  .feature-list li { font-family: 'Source Serif 4', serif; font-size: 0.82rem; color: var(--dust); padding-left: 1.2rem; position: relative; letter-spacing: 0.04em; }
+  .feature-list li::before { content: '—'; position: absolute; left: 0; color: var(--rust-pale); }
+  .about-imgs { display: flex; flex-direction: column; gap: 0.2rem; }
+  .about-imgs img { width: 100%; height: auto; display: block; }
+  .pet-note { padding: 3rem 0; background: var(--darker); border-top: 1px solid rgba(212,202,184,0.1); border-bottom: 1px solid rgba(212,202,184,0.1); }
+  .pet-note-inner { display: flex; align-items: center; gap: 2rem; flex-wrap: wrap; }
+  .pet-icon { font-size: 2.5rem; }
+  .pet-text-head { font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; letter-spacing: 0.06em; color: var(--bone); margin-bottom: 0.3rem; }
+  .pet-text-body { font-family: 'Cormorant Garamond', serif; font-size: 0.95rem; font-style: italic; color: var(--dust); line-height: 1.55; }
+  .gallery2 { padding: 4rem 0; background: var(--darker); }
+  .gallery2-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.2rem; }
+  .gallery2-grid img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+  .book-final { padding: 5rem 0; background: var(--rust); text-align: center; }
+  .book-final .section-title { color: var(--bone); font-size: clamp(2.5rem, 5vw, 4rem); }
+  .book-final .section-body { color: rgba(242,237,228,0.75); max-width: 480px; margin: 1rem auto 0; }
+  .book-btn-light { display: inline-block; margin-top: 2rem; padding: 1rem 3rem; background: var(--bone); color: var(--rust); font-family: 'Source Serif 4', serif; font-size: 0.78rem; letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none; transition: background 0.2s; }
+  .book-btn-light:hover { background: var(--darker); color: var(--bone); }
+  footer { background: var(--darker); padding: 2.5rem 0; border-top: 1px solid rgba(212,202,184,0.08); }
+  .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+  .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 1rem; letter-spacing: 0.12em; color: var(--mid); }
+  .footer-links { display: flex; gap: 1.5rem; }
+  .footer-links a { font-family: 'Source Serif 4', serif; font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--mid); text-decoration: none; }
+  .footer-links a:hover { color: var(--dust); }
+  .footer-copy { font-family: 'Source Serif 4', serif; font-size: 0.68rem; color: var(--mid); }
+  @media (max-width: 768px) {
+    .hero-text { left: 1.5rem; } .about-inner { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; } .gallery2-grid { grid-template-columns: repeat(2, 1fr); }
+    .booking-bar { flex-direction: column; align-items: flex-start; } .container { padding: 0 1.5rem; }
+  }
 </style>
 </head>
 <body>
-<div class="cursor" id="cursor"></div>
-<div class="cursor-ring" id="cursorRing"></div>
 
 <nav>
-  <a href="index.html" class="nav-logo">Nathaniel Franklin</a>
-  <ul class="nav-links">
-    <li><a href="index.html#art">Art</a></li>
-    <li><a href="index.html#stays">Stays</a></li>
-    <li><a href="index.html#commission">Commission</a></li>
-    <li><a href="https://bookreserveraton.guestybookings.com/en/properties/673b92adc70ccf00135d0146" target="_blank" class="nav-book">Check Availability</a></li>
-  </ul>
+  <a href="index.html" class="logo">Nathaniel Franklin</a>
+  <a href="index.html" class="back">← All Properties</a>
 </nav>
 
-<!-- HERO -->
 <section class="hero">
-  <img src="casita_images/img_000.jpg" alt="The Casita — 1950s adobe, historic downtown Raton NM" class="hero-img">
+  <img src="images/casita-exterior.jpg" alt="The Casita — adobe stucco exterior with red windows">
   <div class="hero-overlay"></div>
-  <div class="hero-content">
-    <div class="hero-left">
-      <p class="hero-eyebrow">The Stays · Raton, New Mexico</p>
-      <h1 class="hero-title">The Casita</h1>
-      <p class="hero-sub">A 1950s adobe apartment above the garage bays. Bright, warm, colorful — the easy one on the block.</p>
-      <div class="hero-specs">
-        <div class="hero-spec">
-          <div class="hero-spec-n">1</div>
-          <div class="hero-spec-l">Queen Bed</div>
-        </div>
-        <div class="hero-spec-div"></div>
-        <div class="hero-spec">
-          <div class="hero-spec-n">1</div>
-          <div class="hero-spec-l">Full Bath</div>
-        </div>
-        <div class="hero-spec-div"></div>
-        <div class="hero-spec">
-          <div class="hero-spec-n">4</div>
-          <div class="hero-spec-l">Guests</div>
-        </div>
-        <div class="hero-spec-div"></div>
-        <div class="hero-spec">
-          <div class="hero-spec-n">1950s</div>
-          <div class="hero-spec-l">Built</div>
-        </div>
-      </div>
-      <div class="hero-ctas">
-        <a href="https://bookreserveraton.guestybookings.com/en/properties/673b92adc70ccf00135d0146" target="_blank" class="btn-solid">Check Availability</a>
-        <a href="#rooms" class="btn-ghost">See Inside</a>
-      </div>
-    </div>
-    <div class="hero-right">
-      <div class="hero-address">224</div>
-      <div class="hero-era">Est. 1950s · Raton, NM</div>
-    </div>
+  <div class="hero-text">
+    <div class="hero-tag">Raton, NM &nbsp;·&nbsp; Mid-Century &nbsp;·&nbsp; Pets Considered</div>
+    <h1 class="hero-title">The<br>Casita</h1>
+    <p class="hero-sub">Arched doorways, wide plank floors, serape throws. The most-reviewed property on the campus.</p>
   </div>
 </section>
 
-<!-- INTRO BAND -->
-<div class="intro-band">
-  <div class="intro-left">
-    <p class="intro-quote">"While the 1890s brick buildings next door were built for another era entirely, this one came up in the 1950s — <em>practical, post-war Raton</em>, adobe stucco over working garage bays. A different chapter of the same block. Restored and furnished with the same care."</p>
+<div class="booking-bar">
+  <div class="booking-bar-meta">
+    <div class="meta-item"><div class="meta-label">Sleeps</div><div class="meta-val">4 Guests</div></div>
+    <div class="meta-item"><div class="meta-label">Rating</div><div class="meta-val">★ 4.83 &nbsp;·&nbsp; 503 Reviews</div></div>
+    <div class="meta-item"><div class="meta-label">Location</div><div class="meta-val">Raton, New Mexico</div></div>
+    <div class="meta-item"><div class="meta-label">Pets</div><div class="meta-val">Considered</div></div>
   </div>
-  <div class="intro-right">
-    <div class="intro-facts">
-      <div class="intro-fact">
-        <span class="intro-fact-icon">Location</span>
-        <span class="intro-fact-text">224 · Historic downtown Raton · Next door to the Carriage House</span>
-      </div>
-      <div class="intro-fact">
-        <span class="intro-fact-icon">Layout</span>
-        <span class="intro-fact-text">Upstairs apartment · Exterior stair entry · Queen bedroom + living room with futon</span>
-      </div>
-      <div class="intro-fact">
-        <span class="intro-fact-icon">Style</span>
-        <span class="intro-fact-text">Southwestern textiles, wide plank hardwood floors, antique carved headboard, Talavera pottery</span>
-      </div>
-      <div class="intro-fact">
-        <span class="intro-fact-icon">Kitchen</span>
-        <span class="intro-fact-text">Full kitchen · Cast iron skillets · FranklinFab reclaimed wood shelf · Keurig</span>
-      </div>
-    </div>
-  </div>
+  <a href="https://bookreserveraton.guestybookings.com/en/properties/673b92ad" class="book-btn" target="_blank">Check Availability</a>
 </div>
 
-<!-- GALLERY -->
-<section class="gallery-sec">
+<section class="gallery">
   <div class="gallery-grid">
-    <div class="gcell gcell-span2">
-      <img src="casita_images/img_001.jpg" alt="Living and dining area">
-      <span class="gcell-label">Living · Dining</span>
-    </div>
-    <div class="gcell">
-      <img src="casita_images/img_002.jpg" alt="Antique carved headboard with art above">
-      <span class="gcell-label">Queen Bedroom</span>
-    </div>
-    <div class="gcell">
-      <img src="casita_images/img_003.jpg" alt="Cowboy artwork in reclaimed wood frame">
-      <span class="gcell-label">Art Throughout</span>
-    </div>
-    <div class="gcell">
-      <img src="casita_images/img_004.jpg" alt="FranklinFab reclaimed wood shelf with Talavera mugs">
-      <span class="gcell-label">FranklinFab Shelf</span>
-    </div>
-    <div class="gcell">
-      <img src="casita_images/img_005.jpg" alt="Full kitchen">
-      <span class="gcell-label">Full Kitchen</span>
-    </div>
-    <div class="gcell">
-      <img src="casita_images/img_006.jpg" alt="Cast iron skillets on FranklinFab shelf">
-      <span class="gcell-label">Cast Iron · Ready to Cook</span>
-    </div>
-    <div class="gcell">
-      <img src="casita_images/img_007.jpg" alt="Full bathroom with tub">
-      <span class="gcell-label">Full Bath · Tub + Shower</span>
-    </div>
+    <div class="g-wide"><img src="images/casita-living.jpg" alt="Living room with arched doorway and wide plank floors"></div>
+    <div class="g-tall"><img src="images/casita-bedroom.jpg" alt="Bedroom with carved headboard and wide plank floors"></div>
+    <div class="g-sq"><img src="images/casita-art.jpg" alt="Cowboy art detail with reclaimed wood frame"></div>
+    <div class="g-sq"><img src="images/casita-detail.jpg" alt="Cast iron skillet rack with Talavera pottery"></div>
+    <div class="g-wide"><img src="images/casita-living2.jpg" alt="Living room from opposite angle with serape rug"></div>
+    <div class="g-sq"><img src="images/casita-kitchen.jpg" alt="Kitchen with warm wood cabinets"></div>
   </div>
 </section>
 
-<!-- ROOMS -->
-<section id="rooms" class="rooms-sec">
-  <div class="reveal">
-    <p class="sec-eye">The Space</p>
-    <h2 class="sec-title">Warm. Bright.<br>Everything You Need.</h2>
-  </div>
-  <div class="rooms-grid">
-    <div class="room-panel reveal">
-      <img src="casita_images/img_008.jpg" alt="Queen bedroom">
-      <div class="room-overlay"></div>
-      <div class="room-content">
-        <p class="room-floor">Bedroom</p>
-        <h3 class="room-name">Queen Memory Foam</h3>
-        <p class="room-desc">Antique carved headboard, wide plank hardwood floors, original art on the walls. Bright windows, blue curtains, ceiling fan. The comfortable one.</p>
-        <div class="room-features">
-          <span class="room-feat">Queen Memory Foam</span>
-          <span class="room-feat">Antique Headboard</span>
-          <span class="room-feat">Hardwood Floors</span>
-          <span class="room-feat">Original Art</span>
-          <span class="room-feat">Ceiling Fan</span>
-        </div>
+<section class="about">
+  <div class="container">
+    <div class="about-inner">
+      <div class="about-text">
+        <p class="section-label">About the Property</p>
+        <h2 class="section-title">Southwest<br>Soul</h2>
+        <p class="section-body">The Casita predates New Mexico statehood — mid-century in character, deeply southwestern in spirit. Arched doorways, wide plank floors, Talavera pottery on the shelves, a serape on the chair. It's the kind of place that feels like you've been here before, even on your first night.</p>
+        <p class="section-body" style="margin-top:1rem;">The only pet-friendly property on the Raton campus. Bring them if it makes sense — just ask first.</p>
+        <ul class="feature-list">
+          <li>2 bedrooms, sleeps 4 guests</li>
+          <li>Wide plank original floors</li>
+          <li>Arched doorways throughout</li>
+          <li>Talavera pottery and southwestern décor</li>
+          <li>Shared campus with Gallery House & Carriage House</li>
+          <li>503 reviews — highest review count in the portfolio</li>
+          <li>Pets considered — $50/$75 fee + $150 deposit</li>
+          <li>Ask about the loyalty rate for direct booking</li>
+        </ul>
       </div>
-    </div>
-    <div class="room-panel reveal d1">
-      <img src="casita_images/img_009.jpg" alt="Living room with electric stove and TV">
-      <div class="room-overlay"></div>
-      <div class="room-content">
-        <p class="room-floor">Living Room</p>
-        <h3 class="room-name">Living & Dining</h3>
-        <p class="room-desc">Open living and dining with a futon sofa that sleeps two more. Electric stove, flat screen TV, southwestern rugs and textiles throughout. Electric fireplace for cool Raton nights.</p>
-        <div class="room-features">
-          <span class="room-feat">Futon Sofa · Sleeps 2</span>
-          <span class="room-feat">Flat Screen TV</span>
-          <span class="room-feat">Electric Fireplace</span>
-          <span class="room-feat">Dining Table</span>
-          <span class="room-feat">Southwestern Textiles</span>
-        </div>
+      <div class="about-imgs">
+        <img src="images/casita-bedroom2.jpg" alt="Bedroom close detail, carved headboard, mustard bedding">
+        <img src="images/casita-chair.jpg" alt="Antique chair with serape blanket — southwestern detail">
       </div>
     </div>
   </div>
 </section>
 
-<!-- HISTORY -->
-<section class="history-sec">
-  <div class="history-inner">
-    <div class="history-left reveal">
-      <div class="history-year">1950s</div>
-      <p class="history-body">By the time this building went up, Raton's railroad era was decades past. The town had settled into itself — a working community along I-25, practical and self-sufficient. Adobe construction, garage bays below, living quarters above. Built for function, built to last.</p>
-      <p class="history-body">It sits at 224, right next to the 1890s brick buildings at 226 — the same block, sixty years apart. Two different eras of Raton construction, side by side.</p>
-    </div>
-    <div class="history-right reveal d1">
-      <p class="history-pull">"The 1890s buildings next door were built during a boom. This one was built during the long steady work that came after. Both are still standing."</p>
-      <div class="history-details">
-        <div class="hd-item">
-          <p class="hd-label">Era</p>
-          <p class="hd-value">1950s · Post-War Raton</p>
-        </div>
-        <div class="hd-item">
-          <p class="hd-label">Construction</p>
-          <p class="hd-value">Adobe stucco · Two stories</p>
-        </div>
-        <div class="hd-item">
-          <p class="hd-label">Address</p>
-          <p class="hd-value">224 · Historic Downtown</p>
-        </div>
-        <div class="hd-item">
-          <p class="hd-label">Restored by</p>
-          <p class="hd-value">Nathaniel Franklin · by hand</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- AMENITIES -->
-<section class="amenities-sec">
-  <div class="amenities-inner">
-    <div class="reveal">
-      <p class="sec-eye" style="color:var(--adobe-lt);">What's Included</p>
-      <h2 class="sec-title" style="color:var(--bone);">The Details</h2>
-    </div>
-    <div class="amenities-grid">
-      <div class="amenity-cell reveal">
-        <div class="amenity-icon">BED</div>
-        <div class="amenity-name">Queen Memory Foam</div>
-        <div class="amenity-desc">Antique carved headboard, hardwood floors, original art</div>
-      </div>
-      <div class="amenity-cell reveal d1">
-        <div class="amenity-icon">SLEEP</div>
-        <div class="amenity-name">Futon Sofa</div>
-        <div class="amenity-desc">Sleeps two more in the living room · Sleeps 4 total</div>
-      </div>
-      <div class="amenity-cell reveal d2">
-        <div class="amenity-icon">BATH</div>
-        <div class="amenity-name">Full Bath</div>
-        <div class="amenity-desc">Tub and shower · White subway tile</div>
-      </div>
-      <div class="amenity-cell reveal d3">
-        <div class="amenity-icon">COOK</div>
-        <div class="amenity-name">Full Kitchen</div>
-        <div class="amenity-desc">Cast iron skillets · Keurig · Fully equipped for real cooking</div>
-      </div>
-      <div class="amenity-cell reveal">
-        <div class="amenity-icon">FAB</div>
-        <div class="amenity-name">FranklinFab Shelf</div>
-        <div class="amenity-desc">Reclaimed wood + pressed tin · Built by hand in the studio</div>
-      </div>
-      <div class="amenity-cell reveal d1">
-        <div class="amenity-icon">FIRE</div>
-        <div class="amenity-name">Electric Fireplace</div>
-        <div class="amenity-desc">For cool New Mexico evenings</div>
-      </div>
-      <div class="amenity-cell reveal d2">
-        <div class="amenity-icon">WALK</div>
-        <div class="amenity-name">Walkable Downtown</div>
-        <div class="amenity-desc">Steps from dining, shops, and the historic district</div>
-      </div>
-      <div class="amenity-cell reveal d3">
-        <div class="amenity-icon">WIFI</div>
-        <div class="amenity-name">Fast WiFi</div>
-        <div class="amenity-desc">Works well for remote work and extended stays</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- FRANKLIN ROUTE -->
-<section class="route-sec">
-  <div class="route-inner">
-    <div class="reveal">
-      <p class="sec-eye">The Franklin Route</p>
-      <h2 class="sec-title">Stay the Whole Story</h2>
-      <p style="font-family:'Cormorant Garamond',serif;font-size:17px;font-style:italic;color:var(--mid);margin-top:16px;max-width:560px;line-height:1.65;">Three Franklin properties across northeastern New Mexico. Each one a different era, a different character. Together, the full picture.</p>
-    </div>
-    <div class="route-track reveal" style="margin-top:48px;">
-      <div class="route-stop active">
-        <p class="route-stop-n">Stop 01 · Raton</p>
-        <h3 class="route-stop-name">The Casita</h3>
-        <p class="route-stop-desc">1950s adobe. Downtown Raton. Warm and colorful. You are here.</p>
-      </div>
-      <div class="route-arrow">→</div>
-      <div class="route-stop">
-        <p class="route-stop-n">Stop 02 · Raton</p>
-        <h3 class="route-stop-name">The Gallery House</h3>
-        <p class="route-stop-desc">1890s Queen Anne Victorian. Art in every room. FranklinFab throughout.</p>
-      </div>
-      <div class="route-arrow">→</div>
-      <div class="route-stop">
-        <p class="route-stop-n">Stop 03 · 40 min south</p>
-        <h3 class="route-stop-name">Capulin View House</h3>
-        <p class="route-stop-desc">Working ranch. Volcano views. Dark sky stargazing. Hot tub.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- BOOK CTA -->
-<section class="book-cta">
-  <div class="book-cta-left reveal">
-    <h2>1950s Adobe.<br>Restored by hand.<br>Ready now.</h2>
-    <p>Queen memory foam, full kitchen, southwestern character throughout. Historic Raton at its most colorful.</p>
-  </div>
-  <div class="book-cta-right reveal d1">
-    <a href="https://bookreserveraton.guestybookings.com/en/properties/673b92adc70ccf00135d0146" target="_blank" class="btn-book-lg">Check Availability</a>
-    <p class="book-note">Direct booking · No third-party fees</p>
-    <a href="index.html#stays" class="btn-ghost" style="color:rgba(242,237,228,.5);margin-top:8px;">View All Properties</a>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer>
-  <div class="footer-inner">
-    <div class="footer-top">
+<!-- PET NOTE -->
+<section class="pet-note">
+  <div class="container">
+    <div class="pet-note-inner">
+      <div class="pet-icon">🐾</div>
       <div>
-        <div class="fbrand">Nathaniel<br>Franklin</div>
-        <div class="ftag">Finding beauty<br>in the abandoned.</div>
-        <div class="floc" style="margin-top:16px;">Raton · Des Moines<br>Northeastern New Mexico</div>
+        <div class="pet-text-head">Pets Considered</div>
+        <div class="pet-text-body">The Casita is the only pet-friendly property on the campus. Well-behaved dogs are welcome with prior approval. $50–$75 pet fee plus a $150 refundable deposit applies. Reach out before booking to confirm your pet.</div>
       </div>
-      <div class="fcol">
-        <p class="fcol-title">The Stays</p>
+    </div>
+  </div>
+</section>
+
+<section class="gallery2">
+  <div class="container">
+    <div class="gallery2-grid">
+      <img src="images/casita-living3.jpg" alt="Living room with sofa and arched doorway leading to kitchen">
+      <img src="images/casita-books.jpg" alt="Succulent and books detail on wooden shelf">
+      <img src="images/casita-exterior.jpg" alt="Casita adobe exterior, red windows">
+      <img src="images/casita-kitchen.jpg" alt="Kitchen with warm wood tones">
+    </div>
+  </div>
+</section>
+
+<section class="book-final">
+  <div class="container">
+    <h2 class="section-title">Ready to Stay?</h2>
+    <p class="section-body">503 reviews and counting. The most reviewed property on the campus. Check availability or reach out about the loyalty rate.</p>
+    <a href="https://bookreserveraton.guestybookings.com/en/properties/673b92ad" class="book-btn-light" target="_blank">Check Availability</a>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <a href="index.html" class="footer-logo">Nathaniel Franklin</a>
+      <div class="footer-links">
         <a href="gallery-house.html">Gallery House</a>
         <a href="carriage-house.html">Carriage House</a>
-        <a href="casita.html">The Casita</a>
-        <a href="bunkhouse.html">Capulin View House</a>
+        <a href="bunkhouse.html">Bunkhouse</a>
+        <a href="https://prairiepunkgallery.com">Gallery</a>
       </div>
-      <div class="fcol">
-        <p class="fcol-title">The Art</p>
-        <a href="index.html#art">Available Works</a>
-        <a href="index.html#prints">Archival Prints</a>
-        <a href="index.html#commission">Commission</a>
-        <a href="https://prairiepunkgallery.com" target="_blank">Prairie Punk Gallery</a>
-      </div>
-      <div class="fcol">
-        <p class="fcol-title">Follow</p>
-        <a href="https://instagram.com/thenathanielfranklin" target="_blank">@thenathanielfranklin</a>
-        <a href="https://instagram.com/prairiepunkgallery" target="_blank">@prairiepunkgallery</a>
-        <a href="https://youtube.com" target="_blank">YouTube · Prairie Punk</a>
-        <a href="https://theboozybotanist.com" target="_blank">The Boozy Botanist</a>
-      </div>
-    </div>
-    <div class="footer-bot">
-      <p class="fcopy">© 2025 Nathaniel Franklin. All rights reserved.</p>
-      <p class="fcopy">nathanielfranklin.com</p>
+      <div class="footer-copy">© 2026 Nathaniel Franklin</div>
     </div>
   </div>
 </footer>
 
-<script>
-const cur = document.getElementById('cursor');
-const ring = document.getElementById('cursorRing');
-let mx=0,my=0;
-document.addEventListener('mousemove',e=>{ mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'; });
-setInterval(()=>{ring.style.left=mx+'px';ring.style.top=my+'px';},80);
-const els=document.querySelectorAll('.reveal');
-const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');});},{threshold:0.06});
-els.forEach(el=>obs.observe(el));
-</script>
 </body>
 </html>

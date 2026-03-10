@@ -3,534 +3,190 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Carriage House — Nathaniel Franklin · Raton, NM</title>
-<meta name="description" content="An 1890s brick building in historic downtown Raton. King suite upstairs, private yard, original art throughout. Book direct.">
+<title>Carriage House — Nathaniel Franklin</title>
+<meta name="description" content="An 1800s brick cottage in Raton, NM. Exposed brick gable, king bed, private patio. Sleeps 4. 457 reviews.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Bebas+Neue&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,500;1,8..60,300;1,8..60,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;1,8..60,300&display=swap" rel="stylesheet">
 <style>
-*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
-:root{
-  --bone:#F2EDE4;--cream:#EDE6D8;--parchment:#E5DDD0;
-  --dark:#1C1714;--darker:#110E0C;
-  --rust:#8B3A1A;--rust-lt:#B04A22;--rust-pale:#C4724A;
-  --mid:#7A6E62;--dust:#A89880;--line:#D4CAB8;
-  --blue:#3B5A8C;--blue-lt:#4A72B0;
-}
-html{scroll-behavior:smooth;}
-body{background:var(--bone);color:var(--dark);font-family:'Source Serif 4',Georgia,serif;overflow-x:hidden;cursor:none;}
-.cursor{position:fixed;width:6px;height:6px;background:var(--rust);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);}
-.cursor-ring{position:fixed;width:28px;height:28px;border:1px solid var(--rust);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);opacity:.4;transition:left .1s,top .1s;}
-
-/* NAV */
-nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;justify-content:space-between;align-items:center;padding:24px 56px;background:linear-gradient(to bottom,rgba(17,14,12,.75) 0%,transparent 100%);}
-.nav-logo{font-family:'Cormorant Garamond',serif;font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--bone);text-decoration:none;opacity:0;animation:fadeUp .8s .2s forwards;}
-.nav-links{display:flex;gap:36px;list-style:none;opacity:0;animation:fadeUp .8s .4s forwards;align-items:center;}
-.nav-links a{font-family:'Cormorant Garamond',serif;font-size:12px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(242,237,228,.75);text-decoration:none;transition:color .3s;cursor:none;}
-.nav-links a:hover{color:var(--bone);}
-.nav-book{background:var(--rust);padding:10px 22px;color:var(--bone)!important;letter-spacing:2px;}
-.nav-book:hover{background:var(--rust-lt)!important;}
-
-/* HERO — two-column split */
-.hero{height:100vh;min-height:700px;display:grid;grid-template-columns:42% 58%;overflow:hidden;}
-.hero-left{display:flex;flex-direction:column;justify-content:flex-end;padding:140px 64px 90px;background:var(--darker);position:relative;z-index:2;overflow:hidden;}
-.hero-brick-texture{position:absolute;inset:0;opacity:.04;background-image:repeating-linear-gradient(0deg,transparent,transparent 28px,rgba(255,255,255,.6) 28px,rgba(255,255,255,.6) 30px),repeating-linear-gradient(90deg,transparent,transparent 60px,rgba(255,255,255,.3) 60px,rgba(255,255,255,.3) 62px);}
-.hero-eyebrow{font-family:'Cormorant Garamond',serif;font-size:11px;letter-spacing:5px;text-transform:uppercase;color:var(--rust-pale);margin-bottom:16px;opacity:0;animation:fadeUp .9s .5s forwards;position:relative;z-index:2;}
-.hero-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(72px,8vw,120px);line-height:.88;letter-spacing:2px;color:var(--bone);margin-bottom:16px;opacity:0;animation:fadeUp .9s .7s forwards;position:relative;z-index:2;}
-.hero-title span{display:block;color:var(--rust-pale);font-size:.55em;letter-spacing:6px;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;margin-bottom:8px;}
-.hero-rule{width:48px;height:1px;background:var(--rust);margin-bottom:22px;opacity:0;animation:expandLine .8s .95s forwards;position:relative;z-index:2;}
-.hero-tagline{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:300;font-style:italic;color:rgba(242,237,228,.5);line-height:1.7;max-width:360px;margin-bottom:40px;opacity:0;animation:fadeUp .9s 1.1s forwards;position:relative;z-index:2;}
-.hero-specs{display:flex;gap:32px;margin-bottom:40px;opacity:0;animation:fadeUp .9s 1.2s forwards;position:relative;z-index:2;}
-.hero-spec{text-align:center;}
-.hero-spec-n{font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:2px;color:var(--bone);line-height:1;}
-.hero-spec-l{font-family:'Cormorant Garamond',serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--dust);}
-.hero-spec-div{width:1px;background:rgba(255,255,255,.1);align-self:stretch;}
-.hero-ctas{display:flex;gap:16px;align-items:center;opacity:0;animation:fadeUp .9s 1.35s forwards;position:relative;z-index:2;flex-wrap:wrap;}
-.btn-solid{font-family:'Cormorant Garamond',serif;font-size:11px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--bone);background:var(--rust);padding:16px 32px;text-decoration:none;display:inline-block;transition:background .3s,transform .2s;cursor:none;}
-.btn-solid:hover{background:var(--rust-lt);transform:translateY(-2px);}
-.btn-ghost{font-family:'Cormorant Garamond',serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:rgba(242,237,228,.5);text-decoration:none;display:inline-flex;align-items:center;gap:10px;transition:color .3s,gap .3s;cursor:none;}
-.btn-ghost:hover{color:var(--bone);gap:16px;}
-.btn-ghost::after{content:'→';font-size:14px;}
-
-/* HERO RIGHT — photo stack */
-.hero-right{position:relative;overflow:hidden;background:var(--darker);}
-.hero-main-img{width:100%;height:100%;object-fit:cover;display:block;}
-.hero-overlay{position:absolute;inset:0;background:linear-gradient(to right,rgba(17,14,12,.35) 0%,transparent 30%);}
-.hero-badge{position:absolute;bottom:48px;right:48px;text-align:right;z-index:3;}
-.hero-badge-era{font-family:'Cormorant Garamond',serif;font-size:11px;letter-spacing:4px;text-transform:uppercase;color:rgba(242,237,228,.5);margin-bottom:6px;}
-.hero-badge-address{font-family:'Bebas Neue',sans-serif;font-size:48px;letter-spacing:4px;color:rgba(242,237,228,.15);line-height:1;}
-
-
-/* INTRO BAND */
-.intro-band{background:var(--rust);display:grid;grid-template-columns:1fr 1fr;}
-.intro-left{padding:56px 72px;border-right:1px solid rgba(242,237,228,.15);}
-.intro-right{padding:56px 72px;display:flex;align-items:center;}
-.intro-quote{font-family:'Playfair Display',serif;font-size:clamp(17px,1.8vw,22px);font-style:italic;color:var(--bone);line-height:1.6;}
-.intro-quote em{font-style:normal;font-weight:700;}
-.intro-facts{display:flex;flex-direction:column;gap:16px;}
-.intro-fact{display:flex;align-items:flex-start;gap:16px;}
-.intro-fact-icon{font-family:'Bebas Neue',sans-serif;font-size:11px;letter-spacing:3px;color:rgba(242,237,228,.4);text-transform:uppercase;flex-shrink:0;width:80px;padding-top:2px;}
-.intro-fact-text{font-family:'Cormorant Garamond',serif;font-size:16px;color:rgba(242,237,228,.85);line-height:1.5;}
-
-/* GALLERY MOSAIC */
-.gallery-sec{padding:80px 0 0;background:var(--darker);}
-.gallery-head{padding:0 72px 48px;display:flex;justify-content:space-between;align-items:flex-end;}
-.sec-eye{font-family:'Cormorant Garamond',serif;font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--rust-pale);margin-bottom:10px;}
-.sec-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(40px,4.5vw,60px);letter-spacing:1px;color:var(--bone);line-height:.95;}
-.mosaic{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;}
-.mosaic-cell{overflow:hidden;position:relative;cursor:none;background:var(--darker);}
-.mosaic-cell img{width:100%;height:auto;display:block;transition:transform .7s ease;}
-.mosaic-cell:hover img{transform:scale(1.02);}
-.mosaic-span2{grid-column:span 2;}
-.mosaic-label{position:absolute;bottom:16px;left:16px;font-family:'Cormorant Garamond',serif;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.55);}
-
-/* ROOM BREAKDOWN */
-.rooms-sec{padding:100px 72px;max-width:1500px;margin:0 auto;}
-.rooms-grid{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-top:64px;}
-.room-panel{overflow:hidden;cursor:none;background:var(--darker);}
-.room-panel-img{overflow:hidden;}
-.room-panel-img img{width:100%;height:auto;display:block;transition:transform .7s;}
-.room-panel:hover .room-panel-img img{transform:scale(1.02);}
-.room-overlay{display:none;}
-.room-content{padding:32px 40px 36px;}
-.room-floor{font-family:'Cormorant Garamond',serif;font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--rust-pale);margin-bottom:10px;}
-.room-name{font-family:'Bebas Neue',sans-serif;font-size:40px;letter-spacing:1px;color:var(--bone);line-height:1;margin-bottom:14px;}
-.room-desc{font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:300;color:rgba(242,237,228,.72);line-height:1.7;}
-.room-features{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px;}
-.room-feat{font-family:'Cormorant Garamond',serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(242,237,228,.45);border:1px solid rgba(255,255,255,.14);padding:5px 12px;}
-
-/* HISTORY SECTION */
-.history-sec{background:var(--cream);padding:100px 72px;}
-.history-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1.4fr;gap:80px;align-items:start;}
-.history-left{}
-.history-year{font-family:'Bebas Neue',sans-serif;font-size:clamp(80px,10vw,140px);color:var(--line);line-height:.85;margin-bottom:24px;}
-.history-body{font-family:'Source Serif 4',serif;font-size:16px;font-weight:300;color:var(--mid);line-height:1.85;}
-.history-body + .history-body{margin-top:20px;}
-.history-right{padding-top:20px;}
-.history-pull{font-family:'Playfair Display',serif;font-size:clamp(20px,2.2vw,28px);font-style:italic;color:var(--dark);line-height:1.5;border-left:3px solid var(--rust);padding-left:32px;margin-bottom:40px;}
-.history-details{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
-.hd-item{}
-.hd-label{font-family:'Cormorant Garamond',serif;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--dust);margin-bottom:6px;}
-.hd-value{font-family:'Source Serif 4',serif;font-size:15px;color:var(--dark);line-height:1.5;}
-
-/* AMENITIES */
-.amenities-sec{background:var(--darker);padding:100px 72px;}
-.amenities-inner{max-width:1400px;margin:0 auto;}
-.amenities-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.06);margin-top:64px;}
-.amenity-cell{background:var(--darker);padding:32px 28px;}
-.amenity-icon{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:2px;color:var(--rust-pale);margin-bottom:10px;}
-.amenity-name{font-family:'Cormorant Garamond',serif;font-size:14px;font-weight:600;color:var(--bone);margin-bottom:6px;}
-.amenity-desc{font-family:'Cormorant Garamond',serif;font-size:13px;color:var(--dust);line-height:1.5;font-style:italic;}
-
-/* ROUTE SECTION */
-.route-sec{padding:100px 72px;background:var(--bone);}
-.route-inner{max-width:1400px;margin:0 auto;}
-.route-track{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:0;align-items:center;margin-top:64px;}
-.route-stop{text-align:center;padding:40px 32px;border:1px solid var(--line);background:var(--cream);}
-.route-stop.active{background:var(--darker);border-color:var(--rust);}
-.route-stop-n{font-family:'Bebas Neue',sans-serif;font-size:13px;letter-spacing:4px;color:var(--rust);margin-bottom:12px;}
-.route-stop.active .route-stop-n{color:var(--rust-pale);}
-.route-stop-name{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--dark);margin-bottom:8px;}
-.route-stop.active .route-stop-name{color:var(--bone);}
-.route-stop-desc{font-family:'Cormorant Garamond',serif;font-size:13px;font-style:italic;color:var(--mid);line-height:1.5;}
-.route-stop.active .route-stop-desc{color:var(--dust);}
-.route-arrow{text-align:center;padding:0 16px;font-family:'Bebas Neue',sans-serif;font-size:24px;color:var(--line);}
-
-/* BOOK CTA */
-.book-cta{background:var(--rust);padding:100px 72px;display:grid;grid-template-columns:1fr auto;gap:60px;align-items:center;}
-.book-cta-left h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(48px,5vw,80px);letter-spacing:1px;color:var(--bone);line-height:.9;margin-bottom:16px;}
-.book-cta-left p{font-family:'Cormorant Garamond',serif;font-size:18px;font-style:italic;color:rgba(242,237,228,.65);line-height:1.6;max-width:480px;}
-.book-cta-right{display:flex;flex-direction:column;gap:16px;align-items:flex-end;}
-.btn-book-lg{font-family:'Cormorant Garamond',serif;font-size:12px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--rust);background:var(--bone);padding:20px 48px;text-decoration:none;display:inline-block;transition:background .3s,transform .2s;cursor:none;white-space:nowrap;}
-.btn-book-lg:hover{background:var(--cream);transform:translateY(-2px);}
-.book-note{font-family:'Cormorant Garamond',serif;font-size:13px;font-style:italic;color:rgba(242,237,228,.5);text-align:right;}
-
-/* FOOTER */
-footer{background:var(--darker);padding:72px;}
-.footer-inner{max-width:1500px;margin:0 auto;}
-.footer-top{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,.07);margin-bottom:32px;}
-.fbrand{font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:3px;color:var(--bone);line-height:1;margin-bottom:12px;}
-.ftag{font-family:'Cormorant Garamond',serif;font-size:14px;font-style:italic;color:var(--dust);line-height:1.5;margin-bottom:12px;}
-.floc{font-family:'Cormorant Garamond',serif;font-size:12px;letter-spacing:1px;color:rgba(255,255,255,.3);}
-.fcol-title{font-family:'Bebas Neue',sans-serif;font-size:13px;letter-spacing:3px;color:var(--bone);margin-bottom:16px;}
-.fcol a{display:block;font-family:'Cormorant Garamond',serif;font-size:13px;color:rgba(255,255,255,.4);text-decoration:none;margin-bottom:8px;transition:color .3s;cursor:none;}
-.fcol a:hover{color:rgba(255,255,255,.8);}
-.footer-bot{display:flex;justify-content:space-between;align-items:center;}
-.fcopy{font-family:'Cormorant Garamond',serif;font-size:12px;color:rgba(255,255,255,.2);}
-
-/* REVEAL */
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease;}
-.reveal.in{opacity:1;transform:translateY(0);}
-.reveal.d1{transition-delay:.1s;}.reveal.d2{transition-delay:.2s;}.reveal.d3{transition-delay:.3s;}
-
-@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
-@keyframes expandLine{from{width:0}to{width:48px}}
-
-@media(max-width:900px){
-  nav{padding:20px 24px;}
-  .hero{grid-template-columns:1fr;}
-  .hero-right{height:55vh;}
-  .hero-left{padding:120px 32px 64px;}
-  .intro-band{grid-template-columns:1fr;}
-  .intro-left{border-right:none;border-bottom:1px solid rgba(242,237,228,.15);padding:48px 32px;}
-  .intro-right{padding:48px 32px;}
-  .gallery-head{padding:0 32px 40px;}
-  .mosaic{grid-template-rows:240px 180px;}
-  .rooms-sec,.history-sec,.amenities-sec,.route-sec,.book-cta{padding:72px 32px;}
-  .rooms-grid{grid-template-columns:1fr;}
-  .history-inner{grid-template-columns:1fr;gap:48px;}
-  .amenities-grid{grid-template-columns:1fr 1fr;}
-  .route-track{grid-template-columns:1fr;}
-  .route-arrow{transform:rotate(90deg);padding:12px 0;}
-  .book-cta{grid-template-columns:1fr;}
-  .book-cta-right{align-items:flex-start;}
-  .footer-top{grid-template-columns:1fr 1fr;}
-}
+  :root {
+    --bone: #F2EDE4; --cream: #EDE6D8; --dark: #1C1714; --darker: #110E0C;
+    --rust: #8B3A1A; --rust-lt: #B04A22; --rust-pale: #C4724A;
+    --mid: #7A6E62; --dust: #A89880; --line: #D4CAB8;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--darker); color: var(--bone); font-family: 'Source Serif 4', Georgia, serif; font-weight: 300; overflow-x: hidden; }
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 1.25rem 2.5rem; background: linear-gradient(180deg, rgba(17,14,12,0.9) 0%, transparent 100%); }
+  nav .logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.2rem; letter-spacing: 0.12em; color: var(--bone); text-decoration: none; }
+  nav .back { font-family: 'Source Serif 4', serif; font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--dust); text-decoration: none; }
+  nav .back:hover { color: var(--bone); }
+  .hero { position: relative; height: 88vh; min-height: 520px; overflow: hidden; }
+  .hero img { width: 100%; height: 100%; object-fit: cover; object-position: center 40%; display: block; }
+  .hero-overlay { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(17,14,12,.78) 0%, rgba(17,14,12,.12) 40%, transparent 68%); }
+  .hero-text { position: absolute; bottom: 3.5rem; left: 4rem; }
+  .hero-tag { font-family: 'Source Serif 4', serif; font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--rust-pale); margin-bottom: 0.6rem; }
+  .hero-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(3rem, 7vw, 5.5rem); line-height: 0.92; letter-spacing: 0.02em; color: var(--bone); margin-bottom: 1rem; }
+  .hero-sub { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-style: italic; color: var(--dust); max-width: 480px; line-height: 1.6; }
+  .container { max-width: 1280px; margin: 0 auto; padding: 0 2.5rem; }
+  .booking-bar { background: var(--rust); padding: 1.25rem 2.5rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+  .booking-bar-meta { display: flex; gap: 2.5rem; flex-wrap: wrap; }
+  .meta-label { font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(242,237,228,0.65); }
+  .meta-val { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; color: var(--bone); }
+  .book-btn { display: inline-block; padding: 0.75rem 2.25rem; background: var(--bone); color: var(--rust); font-family: 'Source Serif 4', serif; font-size: 0.75rem; font-weight: 400; letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none; transition: background 0.2s, color 0.2s; }
+  .book-btn:hover { background: var(--darker); color: var(--bone); }
+  .gallery { padding: 4rem 0; background: var(--darker); }
+  .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.2rem; }
+  .g-wide { grid-column: span 2; }
+  .gallery-grid img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .g-tall img { aspect-ratio: 3/4; }
+  .g-wide img { aspect-ratio: 16/9; }
+  .g-sq img { aspect-ratio: 1; }
+  .about { padding: 5rem 0; background: var(--dark); }
+  .about-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .section-label { font-family: 'Source Serif 4', serif; font-size: 0.7rem; font-weight: 400; letter-spacing: 0.25em; text-transform: uppercase; color: var(--rust-pale); margin-bottom: 0.8rem; }
+  .section-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(2rem, 4vw, 3rem); letter-spacing: 0.04em; color: var(--bone); line-height: 1; margin-bottom: 1.5rem; }
+  .section-body { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; font-weight: 300; line-height: 1.8; color: var(--dust); }
+  .feature-list { list-style: none; margin-top: 2rem; display: flex; flex-direction: column; gap: 0.75rem; }
+  .feature-list li { font-family: 'Source Serif 4', serif; font-size: 0.82rem; color: var(--dust); padding-left: 1.2rem; position: relative; letter-spacing: 0.04em; }
+  .feature-list li::before { content: '—'; position: absolute; left: 0; color: var(--rust-pale); }
+  .about-imgs { display: flex; flex-direction: column; gap: 0.2rem; }
+  .about-imgs img { width: 100%; height: auto; display: block; }
+  .feature-shot { padding: 4rem 0; background: var(--darker); }
+  .feature-shot-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 0.2rem; }
+  .feature-shot-inner img { width: 100%; height: auto; display: block; }
+  .feature-shot-text { display: flex; flex-direction: column; justify-content: center; padding: 3rem; }
+  .blockquote { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.2rem, 2vw, 1.6rem); font-style: italic; font-weight: 300; color: var(--bone); line-height: 1.55; border-left: 2px solid var(--rust); padding-left: 1.75rem; margin-bottom: 1.5rem; }
+  .gallery2 { padding: 0 0 4rem 0; background: var(--darker); }
+  .gallery2-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.2rem; }
+  .gallery2-grid img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+  .book-final { padding: 5rem 0; background: var(--rust); text-align: center; }
+  .book-final .section-title { color: var(--bone); font-size: clamp(2.5rem, 5vw, 4rem); }
+  .book-final .section-body { color: rgba(242,237,228,0.75); max-width: 480px; margin: 1rem auto 0; }
+  .book-btn-light { display: inline-block; margin-top: 2rem; padding: 1rem 3rem; background: var(--bone); color: var(--rust); font-family: 'Source Serif 4', serif; font-size: 0.78rem; letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none; transition: background 0.2s; }
+  .book-btn-light:hover { background: var(--darker); color: var(--bone); }
+  footer { background: var(--darker); padding: 2.5rem 0; border-top: 1px solid rgba(212,202,184,0.08); }
+  .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+  .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 1rem; letter-spacing: 0.12em; color: var(--mid); }
+  .footer-links { display: flex; gap: 1.5rem; }
+  .footer-links a { font-family: 'Source Serif 4', serif; font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--mid); text-decoration: none; }
+  .footer-links a:hover { color: var(--dust); }
+  .footer-copy { font-family: 'Source Serif 4', serif; font-size: 0.68rem; color: var(--mid); }
+  @media (max-width: 768px) {
+    .hero-text { left: 1.5rem; } .about-inner { grid-template-columns: 1fr; } .feature-shot-inner { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; } .gallery2-grid { grid-template-columns: repeat(2, 1fr); }
+    .booking-bar { flex-direction: column; align-items: flex-start; } .container { padding: 0 1.5rem; }
+  }
 </style>
 </head>
 <body>
-<div class="cursor" id="cursor"></div>
-<div class="cursor-ring" id="cursorRing"></div>
 
-<!-- NAV -->
 <nav>
-  <a href="index.html" class="nav-logo">Nathaniel Franklin</a>
-  <ul class="nav-links">
-    <li><a href="index.html#art">Art</a></li>
-    <li><a href="index.html#stays">Stays</a></li>
-    <li><a href="index.html#commission">Commission</a></li>
-    <li><a href="https://bookreserveraton.guestybookings.com/en/properties/673b92b8aec484008278efff" target="_blank" class="nav-book">Check Availability</a></li>
-  </ul>
+  <a href="index.html" class="logo">Nathaniel Franklin</a>
+  <a href="index.html" class="back">← All Properties</a>
 </nav>
 
-<!-- HERO -->
 <section class="hero">
-  <div class="hero-left">
-    <div class="hero-brick-texture"></div>
-    <p class="hero-eyebrow">The Stays · Raton, New Mexico</p>
-    <h1 class="hero-title">
-      <span>Historic Downtown</span>
-      The Carriage House
-    </h1>
-    <div class="hero-rule"></div>
-    <p class="hero-tagline">An 1890s brick building on a quiet block in historic Raton. Two floors, a private yard, original art on every wall.</p>
-    <div class="hero-specs">
-      <div class="hero-spec">
-        <div class="hero-spec-n">1</div>
-        <div class="hero-spec-l">King Bed</div>
-      </div>
-      <div class="hero-spec-div"></div>
-      <div class="hero-spec">
-        <div class="hero-spec-n">1½</div>
-        <div class="hero-spec-l">Baths</div>
-      </div>
-      <div class="hero-spec-div"></div>
-      <div class="hero-spec">
-        <div class="hero-spec-n">2–4</div>
-        <div class="hero-spec-l">Guests</div>
-      </div>
-      <div class="hero-spec-div"></div>
-      <div class="hero-spec">
-        <div class="hero-spec-n">1890</div>
-        <div class="hero-spec-l">Built</div>
-      </div>
-    </div>
-    <div class="hero-ctas">
-      <a href="https://bookreserveraton.guestybookings.com/en/properties/673b92b8aec484008278efff" target="_blank" class="btn-solid">Check Availability</a>
-      <a href="#rooms" class="btn-ghost">See the Space</a>
-    </div>
-  </div>
-  <div class="hero-right">
-    <img src="ch_images/img_000.jpg" alt="The Carriage House — 1890s brick, historic Raton NM" class="hero-main-img">
-    <div class="hero-overlay"></div>
-    <div class="hero-badge">
-      <div class="hero-badge-era">Est. 1890s · Raton, NM</div>
-      <div class="hero-badge-address">226</div>
-    </div>
-
+  <img src="images/ch-exterior.jpg" alt="Carriage House — winter exterior, frost on trees, warm lights glowing">
+  <div class="hero-overlay"></div>
+  <div class="hero-text">
+    <div class="hero-tag">Raton, NM &nbsp;·&nbsp; Est. 1800s</div>
+    <h1 class="hero-title">Carriage<br>House</h1>
+    <p class="hero-sub">An 1800s brick cottage. Exposed gable, king bed, private patio. The most reviewed property in the portfolio.</p>
   </div>
 </section>
 
-<!-- INTRO BAND -->
-<div class="intro-band">
-  <div class="intro-left">
-    <p class="intro-quote">
-      "Built in the 1890s during Raton's railroad boom, this brick structure stood on the same block as the merchant homes it served. <em>Same era, different story.</em> Now restored and furnished by hand — the quiet one on the block."
-    </p>
+<div class="booking-bar">
+  <div class="booking-bar-meta">
+    <div class="meta-item"><div class="meta-label">Sleeps</div><div class="meta-val">4 Guests</div></div>
+    <div class="meta-item"><div class="meta-label">Rating</div><div class="meta-val">★ 4.81 &nbsp;·&nbsp; 457 Reviews</div></div>
+    <div class="meta-item"><div class="meta-label">Location</div><div class="meta-val">Raton, New Mexico</div></div>
+    <div class="meta-item"><div class="meta-label">Bed</div><div class="meta-val">King + Sofa</div></div>
   </div>
-  <div class="intro-right">
-    <div class="intro-facts">
-      <div class="intro-fact">
-        <span class="intro-fact-icon">Location</span>
-        <span class="intro-fact-text">Historic downtown Raton, NM · Walk to shops, dining, and the Santa Fe Trail</span>
-      </div>
-      <div class="intro-fact">
-        <span class="intro-fact-icon">Layout</span>
-        <span class="intro-fact-text">Two floors · King suite + full bath upstairs · Living, dining, kitchen + half bath down</span>
-      </div>
-      <div class="intro-fact">
-        <span class="intro-fact-icon">Art</span>
-        <span class="intro-fact-text">Original Nathaniel Franklin works throughout · Signed painting in the bedroom</span>
-      </div>
-      <div class="intro-fact">
-        <span class="intro-fact-icon">Outside</span>
-        <span class="intro-fact-text">Private yard · Covered porch · Cast iron bench · Mature trees</span>
-      </div>
-    </div>
-  </div>
+  <a href="https://bookreserveraton.guestybookings.com/en/properties/673b92b8" class="book-btn" target="_blank">Check Availability</a>
 </div>
 
-<!-- GALLERY MOSAIC -->
-<section class="gallery-sec">
-  <div class="gallery-head reveal">
-    <div>
-      <p class="sec-eye">Inside the Building</p>
-      <h2 class="sec-title">The Space</h2>
-    </div>
-  </div>
-  <div class="mosaic">
-    <div class="mosaic-cell mosaic-span2">
-      <img src="ch_images/img_001.jpg" alt="Carriage House interior">
-      <span class="mosaic-label">Interior</span>
-    </div>
-    <div class="mosaic-cell">
-      <img src="ch_images/img_002.jpg" alt="1890s brick facade detail — 226">
-      <span class="mosaic-label">1890s Brick · Address 226</span>
-    </div>
-    <div class="mosaic-cell">
-      <img src="ch_images/img_003.jpg" alt="Kitchen with original Franklin artwork">
-      <span class="mosaic-label">Kitchen · Original Art</span>
-    </div>
-    <div class="mosaic-cell">
-      <img src="ch_images/img_004.jpg" alt="Full bathroom">
-      <span class="mosaic-label">Full Bath · Upstairs</span>
-    </div>
-    <div class="mosaic-cell">
-      <img src="ch_images/img_005.jpg" alt="Interior detail">
-      <span class="mosaic-label">Interior Detail</span>
-    </div>
+<section class="gallery">
+  <div class="gallery-grid">
+    <div class="g-wide"><img src="images/ch-bedroom.jpg" alt="King bed with exposed 1800s brick gable behind"></div>
+    <div class="g-tall"><img src="images/ch-brick.jpg" alt="Exposed brick gable with art on either side"></div>
+    <div class="g-sq"><img src="images/ch-porch.jpg" alt="Front porch with blue door and green columns"></div>
+    <div class="g-sq"><img src="images/ch-door-detail.jpg" alt="Address 226 detail, peeling blue paint, gas lamp"></div>
+    <div class="g-wide"><img src="images/ch-living.jpg" alt="Living room with sectional and warm curtains"></div>
+    <div class="g-sq"><img src="images/ch-kitchen.jpg" alt="Kitchen with art on walls"></div>
   </div>
 </section>
 
-<!-- ROOM BREAKDOWN -->
-<section id="rooms" class="rooms-sec">
-  <div class="reveal">
-    <p class="sec-eye">Floor by Floor</p>
-    <h2 class="sec-title">Two Floors.<br>One Private World.</h2>
-  </div>
-  <div class="rooms-grid">
-    <div class="room-panel reveal">
-      <img src="ch_images/img_006.jpg" alt="Upstairs king suite">
-      <div class="room-overlay"></div>
-      <div class="room-content">
-        <p class="room-floor">Upstairs</p>
-        <h3 class="room-name">The King Suite</h3>
-        <p class="room-desc">A king bed under vaulted ceilings with exposed brick. Full bath. A sunny corner nook with a sleeper sofa — works as a reading room, workspace, or sleeping space for a third guest. Signed original Franklin painting on the wall.</p>
-        <div class="room-features">
-          <span class="room-feat">King Bed</span>
-          <span class="room-feat">Full Bath</span>
-          <span class="room-feat">Sunny Nook</span>
-          <span class="room-feat">Sleeper Sofa</span>
-          <span class="room-feat">Workspace</span>
-          <span class="room-feat">Original Art</span>
-        </div>
+<section class="about">
+  <div class="container">
+    <div class="about-inner">
+      <div class="about-text">
+        <p class="section-label">About the Property</p>
+        <h2 class="section-title">The Brick<br>That Outlasted<br>Statehood</h2>
+        <p class="section-body">The Carriage House was built in the 1800s — before New Mexico became a state in 1912. The defining feature is the exposed brick gable in the upstairs bedroom: original masonry, still standing, still beautiful. Original artworks throughout. The private patio and Blackstone grill make it a serious home base for a couple or small group.</p>
+        <ul class="feature-list">
+          <li>2 bedrooms, sleeps 4 guests</li>
+          <li>King bed under exposed brick gable</li>
+          <li>Private patio and Blackstone grill</li>
+          <li>Original artworks throughout</li>
+          <li>Original hardwood floors</li>
+          <li>Shared campus with Gallery House & Casita</li>
+          <li>457 reviews — most reviewed property in the portfolio</li>
+          <li>Ask about the loyalty rate for direct booking</li>
+        </ul>
       </div>
-    </div>
-    <div class="room-panel reveal d1">
-      <img src="ch_images/img_007.jpg" alt="Downstairs living and kitchen">
-      <div class="room-overlay"></div>
-      <div class="room-content">
-        <p class="room-floor">Downstairs</p>
-        <h3 class="room-name">Living & Kitchen</h3>
-        <p class="room-desc">Open living and dining room. Full kitchen with everything you need for a long stay. Half bath. Original Franklin abstract in the kitchen. Step out to the private yard from the main floor.</p>
-        <div class="room-features">
-          <span class="room-feat">Full Kitchen</span>
-          <span class="room-feat">Living / Dining</span>
-          <span class="room-feat">Half Bath</span>
-          <span class="room-feat">Private Yard</span>
-          <span class="room-feat">Covered Porch</span>
-          <span class="room-feat">Original Art</span>
-        </div>
+      <div class="about-imgs">
+        <img src="images/ch-upstairs.jpg" alt="Upstairs sitting room with vaulted ceiling and guitar wall art">
+        <img src="images/ch-bath.jpg" alt="Bathroom with Capulin sunset painting reflected in mirror">
       </div>
     </div>
   </div>
 </section>
 
-<!-- HISTORY -->
-<section class="history-sec">
-  <div class="history-inner">
-    <div class="history-left reveal">
-      <div class="history-year">1890s</div>
-      <p class="history-body">Raton was a railroad town in full boom. The Atchison, Topeka and Santa Fe Railway had come through Raton Pass in 1879 and transformed a dusty outpost into a commercial hub. By the 1890s, the town had banks, hotels, newspapers, and merchants building homes to match their ambitions.</p>
-      <p class="history-body">This building stood on the same block as those prominent homes — part of the same neighborhood, part of the same era, a different chapter of the same story. The brick has held through every decade since.</p>
-    </div>
-    <div class="history-right reveal d1">
-      <p class="history-pull">"The same Raton that built the merchant's grand Victorian built this one too. Same brick, same decade, same block — restored and brought forward by hand."</p>
-      <div class="history-details">
-        <div class="hd-item">
-          <p class="hd-label">Era</p>
-          <p class="hd-value">1890s · Railroad Boom</p>
-        </div>
-        <div class="hd-item">
-          <p class="hd-label">Construction</p>
-          <p class="hd-value">Original brick · Two stories</p>
-        </div>
-        <div class="hd-item">
-          <p class="hd-label">Location</p>
-          <p class="hd-value">Historic Downtown Raton · 226</p>
-        </div>
-        <div class="hd-item">
-          <p class="hd-label">Restored by</p>
-          <p class="hd-value">Nathaniel Franklin · by hand</p>
-        </div>
-      </div>
+<section class="feature-shot">
+  <div class="feature-shot-inner">
+    <img src="images/ch-campus.jpg" alt="Campus showing both Carriage House and Gallery House">
+    <div class="feature-shot-text">
+      <p class="section-label">The Campus</p>
+      <blockquote class="blockquote">"Three properties, one campus. All yours — separately or together for groups up to 14."</blockquote>
+      <p class="section-body">The Carriage House sits on the same campus as the Gallery House and Casita. Book one or all three for groups up to 14. Shared yard, fire pit, and the genuine hospitality of a place that was built to last.</p>
     </div>
   </div>
 </section>
 
-<!-- AMENITIES -->
-<section class="amenities-sec">
-  <div class="amenities-inner">
-    <div class="reveal">
-      <p class="sec-eye">What's Included</p>
-      <h2 class="sec-title" style="color:var(--bone);">The Details</h2>
-    </div>
-    <div class="amenities-grid">
-      <div class="amenity-cell reveal">
-        <div class="amenity-icon">BED</div>
-        <div class="amenity-name">King Bedroom</div>
-        <div class="amenity-desc">Upstairs suite with vaulted ceiling and exposed brick</div>
-      </div>
-      <div class="amenity-cell reveal d1">
-        <div class="amenity-icon">NOOK</div>
-        <div class="amenity-name">Sunny Nook</div>
-        <div class="amenity-desc">Sleeper sofa + desk — reading room, workspace, or extra sleeping</div>
-      </div>
-      <div class="amenity-cell reveal d2">
-        <div class="amenity-icon">BATH</div>
-        <div class="amenity-name">1½ Baths</div>
-        <div class="amenity-desc">Full bath upstairs · Half bath on the main floor</div>
-      </div>
-      <div class="amenity-cell reveal d3">
-        <div class="amenity-icon">COOK</div>
-        <div class="amenity-name">Full Kitchen</div>
-        <div class="amenity-desc">Fully equipped for extended stays</div>
-      </div>
-      <div class="amenity-cell reveal">
-        <div class="amenity-icon">YARD</div>
-        <div class="amenity-name">Private Yard</div>
-        <div class="amenity-desc">Covered porch, cast iron bench, mature trees</div>
-      </div>
-      <div class="amenity-cell reveal d1">
-        <div class="amenity-icon">ART</div>
-        <div class="amenity-name">Original Art</div>
-        <div class="amenity-desc">Signed Franklin works in the bedroom and kitchen</div>
-      </div>
-      <div class="amenity-cell reveal d2">
-        <div class="amenity-icon">WALK</div>
-        <div class="amenity-name">Walkable</div>
-        <div class="amenity-desc">Steps from downtown dining, shops, and the historic district</div>
-      </div>
-      <div class="amenity-cell reveal d3">
-        <div class="amenity-icon">WIFI</div>
-        <div class="amenity-name">Fast WiFi</div>
-        <div class="amenity-desc">Works well for remote work and extended stays</div>
-      </div>
+<section class="gallery2">
+  <div class="container">
+    <div class="gallery2-grid">
+      <img src="images/ch-kitchen2.jpg" alt="Sunny kitchen corner with red arrow sign">
+      <img src="images/ch-stair.jpg" alt="Staircase landing with tree painting">
+      <img src="images/ch-orchid.jpg" alt="Orchid on dining table, warm morning light">
+      <img src="images/ch-campus.jpg" alt="Front yard, blue sky, both properties">
     </div>
   </div>
 </section>
 
-<!-- THE FRANKLIN ROUTE -->
-<section class="route-sec">
-  <div class="route-inner">
-    <div class="reveal">
-      <p class="sec-eye">The Franklin Route</p>
-      <h2 class="sec-title">Stay the Whole Story</h2>
-      <p style="font-family:'Cormorant Garamond',serif;font-size:17px;font-style:italic;color:var(--mid);margin-top:16px;max-width:560px;line-height:1.65;">Three Franklin properties across northeastern New Mexico. Each one different. Together, a complete picture of the land and the work.</p>
-    </div>
-    <div class="route-track reveal" style="margin-top:48px;">
-      <div class="route-stop active">
-        <p class="route-stop-n">Stop 01 · Raton</p>
-        <h3 class="route-stop-name">The Carriage House</h3>
-        <p class="route-stop-desc">1890s brick. Downtown Raton. Private yard. You are here.</p>
-      </div>
-      <div class="route-arrow">→</div>
-      <div class="route-stop">
-        <p class="route-stop-n">Stop 02 · Raton</p>
-        <h3 class="route-stop-name">The Gallery House</h3>
-        <p class="route-stop-desc">Queen Anne Victorian. Art in every room. FranklinFab furniture throughout.</p>
-      </div>
-      <div class="route-arrow">→</div>
-      <div class="route-stop">
-        <p class="route-stop-n">Stop 03 · 40 min south</p>
-        <h3 class="route-stop-name">Capulin View House</h3>
-        <p class="route-stop-desc">Working ranch. Volcano views. Dark sky stargazing. Hot tub.</p>
-      </div>
-    </div>
+<section class="book-final">
+  <div class="container">
+    <h2 class="section-title">Ready to Stay?</h2>
+    <p class="section-body">Over 457 reviews and an Airbnb Guest Favorite badge. Check availability or reach out directly to ask about the loyalty rate.</p>
+    <a href="https://bookreserveraton.guestybookings.com/en/properties/673b92b8" class="book-btn-light" target="_blank">Check Availability</a>
   </div>
 </section>
 
-<!-- BOOK CTA -->
-<section class="book-cta">
-  <div class="book-cta-left reveal">
-    <h2>An 1890s brick building.<br>Restored by hand.<br>Ready now.</h2>
-    <p>Two floors, a private yard, original art on the walls. Historic Raton at its quietest and best.</p>
-  </div>
-  <div class="book-cta-right reveal d1">
-    <a href="https://bookreserveraton.guestybookings.com/en/properties/673b92b8aec484008278efff" target="_blank" class="btn-book-lg">Check Availability</a>
-    <p class="book-note">Direct booking · No third-party fees</p>
-    <a href="index.html#stays" class="btn-ghost" style="color:rgba(242,237,228,.5);margin-top:8px;">View All Properties</a>
-  </div>
-</section>
-
-<!-- FOOTER -->
 <footer>
-  <div class="footer-inner">
-    <div class="footer-top">
-      <div>
-        <div class="fbrand">Nathaniel<br>Franklin</div>
-        <div class="ftag">Finding beauty<br>in the abandoned.</div>
-        <div class="floc" style="margin-top:16px;">Raton · Des Moines<br>Northeastern New Mexico</div>
-      </div>
-      <div class="fcol">
-        <p class="fcol-title">The Stays</p>
+  <div class="container">
+    <div class="footer-inner">
+      <a href="index.html" class="footer-logo">Nathaniel Franklin</a>
+      <div class="footer-links">
         <a href="gallery-house.html">Gallery House</a>
-        <a href="carriage-house.html">Carriage House</a>
-        <a href="bunkhouse.html">Capulin View House</a>
-        <a href="index.html#stays">All Properties</a>
+        <a href="casita.html">Casita</a>
+        <a href="bunkhouse.html">Bunkhouse</a>
+        <a href="https://prairiepunkgallery.com">Gallery</a>
       </div>
-      <div class="fcol">
-        <p class="fcol-title">The Art</p>
-        <a href="index.html#art">Available Works</a>
-        <a href="index.html#prints">Archival Prints</a>
-        <a href="index.html#commission">Commission</a>
-        <a href="https://prairiepunkgallery.com" target="_blank">Prairie Punk Gallery</a>
-      </div>
-      <div class="fcol">
-        <p class="fcol-title">Follow</p>
-        <a href="https://instagram.com/thenathanielfranklin" target="_blank">@thenathanielfranklin</a>
-        <a href="https://instagram.com/prairiepunkgallery" target="_blank">@prairiepunkgallery</a>
-        <a href="https://youtube.com" target="_blank">YouTube · Prairie Punk</a>
-        <a href="https://theboozybotanist.com" target="_blank">The Boozy Botanist</a>
-      </div>
-    </div>
-    <div class="footer-bot">
-      <p class="fcopy">© 2025 Nathaniel Franklin. All rights reserved.</p>
-      <p class="fcopy">nathanielfranklin.com</p>
+      <div class="footer-copy">© 2026 Nathaniel Franklin</div>
     </div>
   </div>
 </footer>
 
-<script>
-const cur = document.getElementById('cursor');
-const ring = document.getElementById('cursorRing');
-let mx=0,my=0;
-document.addEventListener('mousemove',e=>{ mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'; });
-setInterval(()=>{ring.style.left=mx+'px';ring.style.top=my+'px';},80);
-
-const els=document.querySelectorAll('.reveal');
-const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');});},{threshold:0.06});
-els.forEach(el=>obs.observe(el));
-</script>
 </body>
 </html>
