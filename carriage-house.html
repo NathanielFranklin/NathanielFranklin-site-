@@ -9,18 +9,17 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;1,8..60,300&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bone: #F2EDE4; --cream: #EDE6D8; --dark: #1C1714; --darker: #110E0C;
-    --rust: #8B3A1A; --rust-lt: #B04A22; --rust-pale: #C4724A;
-    --mid: #7A6E62; --dust: #A89880; --line: #D4CAB8;
-  }
+  :root { --bone: #F2EDE4; --cream: #EDE6D8; --dark: #1C1714; --darker: #110E0C; --rust: #8B3A1A; --rust-lt: #B04A22; --rust-pale: #C4724A; --mid: #7A6E62; --dust: #A89880; --line: #D4CAB8; }
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
   body { background: var(--darker); color: var(--bone); font-family: 'Source Serif 4', Georgia, serif; font-weight: 300; overflow-x: hidden; }
   nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 1.25rem 2.5rem; background: linear-gradient(180deg, rgba(17,14,12,0.9) 0%, transparent 100%); }
-  nav .logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.2rem; letter-spacing: 0.12em; color: var(--bone); text-decoration: none; }
-  nav .back { font-family: 'Source Serif 4', serif; font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--dust); text-decoration: none; }
-  nav .back:hover { color: var(--bone); }
+  .nav-logo { display: flex; align-items: center; text-decoration: none; }
+  .nav-logo img { height: 38px; width: auto; filter: invert(1) brightness(0.88); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a { font-family: 'Source Serif 4', serif; font-size: 0.78rem; font-weight: 300; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dust); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--bone); }
+  @media (max-width: 768px) { .nav-links { display: none; } }
   .hero { position: relative; height: 88vh; min-height: 520px; overflow: hidden; }
   .hero img { width: 100%; height: 100%; object-fit: cover; object-position: center 40%; display: block; }
   .hero-overlay { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(17,14,12,.78) 0%, rgba(17,14,12,.12) 40%, transparent 68%); }
@@ -39,9 +38,7 @@
   .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.2rem; }
   .g-wide { grid-column: span 2; }
   .gallery-grid img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .g-tall img { aspect-ratio: 3/4; }
-  .g-wide img { aspect-ratio: 16/9; }
-  .g-sq img { aspect-ratio: 1; }
+  .g-tall img { aspect-ratio: 3/4; } .g-wide img { aspect-ratio: 16/9; } .g-sq img { aspect-ratio: 1; }
   .about { padding: 5rem 0; background: var(--dark); }
   .about-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
   .section-label { font-family: 'Source Serif 4', serif; font-size: 0.7rem; font-weight: 400; letter-spacing: 0.25em; text-transform: uppercase; color: var(--rust-pale); margin-bottom: 0.8rem; }
@@ -67,23 +64,25 @@
   .book-btn-light:hover { background: var(--darker); color: var(--bone); }
   footer { background: var(--darker); padding: 2.5rem 0; border-top: 1px solid rgba(212,202,184,0.08); }
   .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
-  .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 1rem; letter-spacing: 0.12em; color: var(--mid); }
-  .footer-links { display: flex; gap: 1.5rem; }
+  .footer-logo { display: flex; align-items: center; text-decoration: none; }
+  .footer-logo img { height: 26px; width: auto; filter: invert(1) brightness(0.4); }
+  .footer-links { display: flex; gap: 1.5rem; flex-wrap: wrap; }
   .footer-links a { font-family: 'Source Serif 4', serif; font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--mid); text-decoration: none; }
   .footer-links a:hover { color: var(--dust); }
   .footer-copy { font-family: 'Source Serif 4', serif; font-size: 0.68rem; color: var(--mid); }
-  @media (max-width: 768px) {
-    .hero-text { left: 1.5rem; } .about-inner { grid-template-columns: 1fr; } .feature-shot-inner { grid-template-columns: 1fr; }
-    .gallery-grid { grid-template-columns: 1fr 1fr; } .gallery2-grid { grid-template-columns: repeat(2, 1fr); }
-    .booking-bar { flex-direction: column; align-items: flex-start; } .container { padding: 0 1.5rem; }
-  }
+  @media (max-width: 768px) { .hero-text { left: 1.5rem; } .about-inner { grid-template-columns: 1fr; } .feature-shot-inner { grid-template-columns: 1fr; } .gallery-grid { grid-template-columns: 1fr 1fr; } .gallery2-grid { grid-template-columns: repeat(2, 1fr); } .booking-bar { flex-direction: column; align-items: flex-start; } .container { padding: 0 1.5rem; } }
 </style>
 </head>
 <body>
 
 <nav>
-  <a href="index.html" class="logo">Nathaniel Franklin</a>
-  <a href="index.html" class="back">← All Properties</a>
+  <a href="index.html" class="nav-logo"><img src="logo.jpeg" alt="Nathaniel Franklin" /></a>
+  <ul class="nav-links">
+    <li><a href="index.html">The Stays</a></li>
+    <li><a href="about.html">The Story</a></li>
+    <li><a href="shop.html">The Work</a></li>
+    <li><a href="mailto:nathaniel@nathanielfranklin.com">Contact</a></li>
+  </ul>
 </nav>
 
 <section class="hero">
@@ -130,7 +129,7 @@
           <li>Private patio and Blackstone grill</li>
           <li>Original artworks throughout</li>
           <li>Original hardwood floors</li>
-          <li>Shared campus with Gallery House & Casita</li>
+          <li>Shared campus with Gallery House &amp; Casita</li>
           <li>457 reviews — most reviewed property in the portfolio</li>
           <li>Ask about the loyalty rate for direct booking</li>
         </ul>
@@ -176,8 +175,10 @@
 <footer>
   <div class="container">
     <div class="footer-inner">
-      <a href="index.html" class="footer-logo">Nathaniel Franklin</a>
+      <a href="index.html" class="footer-logo"><img src="logo.jpeg" alt="Nathaniel Franklin" /></a>
       <div class="footer-links">
+        <a href="about.html">The Story</a>
+        <a href="shop.html">The Work</a>
         <a href="gallery-house.html">Gallery House</a>
         <a href="casita.html">Casita</a>
         <a href="bunkhouse.html">Bunkhouse</a>
