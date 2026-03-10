@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nathaniel Franklin — Artist. Builder. Rancher.</title>
+  <meta name="description" content="Self-taught artist, builder, and inventor working from a working cattle ranch in northeastern New Mexico. Steel sculpture, paintings, illuminated works, and four guest properties." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Source+Serif+4:wght@300;400&family=Playfair+Display:ital@1&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bone: #F2EDE4;
+      --cream: #EDE6D8;
+      --dark: #1C1714;
+      --darker: #110E0C;
+      --rust: #8B3A1A;
+      --rust-lt: #B04A22;
+      --rust-pale: #C4724A;
+      --mid: #7A6E62;
+      --dust: #A89880;
+      --line: #D4CAB8;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { background: var(--darker); color: var(--bone); font-family: 'Source Serif 4', serif; font-weight: 300; overflow-x: hidden; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.25rem 3rem;
+      background: linear-gradient(to bottom, rgba(17,14,12,0.92) 0%, transparent 100%);
+      backdrop-filter: blur(2px);
+    }
+    .nav-logo { display: flex; align-items: center; text-decoration: none; }
+    .nav-logo img { height: 38px; width: auto; filter: invert(1) brightness(0.88); }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a { font-family: 'Source Serif 4', serif; font-size: 0.78rem; font-weight: 300; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dust); text-decoration: none; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--bone); }
+    .nav-links a.active { color: var(--rust-pale); }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative; height: 100vh; min-height: 600px;
+      display: flex; align-items: flex-end;
+      overflow: hidden; background: var(--darker);
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, #1a1208 0%, #2a1a0e 40%, #1C1714 100%);
+    }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(0deg, rgba(17,14,12,.85) 0%, rgba(17,14,12,.3) 45%, transparent 70%);
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      padding: 0 3rem 5rem;
+      max-width: 900px;
+    }
+    .hero-eyebrow { font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--rust-pale); margin-bottom: 1.25rem; }
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(4rem, 10vw, 9rem);
+      line-height: 0.88;
+      letter-spacing: 0.02em;
+      color: var(--bone);
+      margin-bottom: 1.5rem;
+    }
+    .hero-title em { color: var(--rust-pale); font-style: normal; }
+    .hero-sub { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.1rem, 2vw, 1.4rem); font-weight: 300; font-style: italic; color: var(--dust); line-height: 1.5; margin-bottom: 2.5rem; max-width: 560px; }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary { display: inline-block; padding: 0.9rem 2.2rem; background: var(--rust); color: var(--bone); font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none; transition: background 0.2s; }
+    .btn-primary:hover { background: var(--rust-lt); }
+    .btn-ghost { display: inline-block; padding: 0.9rem 2.2rem; border: 1px solid rgba(242,237,228,0.25); color: var(--dust); font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none; transition: all 0.2s; }
+    .btn-ghost:hover { border-color: var(--bone); color: var(--bone); }
+
+    /* ── INTRO ── */
+    .intro-section {
+      padding: 6rem 3rem;
+      max-width: 860px;
+      margin: 0 auto;
+      border-bottom: 1px solid rgba(212,202,184,0.1);
+    }
+    .section-label { font-size: 0.65rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--rust-pale); margin-bottom: 1.5rem; }
+    .intro-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.4rem, 3vw, 2.1rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--bone);
+      line-height: 1.5;
+      border-left: 2px solid var(--rust);
+      padding-left: 2rem;
+      margin-bottom: 2rem;
+    }
+    .intro-body { font-size: 0.97rem; line-height: 1.85; color: var(--dust); }
+    .intro-body a { color: var(--rust-pale); text-decoration: none; }
+    .intro-body a:hover { color: var(--bone); }
+
+    /* ── FIVE PILLARS ── */
+    .pillars-section { padding: 6rem 3rem; background: var(--dark); }
+    .pillars-inner { max-width: 1100px; margin: 0 auto; }
+    .pillars-header { margin-bottom: 3rem; }
+    .pillars-header h2 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(2.5rem, 5vw, 4rem); letter-spacing: 0.04em; color: var(--bone); }
+    .pillars-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid rgba(212,202,184,0.1); }
+    .pillar { padding: 2.5rem 2rem 2.5rem 0; border-right: 1px solid rgba(212,202,184,0.1); }
+    .pillar:last-child { border-right: none; }
+    .pillar-num { font-family: 'Bebas Neue', sans-serif; font-size: 3rem; color: var(--rust); opacity: 0.4; line-height: 1; margin-bottom: 1rem; }
+    .pillar-title { font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; letter-spacing: 0.06em; color: var(--bone); margin-bottom: 0.75rem; }
+    .pillar-body { font-size: 0.88rem; line-height: 1.75; color: var(--mid); }
+    .pillar a { color: var(--rust-pale); text-decoration: none; display: inline-block; margin-top: 1rem; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; }
+    .pillar a:hover { color: var(--bone); }
+
+    /* ── STAYS ── */
+    .stays-section { padding: 6rem 3rem; }
+    .stays-inner { max-width: 1100px; margin: 0 auto; }
+    .stays-header { margin-bottom: 3rem; }
+    .stays-header h2 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(2.5rem, 5vw, 4rem); letter-spacing: 0.04em; color: var(--bone); }
+    .stays-header p { font-family: 'Cormorant Garamond', serif; font-style: italic; color: var(--dust); font-size: 1.1rem; margin-top: 0.5rem; }
+    .stays-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: rgba(212,202,184,0.08); }
+    .stay-card { background: var(--darker); padding: 2.5rem; transition: background 0.2s; }
+    .stay-card:hover { background: #1a1410; }
+    .stay-meta { font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--rust-pale); margin-bottom: 0.75rem; }
+    .stay-name { font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; letter-spacing: 0.06em; color: var(--bone); margin-bottom: 0.5rem; }
+    .stay-desc { font-size: 0.88rem; line-height: 1.7; color: var(--mid); margin-bottom: 1.25rem; }
+    .stay-rating { font-size: 0.75rem; color: var(--dust); margin-bottom: 1.5rem; }
+    .stay-link { font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--rust-pale); text-decoration: none; border-bottom: 1px solid rgba(196,114,74,0.3); padding-bottom: 2px; transition: all 0.2s; }
+    .stay-link:hover { color: var(--bone); border-color: var(--bone); }
+
+    /* ── GALLERY CTA ── */
+    .gallery-cta {
+      padding: 6rem 3rem;
+      background: var(--dark);
+      text-align: center;
+    }
+    .gallery-cta-inner { max-width: 700px; margin: 0 auto; }
+    .gallery-cta h2 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(2.5rem, 5vw, 4.5rem); letter-spacing: 0.04em; color: var(--bone); margin-bottom: 1rem; }
+    .gallery-cta p { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.15rem; color: var(--dust); line-height: 1.65; margin-bottom: 2.5rem; }
+
+    /* ── FOOTER ── */
+    footer { padding: 3rem; border-top: 1px solid rgba(212,202,184,0.1); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem; }
+    .footer-logo { display: flex; align-items: center; text-decoration: none; }
+    .footer-logo img { height: 28px; width: auto; filter: invert(1) brightness(0.4); }
+    .footer-links { display: flex; gap: 2rem; flex-wrap: wrap; }
+    .footer-links a { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mid); text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--bone); }
+    .footer-copy { font-size: 0.72rem; color: var(--mid); letter-spacing: 0.08em; width: 100%; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 1.25rem 1.5rem; }
+      .nav-links { display: none; }
+      .hero-content { padding: 0 1.5rem 4rem; }
+      .intro-section { padding: 4rem 1.5rem; }
+      .pillars-section, .stays-section, .gallery-cta { padding: 4rem 1.5rem; }
+      .pillars-grid { grid-template-columns: 1fr; }
+      .pillar { border-right: none; border-bottom: 1px solid rgba(212,202,184,0.1); padding: 2rem 0; }
+      .stays-grid { grid-template-columns: 1fr; }
+      footer { padding: 2rem 1.5rem; flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="/" class="nav-logo"><img src="logo.jpeg" alt="Nathaniel Franklin Art &amp; Design" /></a>
+    <ul class="nav-links">
+      <li><a href="/" class="active">The Stays</a></li>
+      <li><a href="/about.html">The Story</a></li>
+      <li><a href="/shop.html">The Work</a></li>
+      <li><a href="mailto:nathaniel@nathanielfranklin.com">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">Northeastern New Mexico · Est. 2003</div>
+      <h1 class="hero-title">Art.<br>Land.<br><em>Work.</em></h1>
+      <p class="hero-sub">Over two decades building something that lasts — in steel, paint, timber, and stone.</p>
+      <div class="hero-actions">
+        <a href="/shop.html" class="btn-primary">See the Work</a>
+        <a href="/about.html" class="btn-ghost">The Story</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTRO -->
+  <section class="intro-section">
+    <div class="section-label">The Artist</div>
+    <blockquote class="intro-quote">"Finding beauty in the abandoned. Building what others have forgotten how to build."</blockquote>
+    <p class="intro-body">Nathaniel Franklin is a self-taught artist, builder, and inventor working from a working cattle ranch in the shadow of Capulin Volcano. His sculptures, paintings, and illuminated works are in private collections across the country. His ranch is open to guests — not as a hotel, but as an invitation into the world that made the work. <a href="/about.html">Read the full story →</a></p>
+  </section>
+
+  <!-- FIVE PILLARS -->
+  <section class="pillars-section">
+    <div class="pillars-inner">
+      <div class="pillars-header">
+        <div class="section-label">Five Things</div>
+        <h2>What happens here</h2>
+      </div>
+      <div class="pillars-grid">
+        <div class="pillar">
+          <div class="pillar-num">01</div>
+          <div class="pillar-title">The Art</div>
+          <p class="pillar-body">Large-scale steel sculpture, horizon paintings, illuminated prairie works. Available for purchase — from $85 prints to major commissions.</p>
+          <a href="/shop.html">Browse the work →</a>
+        </div>
+        <div class="pillar">
+          <div class="pillar-num">02</div>
+          <div class="pillar-title">The Stays</div>
+          <p class="pillar-body">Four properties. A Victorian gallery, a brick cottage, a southwestern casita, a ranch bunkhouse. All predate New Mexico statehood.</p>
+          <a href="#stays">See the properties →</a>
+        </div>
+        <div class="pillar">
+          <div class="pillar-num">03</div>
+          <div class="pillar-title">The Experiences</div>
+          <p class="pillar-body">Sunset sessions, campfire and guitar, stargazing, and the unhurried pace of ranch time. Available exclusively to staying guests.</p>
+          <a href="/bunkhouse.html">Ranch stays →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STAYS -->
+  <section class="stays-section" id="stays">
+    <div class="stays-inner">
+      <div class="stays-header">
+        <div class="section-label">Where You'll Sleep</div>
+        <h2>The Stays</h2>
+        <p>Every property is filled with original work. You're not booking a room — you're stepping inside the artist's world.</p>
+      </div>
+      <div class="stays-grid">
+        <div class="stay-card">
+          <div class="stay-meta">Raton, NM · Sleeps 6</div>
+          <div class="stay-name">Gallery House</div>
+          <p class="stay-desc">An 1890s Queen Anne Victorian filled with 30+ original works. Fire pit, mesa views, and a front porch that earns its keep.</p>
+          <div class="stay-rating">★ 4.82 · Airbnb Guest Favorite</div>
+          <a href="/gallery-house.html" class="stay-link">View Property →</a>
+        </div>
+        <div class="stay-card">
+          <div class="stay-meta">Raton, NM · Sleeps 4</div>
+          <div class="stay-name">Carriage House</div>
+          <p class="stay-desc">1800s exposed brick, a king bed under a vaulted gable, and a private patio. The most-reviewed property in the portfolio.</p>
+          <div class="stay-rating">★ 4.81 · 457 Reviews</div>
+          <a href="/carriage-house.html" class="stay-link">View Property →</a>
+        </div>
+        <div class="stay-card">
+          <div class="stay-meta">Raton, NM · Sleeps 4 · Pets Considered</div>
+          <div class="stay-name">The Casita</div>
+          <p class="stay-desc">Arched doorways, wide plank floors, serape throws, and Talavera pottery. The only pet-friendly property on the campus.</p>
+          <div class="stay-rating">★ 4.83 · 503 Reviews</div>
+          <a href="/casita.html" class="stay-link">View Property →</a>
+        </div>
+        <div class="stay-card">
+          <div class="stay-meta">Des Moines, NM · Sleeps 6 · Ranch</div>
+          <div class="stay-name">Capulin Volcano View House</div>
+          <p class="stay-desc">A working cattle ranch bunkhouse 35 miles west of Raton. Closest lodging to Capulin Volcano. Dark skies, elk country, and true solitude.</p>
+          <div class="stay-rating">★ 4.95 · Top 1% Worldwide</div>
+          <a href="/bunkhouse.html" class="stay-link">View Property →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY CTA -->
+  <section class="gallery-cta" id="art">
+    <div class="gallery-cta-inner">
+      <div class="section-label">Prairie Punk Gallery</div>
+      <h2>Original Work For Sale</h2>
+      <p>Large-scale reclaimed steel sculpture. Horizon paintings. Illuminated prairie works. Watercolor print series. All work is available for purchase — from $85 prints to major commissions. The gallery is six miles from the ranch and open by appointment.</p>
+      <a href="/shop.html" class="btn-primary">Visit the Gallery</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <a href="/" class="footer-logo"><img src="logo.jpeg" alt="Nathaniel Franklin" /></a>
+    <div class="footer-links">
+      <a href="/gallery-house.html">Gallery House</a>
+      <a href="/carriage-house.html">Carriage House</a>
+      <a href="/casita.html">Casita</a>
+      <a href="/bunkhouse.html">Bunkhouse</a>
+      <a href="/shop.html">The Work</a>
+      <a href="/about.html">The Story</a>
+      <a href="https://www.youtube.com/@prairiepunk" target="_blank">@prairiepunk</a>
+    </div>
+    <div class="footer-copy">© 2026 Nathaniel Franklin · Northeastern New Mexico</div>
+  </footer>
+
+</body>
+</html>
