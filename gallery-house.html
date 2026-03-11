@@ -24,9 +24,12 @@
     padding: 1.25rem 2.5rem;
     background: linear-gradient(180deg, rgba(17,14,12,0.9) 0%, transparent 100%);
   }
-  nav .logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.2rem; letter-spacing: 0.12em; color: var(--bone); text-decoration: none; }
-  nav .back { font-family: 'Source Serif 4', serif; font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--dust); text-decoration: none; }
-  nav .back:hover { color: var(--bone); }
+  .nav-logo { display: flex; align-items: center; text-decoration: none; }
+  .nav-logo img { height: 38px; width: auto; filter: invert(1) brightness(0.88); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a { font-family: 'Source Serif 4', serif; font-size: 0.78rem; font-weight: 300; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dust); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--bone); }
+  @media (max-width: 768px) { .nav-links { display: none; } }
 
   .hero { position: relative; height: 88vh; min-height: 520px; overflow: hidden; }
   .hero img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block; }
@@ -38,14 +41,12 @@
 
   .container { max-width: 1280px; margin: 0 auto; padding: 0 2.5rem; }
 
-  /* BOOKING BAR */
   .booking-bar {
     background: var(--rust);
     padding: 1.25rem 2.5rem;
     display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
   }
   .booking-bar-meta { display: flex; gap: 2.5rem; flex-wrap: wrap; }
-  .meta-item { }
   .meta-label { font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(242,237,228,0.65); }
   .meta-val { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; color: var(--bone); }
   .book-btn {
@@ -57,7 +58,6 @@
   }
   .book-btn:hover { background: var(--darker); color: var(--bone); }
 
-  /* GALLERY */
   .gallery { padding: 4rem 0; background: var(--darker); }
   .gallery-grid {
     display: grid;
@@ -71,10 +71,8 @@
   .gallery-grid .g-wide img { aspect-ratio: 16/9; }
   .gallery-grid .g-sq img { aspect-ratio: 1; }
 
-  /* ABOUT */
   .about { padding: 5rem 0; background: var(--dark); }
   .about-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
-  .about-text { }
   .section-label { font-family: 'Source Serif 4', serif; font-size: 0.7rem; font-weight: 400; letter-spacing: 0.25em; text-transform: uppercase; color: var(--rust-pale); margin-bottom: 0.8rem; }
   .section-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(2rem, 4vw, 3rem); letter-spacing: 0.04em; color: var(--bone); line-height: 1; margin-bottom: 1.5rem; }
   .section-body { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; font-weight: 300; line-height: 1.8; color: var(--dust); }
@@ -84,7 +82,6 @@
   .about-imgs { display: flex; flex-direction: column; gap: 0.2rem; }
   .about-imgs img { width: 100%; height: auto; display: block; }
 
-  /* ART NOTE */
   .art-note {
     padding: 4rem 0; background: var(--darker);
     border-top: 1px solid rgba(212,202,184,0.1);
@@ -100,19 +97,15 @@
     padding-left: 1.75rem; margin-bottom: 1.5rem;
   }
 
-  /* SECOND GALLERY */
   .gallery2 { padding: 0 0 4rem 0; background: var(--darker); }
   .gallery2-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.2rem; }
   .gallery2-grid img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
 
-  /* NEARBY */
   .nearby { padding: 4rem 0; background: var(--dark); }
   .nearby-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 2.5rem; }
-  .nearby-item { }
   .nearby-name { font-family: 'Bebas Neue', sans-serif; font-size: 1.1rem; color: var(--bone); letter-spacing: 0.06em; margin-bottom: 0.4rem; }
   .nearby-desc { font-family: 'Source Serif 4', serif; font-size: 0.8rem; color: var(--mid); line-height: 1.55; }
 
-  /* BOOK FINAL */
   .book-final { padding: 5rem 0; background: var(--rust); text-align: center; }
   .book-final .section-title { color: var(--bone); font-size: clamp(2.5rem, 5vw, 4rem); }
   .book-final .section-body { color: rgba(242,237,228,0.75); max-width: 480px; margin: 1rem auto 0; }
@@ -126,14 +119,15 @@
 
   footer { background: var(--darker); padding: 2.5rem 0; border-top: 1px solid rgba(212,202,184,0.08); }
   .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
-  .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 1rem; letter-spacing: 0.12em; color: var(--mid); }
+  .footer-logo { display: flex; align-items: center; text-decoration: none; }
+  .footer-logo img { height: 26px; width: auto; filter: invert(1) brightness(0.4); }
   .footer-links { display: flex; gap: 1.5rem; }
   .footer-links a { font-family: 'Source Serif 4', serif; font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--mid); text-decoration: none; }
   .footer-links a:hover { color: var(--dust); }
   .footer-copy { font-family: 'Source Serif 4', serif; font-size: 0.68rem; color: var(--mid); }
 
   @media (max-width: 768px) {
-    nav .logo { font-size: 1rem; } .hero-text { left: 1.5rem; } .about-inner { grid-template-columns: 1fr; } .art-note-inner { grid-template-columns: 1fr; }
+    .hero-text { left: 1.5rem; } .about-inner { grid-template-columns: 1fr; } .art-note-inner { grid-template-columns: 1fr; }
     .gallery-grid { grid-template-columns: 1fr 1fr; } .gallery-grid .g-wide { grid-column: span 2; }
     .gallery2-grid { grid-template-columns: repeat(2, 1fr); } .nearby-grid { grid-template-columns: 1fr; }
     .booking-bar { flex-direction: column; align-items: flex-start; } .container { padding: 0 1.5rem; }
@@ -143,8 +137,13 @@
 <body>
 
 <nav>
-  <a href="index.html" class="logo">Nathaniel Franklin</a>
-  <a href="index.html" class="back">← All Properties</a>
+  <a href="index.html" class="nav-logo"><img src="logo.jpeg" alt="Nathaniel Franklin" /></a>
+  <ul class="nav-links">
+    <li><a href="index.html">The Stays</a></li>
+    <li><a href="about.html">The Story</a></li>
+    <li><a href="shop.html">The Work</a></li>
+    <li><a href="mailto:nathaniel@nathanielfranklin.com">Contact</a></li>
+  </ul>
 </nav>
 
 <!-- HERO -->
@@ -270,8 +269,10 @@
 <footer>
   <div class="container">
     <div class="footer-inner">
-      <a href="index.html" class="footer-logo">Nathaniel Franklin</a>
+      <a href="index.html" class="footer-logo"><img src="logo.jpeg" alt="Nathaniel Franklin" /></a>
       <div class="footer-links">
+        <a href="about.html">The Story</a>
+        <a href="shop.html">The Work</a>
         <a href="carriage-house.html">Carriage House</a>
         <a href="casita.html">Casita</a>
         <a href="bunkhouse.html">Bunkhouse</a>
