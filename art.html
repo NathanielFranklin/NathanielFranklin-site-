@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Art — Nathaniel Franklin</title>
+  <meta name="description" content="Original sculpture, painting, and works on paper by Nathaniel Franklin. Finding beauty in the abandoned." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;1,8..60,300&display=swap" />
+
+  <style>
+    /* ── TOKENS ── */
+    :root {
+      --bone:      #F2EDE4;
+      --cream:     #EDE6D8;
+      --dark:      #1C1714;
+      --darker:    #110E0C;
+      --rust:      #8B3A1A;
+      --rust-lt:   #B04A22;
+      --rust-pale: #C4724A;
+      --mid:       #7A6E62;
+      --dust:      #A89880;
+      --line:      #D4CAB8;
+      --overlay:   linear-gradient(0deg, rgba(17,14,12,.72) 0%, rgba(17,14,12,.08) 40%, transparent 68%);
+    }
+
+    /* ── RESET ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--darker);
+      color: var(--bone);
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-weight: 300;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+
+    /* ── GRAIN OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 1000;
+      opacity: .45;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 900;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 2.5rem;
+      background: linear-gradient(to bottom, rgba(17,14,12,.95) 0%, rgba(17,14,12,0) 100%);
+      transition: background .3s;
+    }
+    nav.scrolled { background: rgba(17,14,12,.97); }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+    }
+    .nav-monogram {
+      width: 36px; height: 36px;
+      border: 1.5px solid var(--rust-pale);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1rem;
+      letter-spacing: .05em;
+      color: var(--rust-pale);
+      flex-shrink: 0;
+    }
+    .nav-sig {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: 1rem;
+      letter-spacing: .08em;
+      color: var(--bone);
+      opacity: .9;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2.25rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: .8rem;
+      letter-spacing: .18em;
+      color: var(--dust);
+      transition: color .2s;
+    }
+    .nav-links a:hover,
+    .nav-links a.active { color: var(--bone); }
+    .nav-links a.active { color: var(--rust-pale); }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      height: 68vh;
+      min-height: 460px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 4rem 2.5rem 3.5rem;
+      overflow: hidden;
+      background: var(--dark);
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(160deg, rgba(139,58,26,.12) 0%, transparent 50%),
+        repeating-linear-gradient(
+          -45deg,
+          transparent,
+          transparent 2px,
+          rgba(242,237,228,.015) 2px,
+          rgba(242,237,228,.015) 4px
+        );
+    }
+    /* Decorative rust rule marks */
+    .hero-bg::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px;
+      height: 100%;
+      background: linear-gradient(to bottom, transparent, var(--rust) 30%, var(--rust-lt) 70%, transparent);
+      opacity: .6;
+    }
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--rust) 20%, var(--dust) 80%, transparent);
+      opacity: .4;
+    }
+
+    .hero-eyebrow {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: .72rem;
+      letter-spacing: .3em;
+      color: var(--rust-pale);
+      margin-bottom: 1rem;
+    }
+    .hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3.5rem, 10vw, 7.5rem);
+      line-height: .92;
+      letter-spacing: .04em;
+      color: var(--bone);
+      position: relative;
+      z-index: 2;
+    }
+    .hero h1 em {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-weight: 300;
+      color: var(--rust-pale);
+    }
+    .hero-sub {
+      margin-top: 1.25rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--dust);
+      max-width: 460px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ── SECTION UTILITY ── */
+    .section { padding: 5rem 2.5rem; max-width: 1180px; margin: 0 auto; }
+    .section-rule {
+      width: 48px;
+      height: 2px;
+      background: var(--rust);
+      margin-bottom: 2rem;
+    }
+    .section-label {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: .7rem;
+      letter-spacing: .3em;
+      color: var(--rust-pale);
+      margin-bottom: .75rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      font-weight: 400;
+      line-height: 1.2;
+      color: var(--bone);
+      margin-bottom: 1.5rem;
+    }
+    .section-title em {
+      font-style: italic;
+      color: var(--rust-pale);
+    }
+    .body-text {
+      font-size: 1.05rem;
+      color: var(--dust);
+      max-width: 640px;
+      line-height: 1.8;
+    }
+    .body-text + .body-text { margin-top: 1rem; }
+
+    /* ── MATERIALS SECTION ── */
+    .materials {
+      background: var(--dark);
+      border-top: 1px solid rgba(212,202,184,.08);
+      border-bottom: 1px solid rgba(212,202,184,.08);
+    }
+    .materials-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 5rem 2.5rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+    .materials blockquote {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1.4rem, 3vw, 1.9rem);
+      font-weight: 300;
+      line-height: 1.45;
+      color: var(--bone);
+      border-left: 3px solid var(--rust);
+      padding-left: 1.75rem;
+      margin: 0;
+    }
+    .materials blockquote cite {
+      display: block;
+      margin-top: 1rem;
+      font-family: 'Bebas Neue', sans-serif;
+      font-style: normal;
+      font-size: .7rem;
+      letter-spacing: .22em;
+      color: var(--rust-pale);
+    }
+    .materials-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+    .materials-list li {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+    .mat-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--rust);
+      margin-top: .55rem;
+      flex-shrink: 0;
+    }
+    .mat-text {
+      font-family: 'Source Serif 4', serif;
+      font-size: .95rem;
+      font-weight: 300;
+      color: var(--dust);
+      line-height: 1.6;
+    }
+    .mat-text strong {
+      display: block;
+      font-weight: 400;
+      color: var(--bone);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      margin-bottom: .15rem;
+    }
+
+    /* ── WORK GRID ── */
+    .grid-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 3rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid rgba(212,202,184,.12);
+    }
+    .grid-filters {
+      display: flex;
+      gap: 1rem;
+    }
+    .filter-btn {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: .68rem;
+      letter-spacing: .2em;
+      padding: .45rem 1rem;
+      border: 1px solid rgba(212,202,184,.2);
+      background: transparent;
+      color: var(--dust);
+      cursor: pointer;
+      transition: all .2s;
+    }
+    .filter-btn:hover,
+    .filter-btn.active {
+      border-color: var(--rust-pale);
+      color: var(--bone);
+      background: rgba(139,58,26,.15);
+    }
+
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 2px;
+    }
+
+    /* Featured piece — spans 2 cols */
+    .work-card.featured {
+      grid-column: span 2;
+    }
+
+    .work-card {
+      position: relative;
+      background: var(--dark);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform .3s ease;
+    }
+    .work-card:hover { z-index: 10; }
+
+    .card-img {
+      position: relative;
+      overflow: hidden;
+    }
+    .work-card:not(.featured) .card-img { height: 320px; }
+    .work-card.featured .card-img { height: 520px; }
+
+    .card-img-placeholder {
+      width: 100%;
+      height: 100%;
+      background: var(--dark);
+      position: relative;
+      overflow: hidden;
+    }
+    /* Abstract texture placeholders per category */
+    .card-img-placeholder.sculpture {
+      background: linear-gradient(135deg, #1a1109 0%, #2a1a0e 40%, #1C1714 100%);
+    }
+    .card-img-placeholder.painting {
+      background: linear-gradient(160deg, #0e1218 0%, #1a1e14 50%, #110E0C 100%);
+    }
+    .card-img-placeholder.print {
+      background: linear-gradient(120deg, #141210 0%, #1e1a14 60%, #1C1714 100%);
+    }
+    .card-img-placeholder.illuminated {
+      background: linear-gradient(180deg, #0a0a12 0%, #151020 50%, #1C1714 100%);
+    }
+
+    /* Rust texture line marks */
+    .card-img-placeholder::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        repeating-linear-gradient(
+          90deg,
+          transparent 0px,
+          transparent 40px,
+          rgba(139,58,26,.04) 40px,
+          rgba(139,58,26,.04) 41px
+        );
+    }
+    .card-img-placeholder::after {
+      content: attr(data-label);
+      position: absolute;
+      bottom: 1.5rem;
+      left: 1.5rem;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 4rem;
+      letter-spacing: .06em;
+      color: rgba(242,237,228,.04);
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .card-overlay {
+      position: absolute;
+      inset: 0;
+      background: var(--overlay);
+      transition: opacity .35s;
+    }
+    .work-card:hover .card-overlay { opacity: .7; }
+
+    /* Photo-ready: when real images added */
+    .card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .6s ease;
+    }
+    .work-card:hover .card-img img { transform: scale(1.04); }
+
+    .card-body {
+      padding: 1.75rem 1.75rem 2rem;
+      background: var(--dark);
+      border-top: 1px solid rgba(212,202,184,.06);
+    }
+    .card-category {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: .62rem;
+      letter-spacing: .28em;
+      color: var(--rust-pale);
+      margin-bottom: .4rem;
+    }
+    .card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 400;
+      color: var(--bone);
+      margin-bottom: .35rem;
+      line-height: 1.3;
+    }
+    .card-desc {
+      font-size: .88rem;
+      color: var(--mid);
+      line-height: 1.6;
+      margin-bottom: 1.25rem;
+    }
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .card-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: var(--bone);
+    }
+    .card-price.por {
+      font-style: italic;
+      font-weight: 300;
+      color: var(--dust);
+      font-size: 1rem;
+    }
+
+    .btn {
+      display: inline-block;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: .72rem;
+      letter-spacing: .2em;
+      padding: .6rem 1.4rem;
+      border: 1px solid currentColor;
+      transition: all .22s;
+      cursor: pointer;
+      background: transparent;
+      text-align: center;
+    }
+    .btn-primary {
+      color: var(--rust-pale);
+      border-color: var(--rust-pale);
+    }
+    .btn-primary:hover {
+      background: var(--rust);
+      border-color: var(--rust);
+      color: var(--bone);
+    }
+    .btn-ghost {
+      color: var(--dust);
+      border-color: rgba(168,152,128,.35);
+    }
+    .btn-ghost:hover {
+      color: var(--bone);
+      border-color: var(--bone);
+    }
+    .btn-solid {
+      background: var(--rust);
+      color: var(--bone);
+      border-color: var(--rust);
+    }
+    .btn-solid:hover {
+      background: var(--rust-lt);
+      border-color: var(--rust-lt);
+    }
+
+    /* Sold out state */
+    .card-price.sold {
+      text-decoration: line-through;
+      color: var(--mid);
+    }
+    .sold-badge {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: .62rem;
+      letter-spacing: .2em;
+      color: var(--mid);
+      border: 1px solid var(--mid);
+      padding: .3rem .7rem;
+      opacity: .7;
+    }
+
+    /* ── SERIES TABS ── */
+    .series-tabs {
+      display: flex;
+      gap: 0;
+      border-bottom: 1px solid rgba(212,202,184,.12);
+      margin-bottom: 0;
+    }
+    .series-tab {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: .78rem;
+      letter-spacing: .2em;
+      padding: .9rem 2rem;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      color: var(--mid);
+      cursor: pointer;
+      transition: all .2s;
+      margin-bottom: -1px;
+    }
+    .series-tab:hover { color: var(--dust); }
+    .series-tab.active {
+      color: var(--bone);
+      border-bottom-color: var(--rust-pale);
+    }
+
+    /* ── PRINT GRID ── */
+    .print-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 2px;
+      margin-bottom: 3rem;
+    }
+    .print-card {
+      background: var(--darker);
+      display: flex;
+      flex-direction: column;
+    }
+    .print-img-wrap {
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      background: var(--dark);
+    }
+    .print-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #fff;
+      transition: transform .5s ease;
+    }
+    .print-card:hover .print-img-wrap img { transform: scale(1.03); }
+    .print-card-body {
+      padding: 1.5rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid rgba(212,202,184,.06);
+    }
+    .print-card-body .card-desc { flex: 1; }
+
+    /* ── SERIES SET CTA ── */
+    .series-set-cta {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      padding: 1.75rem 2rem;
+      border: 1px solid rgba(212,202,184,.1);
+      background: rgba(139,58,26,.06);
+    }
+    .series-set-cta p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-style: italic;
+      color: var(--dust);
+      flex: 1;
+    }
+    .series-set-cta strong {
+      color: var(--bone);
+      font-style: normal;
+    }
+
+    @media (max-width:540px) {
+      .series-tab { padding: .8rem 1rem; font-size: .68rem; }
+      .series-set-cta { flex-direction: column; align-items: flex-start; }
+    }
+
+    /* ── PRINT STRIP (legacy, can remove) ── */
+    .print-strip {
+      background: linear-gradient(to right, var(--dark), rgba(139,58,26,.08), var(--dark));
+      border-top: 1px solid rgba(212,202,184,.08);
+      border-bottom: 1px solid rgba(212,202,184,.08);
+      padding: 4rem 2.5rem;
+    }
+    .print-strip-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 3rem;
+      align-items: center;
+    }
+    .print-strip h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+      font-weight: 400;
+      color: var(--bone);
+      margin-bottom: .75rem;
+    }
+    .print-strip p {
+      font-size: .95rem;
+      color: var(--dust);
+      max-width: 500px;
+      line-height: 1.7;
+    }
+    .print-prices {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .print-price-item {
+      text-align: center;
+    }
+    .print-price-item .amount {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      color: var(--bone);
+      display: block;
+    }
+    .print-price-item .label {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: .62rem;
+      letter-spacing: .2em;
+      color: var(--dust);
+    }
+    .print-divider {
+      width: 1px;
+      height: 40px;
+      background: rgba(212,202,184,.15);
+    }
+
+    /* ── GALLERY CONTEXT ── */
+    .gallery-context {
+      background: var(--darker);
+      padding: 5rem 2.5rem;
+    }
+    .gallery-context-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+    .gallery-coords {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+    .coord-row {
+      display: flex;
+      gap: 1.25rem;
+      align-items: flex-start;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid rgba(212,202,184,.07);
+    }
+    .coord-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .coord-key {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: .65rem;
+      letter-spacing: .2em;
+      color: var(--rust-pale);
+      min-width: 90px;
+      padding-top: .15rem;
+    }
+    .coord-val {
+      font-size: .92rem;
+      color: var(--dust);
+      line-height: 1.6;
+    }
+
+    /* ── COMMISSIONS ── */
+    .commissions {
+      background: var(--dark);
+      padding: 5rem 2.5rem;
+    }
+    .commissions-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+    .commission-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      margin: 3rem 0;
+      border: 1px solid rgba(212,202,184,.08);
+    }
+    .comm-tier {
+      padding: 2.5rem;
+      background: var(--darker);
+      transition: background .2s;
+    }
+    .comm-tier:hover { background: var(--dark); }
+    .comm-tier-label {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: .68rem;
+      letter-spacing: .25em;
+      color: var(--rust-pale);
+      margin-bottom: .75rem;
+    }
+    .comm-tier-range {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      color: var(--bone);
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+    .comm-tier-desc {
+      font-size: .88rem;
+      color: var(--dust);
+      line-height: 1.65;
+    }
+    .comm-cta {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(212,202,184,.08);
+    }
+    .comm-cta p {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--dust);
+    }
+
+    /* ── IN-PROPERTY NOTE ── */
+    .in-property {
+      padding: 4rem 2.5rem;
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      gap: 2rem;
+      align-items: flex-start;
+    }
+    .in-property-icon {
+      width: 44px;
+      height: 44px;
+      border: 1.5px solid var(--rust);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: .2rem;
+    }
+    .in-property-icon svg {
+      width: 20px;
+      height: 20px;
+      stroke: var(--rust-pale);
+      fill: none;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .in-property h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 400;
+      color: var(--bone);
+      margin-bottom: .5rem;
+    }
+    .in-property p {
+      font-size: .93rem;
+      color: var(--dust);
+      max-width: 560px;
+      line-height: 1.7;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid rgba(212,202,184,.08);
+      padding: 3rem 2.5rem;
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .footer-sig {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: .9rem;
+      font-style: italic;
+      color: var(--mid);
+    }
+    .footer-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .footer-links a {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: .65rem;
+      letter-spacing: .2em;
+      color: var(--mid);
+      transition: color .2s;
+    }
+    .footer-links a:hover { color: var(--dust); }
+
+    /* ── ANIMATIONS ── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .fade-up:nth-child(2) { transition-delay: .1s; }
+    .fade-up:nth-child(3) { transition-delay: .18s; }
+    .fade-up:nth-child(4) { transition-delay: .26s; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 860px) {
+      .nav-links { display: none; }
+      .materials-inner,
+      .gallery-context-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .print-strip-inner { grid-template-columns: 1fr; gap: 2rem; }
+      .commission-grid { grid-template-columns: 1fr; }
+      .work-card.featured { grid-column: span 1; }
+      .work-grid { grid-template-columns: 1fr; }
+      .grid-header { flex-direction: column; align-items: flex-start; gap: 1.25rem; }
+    }
+    @media (max-width: 540px) {
+      nav { padding: 1rem 1.25rem; }
+      .section, .materials-inner, .commissions-inner { padding-left: 1.25rem; padding-right: 1.25rem; }
+      .hero { padding: 2rem 1.25rem 2.5rem; }
+      .print-prices { flex-direction: column; gap: .75rem; }
+      .print-divider { width: 40px; height: 1px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <nav id="nav">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-monogram">NF</div>
+      <span class="nav-sig">Nathaniel Franklin</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html#story">The Story</a></li>
+      <li><a href="art.html" class="active">The Art</a></li>
+      <li><a href="index.html#stays">The Stays</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <p class="hero-eyebrow">Nathaniel Franklin · Original Work</p>
+    <h1>Finding Beauty<br><em>in the Abandoned</em></h1>
+    <p class="hero-sub">Original sculpture, large-scale painting, and works on paper. Everything here was made with my hands, from materials that already had a life before they met mine.</p>
+  </section>
+
+  <!-- MATERIALS: "These materials have already lived something" -->
+  <section class="materials">
+    <div class="materials-inner">
+      <div>
+        <p class="section-label">The Practice</p>
+        <blockquote>
+          "These materials have already lived something. That's the whole point."
+          <cite>— Nathaniel Franklin</cite>
+        </blockquote>
+        <p class="body-text" style="margin-top:2rem;">
+          I don't source from suppliers. I pull steel off collapsed homesteads, fence lines from ranches that folded, buildings the prairie swallowed back. There's a story in every piece of plate steel before I ever touch it with a torch.
+        </p>
+        <p class="body-text" style="margin-top:1rem;">
+          The work isn't about the ruin itself — it's about what the ruin proves. That things were built here. That people tried. That the land holds memory whether we want it to or not.
+        </p>
+      </div>
+
+      <ul class="materials-list">
+        <li>
+          <div class="mat-dot"></div>
+          <div class="mat-text">
+            <strong>Reclaimed Prairie Steel</strong>
+            Collapsed homesteads, old fence lines, abandoned farm equipment pulled from the land around Raton and the Cimarron country.
+          </div>
+        </li>
+        <li>
+          <div class="mat-dot"></div>
+          <div class="mat-text">
+            <strong>Milled Ranch Timber</strong>
+            Harvested on our land, hauled out of the woods, milled to dimension locally. The Green Haus ceiling is juniper from the same ground it grew on.
+          </div>
+        </li>
+        <li>
+          <div class="mat-dot"></div>
+          <div class="mat-text">
+            <strong>Oils &amp; Industrial Ground</strong>
+            Large horizon paintings on panel and canvas — Capulin sunsets, volcanic silhouettes, the particular light of high desert evening.
+          </div>
+        </li>
+        <li>
+          <div class="mat-dot"></div>
+          <div class="mat-text">
+            <strong>Watercolor on Paper</strong>
+            Studies of forgotten main streets — the faded storefronts, the hand-lettered signs, the buildings that remember when there was a reason to be there.
+          </div>
+        </li>
+        <li>
+          <div class="mat-dot"></div>
+          <div class="mat-text">
+            <strong>Reclaimed Steel + Light</strong>
+            Illuminated sculptures that bring ranch steel into interior spaces — patinated surfaces lit from within.
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- WORK GRID -->
+  <section class="section" style="padding-bottom: 2rem;">
+    <div class="grid-header">
+      <div>
+        <p class="section-label">Available Work</p>
+        <h2 class="section-title">The Catalog</h2>
+      </div>
+      <div class="grid-filters">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="sculpture">Sculpture</button>
+        <button class="filter-btn" data-filter="painting">Painting</button>
+        <button class="filter-btn" data-filter="illuminated">Illuminated</button>
+        <button class="filter-btn" data-filter="print">Prints</button>
+        <a href="#prints" class="filter-btn" style="text-decoration:none;">↓ Print Series</a>
+      </div>
+    </div>
+
+    <div class="work-grid" id="workGrid">
+
+      <!-- THE CHOPPER — featured, full width -->
+      <div class="work-card featured fade-up" data-category="sculpture">
+        <div class="card-img">
+          <div class="card-img-placeholder sculpture" data-label="THE CHOPPER"></div>
+          <div class="card-overlay"></div>
+        </div>
+        <div class="card-body">
+          <p class="card-category">Reclaimed Steel Sculpture · 18 ft · Approx. 2,000 lbs</p>
+          <h3 class="card-title">The Chopper</h3>
+          <p class="card-desc">Three years in the making. Eighteen feet of reclaimed steel — a motorcycle sculpture built from the remnants of the American West. This is the piece everything else orbits. It does not belong in a gallery; it belongs where the sky is big enough to hold it.</p>
+          <div class="card-footer">
+            <span class="card-price por">Price on Request</span>
+            <a href="#" class="btn btn-primary">Inquire</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- FACING WEST -->
+      <div class="work-card fade-up" data-category="painting">
+        <div class="card-img">
+          <div class="card-img-placeholder painting" data-label="CAPULIN"></div>
+          <div class="card-overlay"></div>
+        </div>
+        <div class="card-body">
+          <p class="card-category">Oil on Panel · Original</p>
+          <h3 class="card-title">Facing West: Capulin Volcano View I</h3>
+          <p class="card-desc">The volcano at last light. Non-representational. The moment just before the color collapses into dark.</p>
+          <div class="card-footer">
+            <span class="card-price">$6,500</span>
+            <a href="#" class="btn btn-primary">Buy</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- FIRE IN THE SKY -->
+      <div class="work-card fade-up" data-category="painting">
+        <div class="card-img">
+          <div class="card-img-placeholder painting" data-label="FIRE"></div>
+          <div class="card-overlay"></div>
+        </div>
+        <div class="card-body">
+          <p class="card-category">Oil · 4-Panel Original</p>
+          <h3 class="card-title">Fire in the Sky</h3>
+          <p class="card-desc">A four-panel horizon series. The sky over the high desert ranch at full burn — the kind of sunset that stops whatever you were doing.</p>
+          <div class="card-footer">
+            <span class="card-price">$11,500</span>
+            <a href="#" class="btn btn-primary">Buy</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- TOWER RISING -->
+      <div class="work-card fade-up" data-category="sculpture">
+        <div class="card-img">
+          <div class="card-img-placeholder sculpture" data-label="TOWER"></div>
+          <div class="card-overlay"></div>
+        </div>
+        <div class="card-body">
+          <p class="card-category">Reclaimed Steel Sculpture · Original</p>
+          <h3 class="card-title">Tower Rising</h3>
+          <p class="card-desc">Vertical form in reclaimed plate steel. The grammar of old industry — honest rust, honest weld.</p>
+          <div class="card-footer">
+            <span class="card-price">$1,200</span>
+            <a href="#" class="btn btn-primary">Buy</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ILLUMINATED FORMS I -->
+      <div class="work-card fade-up" data-category="illuminated">
+        <div class="card-img">
+          <div class="card-img-placeholder illuminated" data-label="FORM I"></div>
+          <div class="card-overlay"></div>
+        </div>
+        <div class="card-body">
+          <p class="card-category">Illuminated Steel Sculpture · Original</p>
+          <h3 class="card-title">Illuminated Forms I</h3>
+          <p class="card-desc">Ranch steel patinated over years, backlit. The rust glows. Interior-scale.</p>
+          <div class="card-footer">
+            <span class="card-price">$4,800</span>
+            <a href="#" class="btn btn-primary">Buy</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ILLUMINATED FORMS II -->
+      <div class="work-card fade-up" data-category="illuminated">
+        <div class="card-img">
+          <div class="card-img-placeholder illuminated" data-label="FORM II"></div>
+          <div class="card-overlay"></div>
+        </div>
+        <div class="card-body">
+          <p class="card-category">Illuminated Steel Sculpture · Original</p>
+          <h3 class="card-title">Illuminated Forms II</h3>
+          <p class="card-desc">A companion piece to Form I. Same provenance, different voice. The light catches differently.</p>
+          <div class="card-footer">
+            <span class="card-price">$4,500</span>
+            <a href="#" class="btn btn-primary">Buy</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ILLUMINATED FORMS III -->
+      <div class="work-card fade-up" data-category="illuminated">
+        <div class="card-img">
+          <div class="card-img-placeholder illuminated" data-label="FORM III"></div>
+          <div class="card-overlay"></div>
+        </div>
+        <div class="card-body">
+          <p class="card-category">Illuminated Steel Sculpture · Original</p>
+          <h3 class="card-title">Illuminated Forms III</h3>
+          <p class="card-desc">Smaller form, tighter geometry. Sits well on a shelf or pedestal. The detail becomes visible close up.</p>
+          <div class="card-footer">
+            <span class="card-price">$3,200</span>
+            <a href="#" class="btn btn-primary">Buy</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ILLUMINATED FORMS IV -->
+      <div class="work-card fade-up" data-category="illuminated">
+        <div class="card-img">
+          <div class="card-img-placeholder illuminated" data-label="FORM IV"></div>
+          <div class="card-overlay"></div>
+        </div>
+        <div class="card-body">
+          <p class="card-category">Illuminated Steel Sculpture · Original</p>
+          <h3 class="card-title">Illuminated Forms IV</h3>
+          <p class="card-desc">Wall-mounted or freestanding. Mid-scale. The patina on this one has a particular warmth — more copper than rust.</p>
+          <div class="card-footer">
+            <span class="card-price">$4,200</span>
+            <a href="#" class="btn btn-primary">Buy</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ILLUMINATED FORMS V -->
+      <div class="work-card fade-up" data-category="illuminated">
+        <div class="card-img">
+          <div class="card-img-placeholder illuminated" data-label="FORM V"></div>
+          <div class="card-overlay"></div>
+        </div>
+        <div class="card-body">
+          <p class="card-category">Illuminated Steel Sculpture · Original</p>
+          <h3 class="card-title">Illuminated Forms V</h3>
+          <p class="card-desc">The most minimal of the series. Clean edge, single plane, quiet.</p>
+          <div class="card-footer">
+            <span class="card-price">$2,800</span>
+            <a href="#" class="btn btn-primary">Buy</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PRINT SERIES SECTION -->
+  <section id="prints" style="background: var(--dark); border-top:1px solid rgba(212,202,184,.08);">
+    <div style="max-width:1180px; margin:0 auto; padding:5rem 2.5rem 2rem;">
+      <p class="section-label">Works on Paper</p>
+      <div style="display:flex; align-items:flex-end; justify-content:space-between; flex-wrap:wrap; gap:1.5rem; margin-bottom:1rem;">
+        <h2 class="section-title" style="margin-bottom:0;">Archival Print Series</h2>
+        <div style="text-align:right;">
+          <p style="font-family:'Cormorant Garamond',serif; font-size:1.5rem; color:var(--bone);">$150 <span style="font-size:.9rem; color:var(--dust); font-weight:300;">single</span> &nbsp;·&nbsp; $395 <span style="font-size:.9rem; color:var(--dust); font-weight:300;">set of 3</span></p>
+          <p style="font-family:'Bebas Neue',sans-serif; font-size:.62rem; letter-spacing:.2em; color:var(--rust-pale); margin-top:.25rem;">Signed · Archival · Unframed</p>
+        </div>
+      </div>
+      <p class="body-text" style="max-width:680px; margin-bottom:3.5rem;">
+        Signed archival prints from my watercolor studies — elevators, storefronts, ruins, and relics across the High Plains and Mountain West. These are the entry point into the work. Every location has a story. Every print is signed by hand.
+      </p>
+    </div>
+
+    <!-- SERIES TABS -->
+    <div style="max-width:1180px; margin:0 auto; padding:0 2.5rem;">
+      <div class="series-tabs" id="seriesTabs">
+        <button class="series-tab active" data-series="prairie">Prairie Relics</button>
+        <button class="series-tab" data-series="mainstreet">Main Street</button>
+        <button class="series-tab" data-series="mountain">Mountain West</button>
+      </div>
+    </div>
+
+    <!-- PRAIRIE RELICS -->
+    <div class="print-series active" id="series-prairie" style="max-width:1180px; margin:0 auto; padding:2.5rem 2.5rem 5rem;">
+      <p style="font-family:'Source Serif 4',serif; font-size:.93rem; font-style:italic; color:var(--dust); margin-bottom:2.5rem; max-width:560px;">Abandoned structures, vehicles, and fragments of small-town life across the High Plains. 8×8 and 8×10 archival prints, unframed.</p>
+      <div class="print-grid">
+
+        <div class="print-card fade-up">
+          <div class="print-img-wrap">
+            <img src="IMG_8965.jpeg" alt="Gano Elevator – Ardell, KS" loading="lazy" />
+          </div>
+          <div class="print-card-body">
+            <p class="card-category">Prairie Relics · Ardell, KS</p>
+            <h3 class="card-title">Gano Elevator</h3>
+            <p class="card-desc">A grain elevator standing alone on the Kansas plain. Two studies available — white ground and open sky. Note which version you prefer at checkout.</p>
+            <div class="card-footer">
+              <span class="card-price">$150</span>
+              <a href="#" class="btn btn-primary">Buy</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="print-card fade-up">
+          <div class="print-img-wrap">
+            <img src="IMG_8772.jpeg" alt="Abilene Purina – Abilene, KS" loading="lazy" />
+          </div>
+          <div class="print-card-body">
+            <p class="card-category">Prairie Relics · Abilene, KS</p>
+            <h3 class="card-title">Abilene Purina</h3>
+            <p class="card-desc">The Purina mill complex in Abilene — silos, rust, and the scale of industrial agriculture written into the skyline.</p>
+            <div class="card-footer">
+              <span class="card-price">$150</span>
+              <a href="#" class="btn btn-primary">Buy</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="print-card fade-up">
+          <div class="print-img-wrap">
+            <img src="IMG_1510.jpeg" alt="International Truck – Rural NM" loading="lazy" />
+          </div>
+          <div class="print-card-body">
+            <p class="card-category">Prairie Relics · Rural NM</p>
+            <h3 class="card-title">International Truck</h3>
+            <p class="card-desc">A weathered International sitting where it stopped. The rust and patina carry the whole story of the high plains without a word.</p>
+            <div class="card-footer">
+              <span class="card-price">$150</span>
+              <a href="#" class="btn btn-primary">Buy</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="print-card fade-up">
+          <div class="print-img-wrap">
+            <img src="IMG_1978.jpeg" alt="Left Behind (Blue Shoe) – Clayton, NM" loading="lazy" />
+          </div>
+          <div class="print-card-body">
+            <p class="card-category">Prairie Relics · Clayton, NM</p>
+            <h3 class="card-title">Left Behind (Blue Shoe)</h3>
+            <p class="card-desc">One shoe on the sidewalk on Clayton's Main Street. Painted as a symbol of presence and absence — someone was here.</p>
+            <div class="card-footer">
+              <span class="card-price">$150</span>
+              <a href="#" class="btn btn-primary">Buy</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <div class="series-set-cta">
+        <p>Any three prints from this series: <strong>$395</strong></p>
+        <a href="#" class="btn btn-solid">Order a Set</a>
+      </div>
+    </div>
+
+    <!-- MAIN STREET -->
+    <div class="print-series" id="series-mainstreet" style="max-width:1180px; margin:0 auto; padding:2.5rem 2.5rem 5rem; display:none;">
+      <p style="font-family:'Source Serif 4',serif; font-size:.93rem; font-style:italic; color:var(--dust); margin-bottom:2.5rem; max-width:560px;">Abandoned storefronts of the West. One of these buildings — the Phillips 66 in Des Moines — became the Prairie Punk Gallery. 8×10 archival prints, unframed.</p>
+      <div class="print-grid">
+
+        <div class="print-card fade-up">
+          <div class="print-img-wrap">
+            <img src="IMG_8902.jpeg" alt="Larkin General – Des Moines, NM" loading="lazy" />
+          </div>
+          <div class="print-card-body">
+            <p class="card-category">Main Street · Des Moines, NM</p>
+            <h3 class="card-title">Larkin General</h3>
+            <p class="card-desc">A deserted general store in Des Moines — once a hub of small-town life, still standing with the signage intact.</p>
+            <div class="card-footer">
+              <span class="card-price">$150</span>
+              <a href="#" class="btn btn-primary">Buy</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="print-card fade-up">
+          <div class="print-img-wrap">
+            <img src="IMG_1900.jpeg" alt="Phillips 66 Station – Des Moines, NM" loading="lazy" />
+          </div>
+          <div class="print-card-body">
+            <p class="card-category">Main Street · Des Moines, NM</p>
+            <h3 class="card-title">Phillips 66 Station</h3>
+            <p class="card-desc">This is the building. Painted abandoned — since reborn as the Prairie Punk Gallery. The blue door is still there.</p>
+            <div class="card-footer">
+              <span class="card-price">$150</span>
+              <a href="#" class="btn btn-primary">Buy</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="print-card fade-up">
+          <div class="print-img-wrap">
+            <img src="IMG_2095.jpeg" alt="General Store – Farley, NM" loading="lazy" />
+          </div>
+          <div class="print-card-body">
+            <p class="card-category">Main Street · Farley, NM</p>
+            <h3 class="card-title">General Store — Farley</h3>
+            <p class="card-desc">The old Farley general store — empty but still carrying the memory of the community it once served.</p>
+            <div class="card-footer">
+              <span class="card-price">$150</span>
+              <a href="#" class="btn btn-primary">Buy</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <div class="series-set-cta">
+        <p>All three Main Street prints: <strong>$395</strong></p>
+        <a href="#" class="btn btn-solid">Order the Set</a>
+      </div>
+    </div>
+
+    <!-- MOUNTAIN WEST / INDUSTRIAL -->
+    <div class="print-series" id="series-mountain" style="max-width:1180px; margin:0 auto; padding:2.5rem 2.5rem 5rem; display:none;">
+      <p style="font-family:'Source Serif 4',serif; font-size:.93rem; font-style:italic; color:var(--dust); margin-bottom:2.5rem; max-width:560px;">Mine ruins, ranch gates, and industrial infrastructure across Colorado and the Mountain West. A different landscape, the same instinct. 8×10 archival prints, unframed.</p>
+      <div class="print-grid">
+
+        <div class="print-card fade-up">
+          <div class="print-img-wrap">
+            <img src="Ouray_CO_web.png" alt="Mine Ruins – Ouray, CO" loading="lazy" />
+          </div>
+          <div class="print-card-body">
+            <p class="card-category">Mountain West · Ouray, CO</p>
+            <h3 class="card-title">Mine Ruins — Ouray</h3>
+            <p class="card-desc">The bones of a mining operation above Ouray — timber framing coming apart in the alpine, machinery still in place.</p>
+            <div class="card-footer">
+              <span class="card-price">$150</span>
+              <a href="#" class="btn btn-primary">Buy</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="print-card fade-up">
+          <div class="print-img-wrap">
+            <img src="Ridgeway_Colorado_web.png" alt="Walchle Cattle Company – Ridgeway, CO" loading="lazy" />
+          </div>
+          <div class="print-card-body">
+            <p class="card-category">Mountain West · Ridgeway, CO</p>
+            <h3 class="card-title">Walchle Cattle Company</h3>
+            <p class="card-desc">A ranch gate and homestead in Ridgeway — the kind of place that still runs the way it always did.</p>
+            <div class="card-footer">
+              <span class="card-price">$150</span>
+              <a href="#" class="btn btn-primary">Buy</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="print-card fade-up">
+          <div class="print-img-wrap">
+            <img src="Pipes.png" alt="Pipes" loading="lazy" />
+          </div>
+          <div class="print-card-body">
+            <p class="card-category">Industrial · Original Study</p>
+            <h3 class="card-title">Pipes</h3>
+            <p class="card-desc">Industrial plumbing as abstract composition. Color, pattern, and the hidden complexity of the infrastructure that runs everything.</p>
+            <div class="card-footer">
+              <span class="card-price">$150</span>
+              <a href="#" class="btn btn-primary">Buy</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <div class="series-set-cta">
+        <p>Any three prints from this series: <strong>$395</strong></p>
+        <a href="#" class="btn btn-solid">Order a Set</a>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- IN-PROPERTY NOTE -->
+  <div class="in-property">
+    <div class="in-property-icon">
+      <svg viewBox="0 0 24 24">
+        <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+        <polyline points="9 22 9 12 15 12 15 22"/>
+      </svg>
+    </div>
+    <div>
+      <h4>Everything in the properties is for sale.</h4>
+      <p>
+        Every piece of art hanging in the Gallery House, the Carriage House, the Casita, and the Volcano View House belongs to me and is available to guests. If something speaks to you while you're staying, just ask — in person or by text. I'm usually nearby. The work was made to be lived with, not archived.
+      </p>
+    </div>
+  </div>
+
+  <!-- GALLERY CONTEXT -->
+  <section class="gallery-context">
+    <div class="gallery-context-inner">
+      <div>
+        <p class="section-label">The Gallery</p>
+        <h2 class="section-title">Prairie Punk Gallery<br><em>is a real place.</em></h2>
+        <p class="body-text">
+          It's my studio and my storefront — a working creative space six miles from the ranch, outside Raton, New Mexico. Guests staying at the Volcano View House can visit during their stay. It's not a polished white-box gallery. It's where I work.
+        </p>
+        <p class="body-text" style="margin-top:1rem;">
+          First Friday openings are held at the Gallery House on the Raton campus. If you're in town, you're welcome.
+        </p>
+        <a href="index.html#contact" class="btn btn-ghost" style="margin-top:2rem;">Plan a Visit</a>
+      </div>
+
+      <div class="gallery-coords">
+        <div class="coord-row">
+          <span class="coord-key">Location</span>
+          <span class="coord-val">Northeastern New Mexico, 6 miles from the Capulin Volcano View House</span>
+        </div>
+        <div class="coord-row">
+          <span class="coord-key">Access</span>
+          <span class="coord-val">By appointment, and for guests staying at the ranch property</span>
+        </div>
+        <div class="coord-row">
+          <span class="coord-key">First Fridays</span>
+          <span class="coord-val">Monthly openings at the Gallery House, Raton campus</span>
+        </div>
+        <div class="coord-row">
+          <span class="coord-key">The Campus</span>
+          <span class="coord-val">All three Raton properties feature original works — 30+ pieces across the campus, all for sale</span>
+        </div>
+        <div class="coord-row">
+          <span class="coord-key">Inquiries</span>
+          <span class="coord-val">Direct — text, email, or ask in person during your stay</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMMISSIONS -->
+  <section class="commissions">
+    <div class="commissions-inner">
+      <div style="max-width:640px;">
+        <p class="section-label">Commissions</p>
+        <h2 class="section-title">Something built<br><em>for where you live.</em></h2>
+        <p class="body-text">
+          Most of my best work started with a conversation. Someone had a wall, or a space, or an idea that needed a physical object to anchor it. Commission work is how I think about problems I haven't solved yet — and it's how you get something that no one else will ever have.
+        </p>
+      </div>
+
+      <div class="commission-grid">
+        <div class="comm-tier">
+          <p class="comm-tier-label">Prints &amp; Small Works</p>
+          <p class="comm-tier-range">From $800</p>
+          <p class="comm-tier-desc">Custom watercolor studies. Specific locations, specific buildings, specific moments. Framed and signed.</p>
+        </div>
+        <div class="comm-tier">
+          <p class="comm-tier-label">Mid-Scale Works</p>
+          <p class="comm-tier-range">$1,200 – $8,000</p>
+          <p class="comm-tier-desc">Illuminated steel forms, paintings, mixed-media sculpture. Sized for residential or commercial interior installation.</p>
+        </div>
+        <div class="comm-tier">
+          <p class="comm-tier-label">Large-Scale &amp; Site-Specific</p>
+          <p class="comm-tier-range">$8,000+</p>
+          <p class="comm-tier-desc">Statement sculpture, architectural-scale work, multi-panel paintings. These take time. They're worth it.</p>
+        </div>
+      </div>
+
+      <div class="comm-cta">
+        <p>Every commission starts with a conversation — not a form.</p>
+        <a href="index.html#contact" class="btn btn-solid">Start That Conversation</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p class="footer-sig">© 2025 Nathaniel Franklin · Raton, New Mexico</p>
+    <ul class="footer-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">The Story</a></li>
+      <li><a href="art.html">The Art</a></li>
+      <li><a href="index.html#stays">The Stays</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </footer>
+
+  <script>
+    // ── SERIES TABS ──
+    const seriesTabs = document.querySelectorAll('.series-tab');
+    const seriesPanels = document.querySelectorAll('.print-series');
+
+    seriesTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        seriesTabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        const target = tab.dataset.series;
+        seriesPanels.forEach(panel => {
+          panel.style.display = panel.id === `series-${target}` ? '' : 'none';
+        });
+        // Re-trigger fade-up for newly visible cards
+        document.querySelectorAll(`#series-${target} .fade-up`).forEach(el => {
+          el.classList.remove('visible');
+          setTimeout(() => observer.observe(el), 50);
+        });
+      });
+    });
+
+    // ── NAV SCROLL STATE ──
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    }, { passive: true });
+
+    // ── FADE-UP OBSERVER ──
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+    // ── FILTER ──
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.work-card[data-category]');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        cards.forEach(card => {
+          const show = filter === 'all' || card.dataset.category === filter;
+          card.style.display = show ? '' : 'none';
+          // Reflow featured span on filter
+          if (filter !== 'all' && card.classList.contains('featured')) {
+            card.style.gridColumn = 'span 1';
+          } else if (card.classList.contains('featured')) {
+            card.style.gridColumn = '';
+          }
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>
