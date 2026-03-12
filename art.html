@@ -340,64 +340,6 @@
       position: relative;
       overflow: hidden;
     }
-
-    .card-img-placeholder {
-      width: 100%;
-      height: 100%;
-      background: var(--dark);
-      position: relative;
-      overflow: hidden;
-    }
-    /* Abstract texture placeholders per category */
-    .card-img-placeholder.sculpture {
-      background: linear-gradient(135deg, #1a1109 0%, #2a1a0e 40%, #1C1714 100%);
-    }
-    .card-img-placeholder.painting {
-      background: linear-gradient(160deg, #0e1218 0%, #1a1e14 50%, #110E0C 100%);
-    }
-    .card-img-placeholder.print {
-      background: linear-gradient(120deg, #141210 0%, #1e1a14 60%, #1C1714 100%);
-    }
-    .card-img-placeholder.illuminated {
-      background: linear-gradient(180deg, #0a0a12 0%, #151020 50%, #1C1714 100%);
-    }
-
-    /* Rust texture line marks */
-    .card-img-placeholder::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background-image:
-        repeating-linear-gradient(
-          90deg,
-          transparent 0px,
-          transparent 40px,
-          rgba(139,58,26,.04) 40px,
-          rgba(139,58,26,.04) 41px
-        );
-    }
-    .card-img-placeholder::after {
-      content: attr(data-label);
-      position: absolute;
-      bottom: 1.5rem;
-      left: 1.5rem;
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 4rem;
-      letter-spacing: .06em;
-      color: rgba(242,237,228,.04);
-      line-height: 1;
-      pointer-events: none;
-    }
-
-    .card-overlay {
-      position: absolute;
-      inset: 0;
-      background: var(--overlay);
-      transition: opacity .35s;
-    }
-    .work-card:hover .card-overlay { opacity: .7; }
-
-    /* Photo-ready: when real images added */
     .card-img img {
       width: 100%;
       height: auto;
@@ -865,7 +807,7 @@
   </nav>
 
   <!-- HERO -->
-  <section class="hero">
+  <section class="hero" style="background-image: url('chopper.jpeg'); background-size: cover; background-position: center 30%;">
     <div class="hero-bg"></div>
     <p class="hero-eyebrow">Nathaniel Franklin · Original Work</p>
     <h1>Finding Beauty<br><em>in the Abandoned</em></h1>
@@ -1019,7 +961,7 @@
       <!-- FRIENDSHIP — SOLD -->
       <div class="work-card fade-up" data-category="painting">
         <div class="card-img">
-          <img src="Friendship__finished_.JPG" alt="Friendship — 36x96 acrylic" />
+          <img src="friendship.jpg" alt="Friendship — 36x96 acrylic" />
           <div class="card-overlay"></div>
         </div>
         <div class="card-body">
