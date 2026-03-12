@@ -340,8 +340,6 @@
       position: relative;
       overflow: hidden;
     }
-    .work-card:not(.featured) .card-img { height: 320px; }
-    .work-card.featured .card-img { height: 520px; }
 
     .card-img-placeholder {
       width: 100%;
@@ -402,8 +400,8 @@
     /* Photo-ready: when real images added */
     .card-img img {
       width: 100%;
-      height: 100%;
-      object-fit: cover;
+      height: auto;
+      display: block;
       transition: transform .6s ease;
     }
     .work-card:hover .card-img img { transform: scale(1.04); }
@@ -943,7 +941,7 @@
         <button class="filter-btn" data-filter="sculpture">Sculpture</button>
         <button class="filter-btn" data-filter="painting">Painting</button>
         <button class="filter-btn" data-filter="illuminated">Illuminated</button>
-        <button class="filter-btn" data-filter="print">Prints</button>
+        <button class="filter-btn" data-filter="furniture">Furniture</button>
         <a href="#prints" class="filter-btn" style="text-decoration:none;">↓ Print Series</a>
       </div>
     </div>
@@ -953,7 +951,7 @@
       <!-- THE CHOPPER — featured, full width -->
       <div class="work-card featured fade-up" data-category="sculpture">
         <div class="card-img">
-          <div class="card-img-placeholder sculpture" data-label="THE CHOPPER"></div>
+          <img src="chopper.jpeg" alt="The Chopper — Reclaimed Steel Motorcycle Sculpture" />
           <div class="card-overlay"></div>
         </div>
         <div class="card-body">
@@ -967,18 +965,18 @@
         </div>
       </div>
 
-      <!-- FACING WEST -->
+      <!-- ATOLL -->
       <div class="work-card fade-up" data-category="painting">
         <div class="card-img">
-          <div class="card-img-placeholder painting" data-label="CAPULIN"></div>
+          <img src="atoll-insitu.png" alt="Atoll — 36x96 acrylic on canvas" />
           <div class="card-overlay"></div>
         </div>
         <div class="card-body">
-          <p class="card-category">Oil on Panel · Original</p>
-          <h3 class="card-title">Facing West: Capulin Volcano View I</h3>
-          <p class="card-desc">The volcano at last light. Non-representational. The moment just before the color collapses into dark.</p>
+          <p class="card-category">Acrylic on Canvas · 36″ × 96″ · On View at Gallery House</p>
+          <h3 class="card-title">Atoll</h3>
+          <p class="card-desc">Heavily textured. Copper patina and verdigris built up over the canvas — aerial geology, islands seen from altitude. On view at Gallery House, available for purchase.</p>
           <div class="card-footer">
-            <span class="card-price">$6,500</span>
+            <span class="card-price">$8,500</span>
             <a href="#" class="btn btn-primary">Buy</a>
           </div>
         </div>
@@ -987,117 +985,100 @@
       <!-- FIRE IN THE SKY -->
       <div class="work-card fade-up" data-category="painting">
         <div class="card-img">
-          <div class="card-img-placeholder painting" data-label="FIRE"></div>
+          <img src="IMG_6885.jpeg" alt="Fire in the Sky — 4-panel painting" />
           <div class="card-overlay"></div>
         </div>
         <div class="card-body">
-          <p class="card-category">Oil · 4-Panel Original</p>
+          <p class="card-category">Acrylic · 4-Panel · 22″ × 120″ · Original</p>
           <h3 class="card-title">Fire in the Sky</h3>
-          <p class="card-desc">A four-panel horizon series. The sky over the high desert ranch at full burn — the kind of sunset that stops whatever you were doing.</p>
+          <p class="card-desc">Ten feet of sky at full burn. The kind of sunset that stops whatever you were doing. Four panels, one horizon. Framed prints available: 10″ × 60″, edition of 25, signed and numbered.</p>
           <div class="card-footer">
-            <span class="card-price">$11,500</span>
+            <span class="card-price">$11,500 <span style="font-size:.85rem; color:var(--dust); font-weight:300;">· Print $1,200</span></span>
             <a href="#" class="btn btn-primary">Buy</a>
           </div>
         </div>
       </div>
 
-      <!-- TOWER RISING -->
+      <!-- CAPULIN SUNSET NO. 1 -->
+      <div class="work-card fade-up" data-category="painting">
+        <div class="card-img">
+          <img src="capulin-sunset-1.jpeg" alt="Capulin Sunset No. 1" />
+          <div class="card-overlay"></div>
+        </div>
+        <div class="card-body">
+          <p class="card-category">Acrylic on Canvas · 24″ × 36″ · Original</p>
+          <h3 class="card-title">Capulin Sunset No. 1</h3>
+          <p class="card-desc">The volcano at last light — orange, teal, deep violet. Textured surface. The sky over this land does not repeat itself. Prints available.</p>
+          <div class="card-footer">
+            <span class="card-price">$6,500</span>
+            <a href="#" class="btn btn-primary">Buy</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- FRIENDSHIP — SOLD -->
+      <div class="work-card fade-up" data-category="painting">
+        <div class="card-img">
+          <img src="Friendship__finished_.JPG" alt="Friendship — 36x96 acrylic" />
+          <div class="card-overlay"></div>
+        </div>
+        <div class="card-body">
+          <p class="card-category">Acrylic on Canvas · 36″ × 96″ · Steel Float Frame</p>
+          <h3 class="card-title">Friendship</h3>
+          <p class="card-desc">Eight feet of teal-to-rust. Heavily textured, hand-stretched canvas in a custom steel float frame. This one found its home — but work at this scale is available on commission.</p>
+          <div class="card-footer">
+            <span class="card-price sold">$—</span>
+            <span class="sold-badge">Sold · Commission Available</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- VANITY -->
       <div class="work-card fade-up" data-category="sculpture">
         <div class="card-img">
-          <div class="card-img-placeholder sculpture" data-label="TOWER"></div>
+          <img src="vanity.jpeg" alt="Vanity — Illuminated Hand Mirror Sculpture" />
           <div class="card-overlay"></div>
         </div>
         <div class="card-body">
-          <p class="card-category">Reclaimed Steel Sculpture · Original</p>
-          <h3 class="card-title">Tower Rising</h3>
-          <p class="card-desc">Vertical form in reclaimed plate steel. The grammar of old industry — honest rust, honest weld.</p>
+          <p class="card-category">Hand-Carved · Cast · Backlit · No Reflection</p>
+          <h3 class="card-title">Vanity</h3>
+          <p class="card-desc">"You get to see whatever you want to see. Reality is separate." A hand mirror that shows you nothing. Gallery original is illuminated, no reflection. Reproductions available in illuminated or mirror versions, custom colorways, 3–4 week lead time.</p>
           <div class="card-footer">
-            <span class="card-price">$1,200</span>
+            <span class="card-price">$9,500 <span style="font-size:.8rem; color:var(--dust); font-weight:300;">· Repro from $6,500</span></span>
+            <a href="#" class="btn btn-primary">Inquire</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- SEXY -->
+      <div class="work-card fade-up" data-category="sculpture">
+        <div class="card-img">
+          <img src="IMG_0963.jpeg" alt="Sexy — Welded Stainless Steel Figure" />
+          <div class="card-overlay"></div>
+        </div>
+        <div class="card-body">
+          <p class="card-category">Welded Stainless Steel · Burnished · On View at Gallery House</p>
+          <h3 class="card-title">Sexy</h3>
+          <p class="card-desc">One of the first. Welded stainless, burnished to reveal the figure in the form. Custom matching pedestal. On view at Gallery House — one of the earliest sculptures, still one of the strongest.</p>
+          <div class="card-footer">
+            <span class="card-price">$7,500</span>
             <a href="#" class="btn btn-primary">Buy</a>
           </div>
         </div>
       </div>
 
-      <!-- ILLUMINATED FORMS I -->
-      <div class="work-card fade-up" data-category="illuminated">
+      <!-- CAPULIN STONE TABLE NO. 1 -->
+      <div class="work-card fade-up" data-category="furniture">
         <div class="card-img">
-          <div class="card-img-placeholder illuminated" data-label="FORM I"></div>
+          <img src="capulin-stone-table-studio.jpeg" alt="Capulin Stone Table No. 1" />
           <div class="card-overlay"></div>
         </div>
         <div class="card-body">
-          <p class="card-category">Illuminated Steel Sculpture · Original</p>
-          <h3 class="card-title">Illuminated Forms I</h3>
-          <p class="card-desc">Ranch steel patinated over years, backlit. The rust glows. Interior-scale.</p>
-          <div class="card-footer">
-            <span class="card-price">$4,800</span>
-            <a href="#" class="btn btn-primary">Buy</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- ILLUMINATED FORMS II -->
-      <div class="work-card fade-up" data-category="illuminated">
-        <div class="card-img">
-          <div class="card-img-placeholder illuminated" data-label="FORM II"></div>
-          <div class="card-overlay"></div>
-        </div>
-        <div class="card-body">
-          <p class="card-category">Illuminated Steel Sculpture · Original</p>
-          <h3 class="card-title">Illuminated Forms II</h3>
-          <p class="card-desc">A companion piece to Form I. Same provenance, different voice. The light catches differently.</p>
-          <div class="card-footer">
-            <span class="card-price">$4,500</span>
-            <a href="#" class="btn btn-primary">Buy</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- ILLUMINATED FORMS III -->
-      <div class="work-card fade-up" data-category="illuminated">
-        <div class="card-img">
-          <div class="card-img-placeholder illuminated" data-label="FORM III"></div>
-          <div class="card-overlay"></div>
-        </div>
-        <div class="card-body">
-          <p class="card-category">Illuminated Steel Sculpture · Original</p>
-          <h3 class="card-title">Illuminated Forms III</h3>
-          <p class="card-desc">Smaller form, tighter geometry. Sits well on a shelf or pedestal. The detail becomes visible close up.</p>
+          <p class="card-category">Iron Sandstone · Hand-Fabricated Steel · 24″H × 28″L × 12″W</p>
+          <h3 class="card-title">Capulin Stone Table No. 1</h3>
+          <p class="card-desc">Iron-rich sandstone from the ranch, cut flat, epoxy finished. Custom steel cradle with heated through-bars wrapped around square stock. 200 lbs. One of a kind. Commissions open — no two stones are the same.</p>
           <div class="card-footer">
             <span class="card-price">$3,200</span>
-            <a href="#" class="btn btn-primary">Buy</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- ILLUMINATED FORMS IV -->
-      <div class="work-card fade-up" data-category="illuminated">
-        <div class="card-img">
-          <div class="card-img-placeholder illuminated" data-label="FORM IV"></div>
-          <div class="card-overlay"></div>
-        </div>
-        <div class="card-body">
-          <p class="card-category">Illuminated Steel Sculpture · Original</p>
-          <h3 class="card-title">Illuminated Forms IV</h3>
-          <p class="card-desc">Wall-mounted or freestanding. Mid-scale. The patina on this one has a particular warmth — more copper than rust.</p>
-          <div class="card-footer">
-            <span class="card-price">$4,200</span>
-            <a href="#" class="btn btn-primary">Buy</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- ILLUMINATED FORMS V -->
-      <div class="work-card fade-up" data-category="illuminated">
-        <div class="card-img">
-          <div class="card-img-placeholder illuminated" data-label="FORM V"></div>
-          <div class="card-overlay"></div>
-        </div>
-        <div class="card-body">
-          <p class="card-category">Illuminated Steel Sculpture · Original</p>
-          <h3 class="card-title">Illuminated Forms V</h3>
-          <p class="card-desc">The most minimal of the series. Clean edge, single plane, quiet.</p>
-          <div class="card-footer">
-            <span class="card-price">$2,800</span>
             <a href="#" class="btn btn-primary">Buy</a>
           </div>
         </div>
@@ -1113,7 +1094,7 @@
       <div style="display:flex; align-items:flex-end; justify-content:space-between; flex-wrap:wrap; gap:1.5rem; margin-bottom:1rem;">
         <h2 class="section-title" style="margin-bottom:0;">Archival Print Series</h2>
         <div style="text-align:right;">
-          <p style="font-family:'Cormorant Garamond',serif; font-size:1.5rem; color:var(--bone);">$150 <span style="font-size:.9rem; color:var(--dust); font-weight:300;">single</span> &nbsp;·&nbsp; $395 <span style="font-size:.9rem; color:var(--dust); font-weight:300;">set of 3</span></p>
+          <p style="font-family:'Cormorant Garamond',serif; font-size:1.5rem; color:var(--bone);">$150 <span style="font-size:.9rem; color:var(--dust); font-weight:300;">single</span> &nbsp;·&nbsp; $395 <span style="font-size:.9rem; color:var(--dust); font-weight:300;">any 3</span></p>
           <p style="font-family:'Bebas Neue',sans-serif; font-size:.62rem; letter-spacing:.2em; color:var(--rust-pale); margin-top:.25rem;">Signed · Archival · Unframed</p>
         </div>
       </div>
@@ -1413,7 +1394,7 @@
 
   <!-- FOOTER -->
   <footer>
-    <p class="footer-sig">© 2025 Nathaniel Franklin · Raton, New Mexico</p>
+    <p class="footer-sig">© 2026 Nathaniel Franklin · Raton, New Mexico</p>
     <ul class="footer-links">
       <li><a href="index.html">Home</a></li>
       <li><a href="about.html">The Story</a></li>
