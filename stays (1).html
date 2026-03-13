@@ -27,7 +27,7 @@
     }
 
     /* NAV */
-    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 900; display: flex; align-items: center; justify-content: space-between; padding: 1.25rem 2.5rem; background: linear-gradient(to bottom, rgba(17,14,12,.95) 0%, rgba(17,14,12,0) 100%); transition: background .3s; }
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 900; display: flex; align-items: center; justify-content: space-between; padding: 1.25rem 2.5rem; background: linear-gradient(to bottom, rgba(17,14,12,.7) 0%, rgba(17,14,12,0) 100%); transition: background .3s; }
     nav.scrolled { background: rgba(17,14,12,.97); }
     .nav-logo { display: flex; align-items: center; gap: 0.85rem; text-decoration: none; }
     .nav-mono { font-family: 'Cormorant Garamond', serif; font-size: 3rem; font-weight: 300; letter-spacing: 0.05em; line-height: 1; color: var(--rust-pale); border: 1px solid rgba(139,58,26,0.55); padding: 0.32rem 0.75rem 0.22rem; flex-shrink: 0; }
@@ -39,9 +39,9 @@
     .nav-links a.active { color: #E8825A; }
 
     /* HERO */
-    .hero { position: relative; width: 100%; height: 55vh; min-height: 380px; overflow: hidden; }
-    .hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; filter: brightness(.5) saturate(.85); }
-    .hero-overlay { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(17,14,12,.92) 0%, rgba(17,14,12,.2) 60%, transparent 100%); }
+    .hero { position: relative; width: 100%; height: 70vh; min-height: 500px; overflow: hidden; }
+    .hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 80%; filter: brightness(.72) saturate(.9); }
+    .hero-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(17,14,12,.7) 0%, transparent 35%, rgba(17,14,12,.0) 55%, rgba(17,14,12,.85) 100%); }
     .hero-body { position: absolute; bottom: 0; left: 0; right: 0; padding: 3rem 4rem 4rem; z-index: 2; }
     .hero-eyebrow { font-family: 'Bebas Neue', sans-serif; font-size: .75rem; letter-spacing: .28em; color: var(--rust-pale); margin-bottom: .75rem; }
     .hero-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(4rem, 10vw, 9rem); line-height: .88; letter-spacing: .04em; color: var(--bone); margin-bottom: 1rem; }
@@ -128,7 +128,7 @@
         <strong>Booking for a group?</strong>
         The Gallery House, Carriage House, and Casita sit on the same Raton campus — book all three and sleep up to 14 guests across three fully private homes. Shared yard, fire pit, and the whole place to yourselves.
       </p>
-      <a href="mailto:nathaniel@nathanielfranklin.com" class="group-banner-link">Inquire About Group Booking →</a>
+      <a href="/cdn-cgi/l/email-protection#f29c93869a939c9b979eb29c93869a939c9b979e9480939c999e9b9cdc919d9f" class="group-banner-link">Inquire About Group Booking →</a>
     </div>
   </div>
 
@@ -203,7 +203,7 @@
     <!-- BUNKHOUSE -->
     <div class="listing">
       <div class="listing-img-wrap">
-        <span class="listing-badge ranch">On the Ranch</span>
+        <span class="listing-badge ranch">Top 1% Worldwide</span>
         <img src="images/bunk-hero.jpg" alt="Capulin Volcano View — The Bunkhouse" class="listing-img" style="object-position: center 25%;" />
       </div>
       <div class="listing-body">
@@ -237,12 +237,5 @@
     </ul>
   </footer>
 
-  <script>
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
     const nav = document.getElementById('nav');
-    window.addEventListener('scroll', () => {
-      nav.classList.toggle('scrolled', window.scrollY > 60);
-    }, { passive: true });
-  </script>
-
-</body>
-</html>
