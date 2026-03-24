@@ -433,8 +433,8 @@
     /* ── PRINT GRID ── */
     .print-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 2px;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 2rem;
       margin-bottom: 3rem;
     }
     .print-card {
@@ -442,19 +442,45 @@
       display: flex;
       flex-direction: column;
     }
+    /* Wall scene container */
     .print-img-wrap {
       aspect-ratio: 1 / 1;
       overflow: hidden;
-      background: var(--dark);
+      background: #3a3530;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
     }
-    .print-img-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      background: #fff;
-      transition: transform .5s ease;
+    /* Outer floating frame — black, 1/4" profile = 8px face, raised off wall */
+    .frame-outer {
+      position: relative;
+      /* The frame face: 8px black on all sides */
+      outline: 8px solid #0d0d0d;
+      /* Gap between art and frame = floating look */
+      outline-offset: 6px;
+      /* Cast shadow simulating float gap depth */
+      box-shadow:
+        0 0 0 7px rgba(0,0,0,.55),
+        0 6px 28px rgba(0,0,0,.75),
+        0 2px 8px rgba(0,0,0,.5);
+      transition: transform .4s ease, box-shadow .4s ease;
     }
-    .print-card:hover .print-img-wrap img { transform: scale(1.03); }
+    .print-card:hover .frame-outer {
+      transform: scale(1.04);
+      box-shadow:
+        0 0 0 7px rgba(0,0,0,.55),
+        0 12px 40px rgba(0,0,0,.85),
+        0 4px 12px rgba(0,0,0,.6);
+    }
+    /* The print itself — no mat, art floats inside frame */
+    .frame-outer img {
+      display: block;
+      width: 200px;
+      height: 200px;
+      object-fit: cover;
+      background: #F0EBE0;
+    }
     .print-card-body {
       padding: 1.5rem;
       flex: 1;
@@ -774,63 +800,6 @@
     <p class="hero-sub">Original sculpture, large-scale painting, and works on paper. Everything here was made with my hands, from materials that already had a life before they met mine.</p>
   </div>
 
-  <!-- MATERIALS: "These materials have already lived something" -->
-  <section class="materials">
-    <div class="materials-inner">
-      <div>
-        <p class="section-label">The Practice</p>
-        <blockquote>
-          "These materials have already lived something. That's the whole point."
-          <cite>— Nathaniel Franklin</cite>
-        </blockquote>
-        <p class="body-text" style="margin-top:2rem;">
-          I don't source from suppliers. I pull steel off collapsed homesteads, fence lines from ranches that folded, buildings the prairie swallowed back. There's a story in every piece of plate steel before I ever touch it with a torch.
-        </p>
-        <p class="body-text" style="margin-top:1rem;">
-          The work isn't about the ruin itself — it's about what the ruin proves. That things were built here. That people tried. That the land holds memory whether we want it to or not.
-        </p>
-      </div>
-
-      <ul class="materials-list">
-        <li>
-          <div class="mat-dot"></div>
-          <div class="mat-text">
-            <strong>Reclaimed Prairie Steel</strong>
-            Collapsed homesteads, old fence lines, abandoned farm equipment pulled from the land around Raton and the Cimarron country.
-          </div>
-        </li>
-        <li>
-          <div class="mat-dot"></div>
-          <div class="mat-text">
-            <strong>Milled Ranch Timber</strong>
-            Harvested on our land, hauled out of the woods, milled to dimension locally. The Green Haus ceiling is juniper from the same ground it grew on.
-          </div>
-        </li>
-        <li>
-          <div class="mat-dot"></div>
-          <div class="mat-text">
-            <strong>Oils &amp; Industrial Ground</strong>
-            Large horizon paintings on panel and canvas — Capulin sunsets, volcanic silhouettes, the particular light of high desert evening.
-          </div>
-        </li>
-        <li>
-          <div class="mat-dot"></div>
-          <div class="mat-text">
-            <strong>Watercolor on Paper</strong>
-            Studies of forgotten main streets — the faded storefronts, the hand-lettered signs, the buildings that remember when there was a reason to be there.
-          </div>
-        </li>
-        <li>
-          <div class="mat-dot"></div>
-          <div class="mat-text">
-            <strong>Reclaimed Steel + Light</strong>
-            Illuminated sculptures that bring ranch steel into interior spaces — patinated surfaces lit from within.
-          </div>
-        </li>
-      </ul>
-    </div>
-  </section>
-
   <!-- WORK GRID -->
   <section class="section" style="padding-bottom: 2rem;">
     <div class="grid-header">
@@ -850,10 +819,10 @@
 
     <div class="work-grid" id="workGrid">
 
-      <!-- THE CHOPPER — featured, full width -->
-      <div class="work-card featured fade-up" data-category="sculpture">
-        <div class="card-img">
-          <img src="choppergallery.jpg" alt="The Chopper — Reclaimed Steel Motorcycle Sculpture" />
+      <!-- THE CHOPPER — thumbnail card -->
+      <div class="work-card fade-up" data-category="sculpture">
+        <div class="card-img" style="aspect-ratio:4/3;overflow:hidden;">
+          <img src="choppergallery.jpg" alt="The Chopper — Reclaimed Steel Motorcycle Sculpture" style="width:100%;height:100%;object-fit:cover;object-position:center 40%;" />
           <div class="card-overlay"></div>
         </div>
         <div class="card-body">
@@ -1112,7 +1081,9 @@
 
         <div class="print-card fade-up">
           <div class="print-img-wrap">
-            <img src="IMG_8965.jpeg" alt="Gano Elevator – Ardell, KS" loading="lazy" />
+            <div class="frame-outer">
+                <img src="IMG_8965.jpeg" alt="Gano Elevator – Ardell, KS" loading="lazy" />
+              </div>
           </div>
           <div class="print-card-body">
             <p class="card-category">Prairie Relics · Ardell, KS</p>
@@ -1127,7 +1098,9 @@
 
         <div class="print-card fade-up">
           <div class="print-img-wrap">
-            <img src="IMG_8772.jpeg" alt="Abilene Purina – Abilene, KS" loading="lazy" />
+            <div class="frame-outer">
+                <img src="IMG_8772.jpeg" alt="Abilene Purina – Abilene, KS" loading="lazy" />
+              </div>
           </div>
           <div class="print-card-body">
             <p class="card-category">Prairie Relics · Abilene, KS</p>
@@ -1142,7 +1115,9 @@
 
         <div class="print-card fade-up">
           <div class="print-img-wrap">
-            <img src="IMG_1510.jpeg" alt="International Truck – Rural NM" loading="lazy" />
+            <div class="frame-outer">
+                <img src="IMG_1510.jpeg" alt="International Truck – Rural NM" loading="lazy" />
+              </div>
           </div>
           <div class="print-card-body">
             <p class="card-category">Prairie Relics · Rural NM</p>
@@ -1157,7 +1132,9 @@
 
         <div class="print-card fade-up">
           <div class="print-img-wrap">
-            <img src="IMG_1978.jpeg" alt="Left Behind (Blue Shoe) – Clayton, NM" loading="lazy" />
+            <div class="frame-outer">
+                <img src="IMG_1978.jpeg" alt="Left Behind (Blue Shoe) – Clayton, NM" loading="lazy" />
+              </div>
           </div>
           <div class="print-card-body">
             <p class="card-category">Prairie Relics · Clayton, NM</p>
@@ -1184,7 +1161,9 @@
 
         <div class="print-card fade-up">
           <div class="print-img-wrap">
-            <img src="IMG_8902.jpeg" alt="Larkin General – Des Moines, NM" loading="lazy" />
+            <div class="frame-outer">
+                <img src="IMG_8902.jpeg" alt="Larkin General – Des Moines, NM" loading="lazy" />
+              </div>
           </div>
           <div class="print-card-body">
             <p class="card-category">Main Street · Des Moines, NM</p>
@@ -1199,7 +1178,9 @@
 
         <div class="print-card fade-up">
           <div class="print-img-wrap">
-            <img src="IMG_1900.jpeg" alt="Phillips 66 Station – Des Moines, NM" loading="lazy" />
+            <div class="frame-outer">
+                <img src="IMG_1900.jpeg" alt="Phillips 66 Station – Des Moines, NM" loading="lazy" />
+              </div>
           </div>
           <div class="print-card-body">
             <p class="card-category">Main Street · Des Moines, NM</p>
@@ -1214,7 +1195,9 @@
 
         <div class="print-card fade-up">
           <div class="print-img-wrap">
-            <img src="IMG_2095.jpeg" alt="General Store – Farley, NM" loading="lazy" />
+            <div class="frame-outer">
+                <img src="IMG_2095.jpeg" alt="General Store – Farley, NM" loading="lazy" />
+              </div>
           </div>
           <div class="print-card-body">
             <p class="card-category">Main Street · Farley, NM</p>
@@ -1241,7 +1224,9 @@
 
         <div class="print-card fade-up">
           <div class="print-img-wrap">
-            <img src="Ouray_CO_web.png" alt="Mine Ruins – Ouray, CO" loading="lazy" />
+            <div class="frame-outer">
+                <img src="Ouray_CO_web.png" alt="Mine Ruins – Ouray, CO" loading="lazy" />
+              </div>
           </div>
           <div class="print-card-body">
             <p class="card-category">Mountain West · Ouray, CO</p>
@@ -1256,7 +1241,9 @@
 
         <div class="print-card fade-up">
           <div class="print-img-wrap">
-            <img src="Ridgeway_Colorado_web.png" alt="Walchle Cattle Company – Ridgeway, CO" loading="lazy" />
+            <div class="frame-outer">
+                <img src="Ridgeway_Colorado_web.png" alt="Walchle Cattle Company – Ridgeway, CO" loading="lazy" />
+              </div>
           </div>
           <div class="print-card-body">
             <p class="card-category">Mountain West · Ridgeway, CO</p>
@@ -1271,7 +1258,9 @@
 
         <div class="print-card fade-up">
           <div class="print-img-wrap">
-            <img src="Pipes.png" alt="Pipes" loading="lazy" />
+            <div class="frame-outer">
+                <img src="Pipes.png" alt="Pipes" loading="lazy" />
+              </div>
           </div>
           <div class="print-card-body">
             <p class="card-category">Industrial · Original Study</p>
@@ -1291,6 +1280,63 @@
       </div>
     </div>
 
+  </section>
+
+  <!-- MATERIALS: "These materials have already lived something" -->
+  <section class="materials">
+    <div class="materials-inner">
+      <div>
+        <p class="section-label">The Practice</p>
+        <blockquote>
+          "These materials have already lived something. That's the whole point."
+          <cite>— Nathaniel Franklin</cite>
+        </blockquote>
+        <p class="body-text" style="margin-top:2rem;">
+          I don't source from suppliers. I pull steel off collapsed homesteads, fence lines from ranches that folded, buildings the prairie swallowed back. There's a story in every piece of plate steel before I ever touch it with a torch.
+        </p>
+        <p class="body-text" style="margin-top:1rem;">
+          The work isn't about the ruin itself — it's about what the ruin proves. That things were built here. That people tried. That the land holds memory whether we want it to or not.
+        </p>
+      </div>
+
+      <ul class="materials-list">
+        <li>
+          <div class="mat-dot"></div>
+          <div class="mat-text">
+            <strong>Reclaimed Prairie Steel</strong>
+            Collapsed homesteads, old fence lines, abandoned farm equipment pulled from the land around Raton and the Cimarron country.
+          </div>
+        </li>
+        <li>
+          <div class="mat-dot"></div>
+          <div class="mat-text">
+            <strong>Milled Ranch Timber</strong>
+            Harvested on our land, hauled out of the woods, milled to dimension locally. The Green Haus ceiling is juniper from the same ground it grew on.
+          </div>
+        </li>
+        <li>
+          <div class="mat-dot"></div>
+          <div class="mat-text">
+            <strong>Oils &amp; Industrial Ground</strong>
+            Large horizon paintings on panel and canvas — Capulin sunsets, volcanic silhouettes, the particular light of high desert evening.
+          </div>
+        </li>
+        <li>
+          <div class="mat-dot"></div>
+          <div class="mat-text">
+            <strong>Watercolor on Paper</strong>
+            Studies of forgotten main streets — the faded storefronts, the hand-lettered signs, the buildings that remember when there was a reason to be there.
+          </div>
+        </li>
+        <li>
+          <div class="mat-dot"></div>
+          <div class="mat-text">
+            <strong>Reclaimed Steel + Light</strong>
+            Illuminated sculptures that bring ranch steel into interior spaces — patinated surfaces lit from within.
+          </div>
+        </li>
+      </ul>
+    </div>
   </section>
 
   <!-- IN-PROPERTY NOTE -->
