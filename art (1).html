@@ -396,44 +396,40 @@
       display: flex;
       flex-direction: column;
     }
-    /* Wall scene container */
+    /* Wall — linen white, subtle plaster texture */
     .print-img-wrap {
       aspect-ratio: 1 / 1;
-      overflow: hidden;
-      background: #3a3530;
+      width: 100%;
+      background-color: #F8F4EE;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='turbulence' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E");
       display: flex;
       align-items: center;
       justify-content: center;
-      position: relative;
     }
-    /* Outer floating frame — black, 1/4" profile = 8px face, raised off wall */
+    /* Frame — 3px black, flush on print edge, directional shadow */
     .frame-outer {
       position: relative;
-      /* The frame face: 8px black on all sides */
-      outline: 8px solid #0d0d0d;
-      /* Gap between art and frame = floating look */
-      outline-offset: 6px;
-      /* Cast shadow simulating float gap depth */
+      width: 72%;
+      outline: 3px solid #0f0f0f;
+      outline-offset: 0px;
       box-shadow:
-        0 0 0 7px rgba(0,0,0,.55),
-        0 6px 28px rgba(0,0,0,.75),
-        0 2px 8px rgba(0,0,0,.5);
+        4px 6px 0px rgba(0,0,0,.18),
+        5px 8px 16px rgba(0,0,0,.35),
+        6px 10px 32px rgba(0,0,0,.18);
       transition: transform .4s ease, box-shadow .4s ease;
     }
     .print-card:hover .frame-outer {
-      transform: scale(1.04);
+      transform: translate(-2px, -3px);
       box-shadow:
-        0 0 0 7px rgba(0,0,0,.55),
-        0 12px 40px rgba(0,0,0,.85),
-        0 4px 12px rgba(0,0,0,.6);
+        6px 9px 0px rgba(0,0,0,.16),
+        7px 12px 22px rgba(0,0,0,.40),
+        8px 14px 40px rgba(0,0,0,.20);
     }
-    /* The print itself — no mat, art floats inside frame */
     .frame-outer img {
       display: block;
-      width: 200px;
-      height: 200px;
-      object-fit: cover;
-      background: #F0EBE0;
+      width: 100%;
+      height: auto;
+      background: #F8F4EE;
     }
     .print-card-body {
       padding: 1.5rem;
@@ -872,7 +868,7 @@
       <!-- VANITY -->
       <div class="work-card fade-up">
         <div class="card-img">
-          <img src="vanity.jpeg" alt="Vanity — Illuminated Hand Mirror Sculpture" style="object-fit:cover; object-position:center 20%; height:480px;" />
+          <img src="vanity.jpeg" alt="Vanity — Illuminated Hand Mirror Sculpture" style="width:100%; height:780px; object-fit:cover; object-position:center center;" />
           <div class="card-overlay"></div>
         </div>
         <div class="card-body">
@@ -1229,9 +1225,6 @@
         <p class="body-text">
           It's my studio and my storefront — a working creative space six miles from the ranch, outside Raton, New Mexico. Guests staying at the Volcano View House can visit during their stay. It's not a polished white-box gallery. It's where I work.
         </p>
-        <p class="body-text" style="margin-top:1rem;">
-          First Friday openings are held at the Gallery House on the Raton campus. If you're in town, you're welcome.
-        </p>
         <a href="index.html#contact" class="btn btn-ghost" style="margin-top:2rem;">Plan a Visit</a>
       </div>
 
@@ -1243,10 +1236,6 @@
         <div class="coord-row">
           <span class="coord-key">Access</span>
           <span class="coord-val">By appointment, and for guests staying at the ranch property</span>
-        </div>
-        <div class="coord-row">
-          <span class="coord-key">First Fridays</span>
-          <span class="coord-val">Monthly openings at the Gallery House, Raton campus</span>
         </div>
         <div class="coord-row">
           <span class="coord-key">The Campus</span>
