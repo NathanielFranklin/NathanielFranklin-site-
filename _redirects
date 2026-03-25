@@ -1,11 +1,11 @@
-/inquire    /inquire.html    200
-/prints     /prints.html     200
-/art        /art.html        200
-/story      /story.html      200
-/stays      /stays.html      200
-/bunkhouse  /bunkhouse.html  200
-/gallery-house  /gallery-house.html  200
-/carriage-house /carriage-house.html 200
-/casita     /casita.html     200
+/inquire    /inquire.html    200!
+/prints     /prints.html     200!
+/art        /art.html        200!
+/story      /story.html      200!
+/stays      /stays.html      200!
+/bunkhouse  /bunkhouse.html  200!
+/gallery-house  /gallery-house.html  200!
+/carriage-house /carriage-house.html 200!
+/casita     /casita.html     200!
 
 https://prairiepunkgallery.com/*  https://nathanielfranklin.com/art  301!
