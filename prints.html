@@ -469,6 +469,7 @@
       <span class="tier-item"><strong>4 prints</strong> — $80 ea <span class="savings">save $60</span></span>
       <span class="tier-item"><strong>5 or more</strong> — $75 ea <span class="savings">best value</span></span>
     </div>
+    <p style="margin-top:1rem; font-size:0.82rem; color:var(--mid); font-style:italic;">Free shipping within the continental US. International orders — <a href="mailto:nathaniel@nathanielfranklin.com?subject=International Print Order" style="color:var(--rust-pale); text-decoration:none;">reach out directly.</a></p>
   </div>
 
   <div class="prints-grid" id="printsGrid">
@@ -654,9 +655,13 @@
       return 'Best rate — $75 each';
     }
 
-    // REPLACE THIS with your actual Stripe Payment Link URL
-    // e.g. https://buy.stripe.com/xxxxxxxxxxxxxxxx
-    const STRIPE_BASE_URL = 'https://buy.stripe.com/14A9AT2ewf7Lg96a97b3q01';
+    const STRIPE_LINKS = {
+      1: 'https://buy.stripe.com/fZuaEX06o6Bf1ec953b3q03',
+      2: 'https://buy.stripe.com/cNi7sL8CUf7L2ig2GFb3q04',
+      3: 'https://buy.stripe.com/eVq8wP6uM8Jn9KI1CBb3q05',
+      4: 'https://buy.stripe.com/8x214n9GYgbP1eca97b3q06',
+      5: 'https://buy.stripe.com/8x2bJ1dXef7L6ywftrb3q07'
+    };
 
     function getSelected() {
       return [...document.querySelectorAll('.print-card input:checked')];
@@ -687,13 +692,13 @@
       perEl.textContent = qty > 1 ? `$${ppp} each` : '';
       nextEl.textContent = nextTierMessage(qty);
 
-      // Build Stripe URL with print names as prefilled client_reference_id
       const names = selected.map(cb => {
         const card = cb.closest('.print-card');
         return card.querySelector('.card-title').textContent.trim();
       }).join(', ');
 
-      const stripeUrl = `${STRIPE_BASE_URL}?client_reference_id=${encodeURIComponent(names)}&quantity=${total}`;
+      const linkKey = qty >= 5 ? 5 : qty;
+      const stripeUrl = `${STRIPE_LINKS[linkKey]}?client_reference_id=${encodeURIComponent(names)}`;
       btn.href = stripeUrl;
       btn.classList.remove('disabled');
     }
