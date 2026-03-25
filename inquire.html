@@ -456,25 +456,23 @@
     if (piece) {
       document.getElementById('piece').value = piece;
 
-      // Show piece preview if we have catalog data
-      const data = PIECES[piece];
-      if (data) {
-        const preview = document.getElementById('piecePreview');
-        preview.innerHTML = `
-          <div class="piece-preview-inner">
-            <div class="piece-thumb">
-              <img src="${data.img}" alt="${piece}" />
-            </div>
-            <div class="piece-meta">
-              <p class="piece-label">You're inquiring about</p>
-              <h2 class="piece-name">${piece}</h2>
-              <p class="piece-price">${data.price}</p>
-              <p class="piece-next">I'm thrilled that you want to own an original piece of my artwork. Due to the scale of my work, the complexity of crating, shipping, and the associated costs — I'd love to have a personal conversation about the piece, provide any relevant details, answer any questions, and be certain that we're on the same page moving forward. I want this to be a fun and fulfilling journey together!</p>
-            </div>
+      const data = PIECES[piece] || {};
+      const preview = document.getElementById('piecePreview');
+      const imgHtml = data.img ? `<div class="piece-thumb"><img src="${data.img}" alt="${piece}" /></div>` : '';
+      const priceHtml = data.price ? `<p class="piece-price">${data.price}</p>` : '';
+
+      preview.innerHTML = `
+        <div class="piece-preview-inner">
+          ${imgHtml}
+          <div class="piece-meta">
+            <p class="piece-label">You're inquiring about</p>
+            <h2 class="piece-name">${piece}</h2>
+            ${priceHtml}
+            <p class="piece-next">I'm thrilled that you want to own an original piece of my artwork. Due to the scale of my work, the complexity of crating, shipping, and the associated costs — I'd love to have a personal conversation about the piece, provide any relevant details, answer any questions, and be certain that we're on the same page moving forward. I want this to be a fun and fulfilling journey together!</p>
           </div>
-        `;
-        preview.style.display = 'block';
-      }
+        </div>
+      `;
+      preview.style.display = 'block';
     }
 
     if (params.get('success') === 'true') {
