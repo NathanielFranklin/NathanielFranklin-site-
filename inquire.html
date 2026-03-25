@@ -261,6 +261,64 @@
     }
     .footer-links a:hover { color: var(--dust); }
 
+
+    /* PIECE PREVIEW */
+    .piece-preview-inner {
+      display: flex;
+      gap: 1.75rem;
+      align-items: flex-start;
+      padding: 1.5rem;
+      border: 1px solid rgba(196,114,74,0.25);
+      border-left: 3px solid var(--rust-pale);
+      background: rgba(139,58,26,0.06);
+      margin-bottom: 0;
+    }
+    .piece-thumb {
+      width: 120px;
+      flex-shrink: 0;
+    }
+    .piece-thumb img {
+      width: 100%;
+      height: 90px;
+      object-fit: cover;
+      display: block;
+    }
+    .piece-meta { flex: 1; }
+    .piece-label {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: .65rem;
+      letter-spacing: .22em;
+      color: var(--rust-pale);
+      margin-bottom: .35rem;
+    }
+    .piece-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 400;
+      color: var(--bone);
+      margin-bottom: .35rem;
+      line-height: 1.2;
+    }
+    .piece-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      color: var(--rust-pale);
+      margin-bottom: .5rem;
+    }
+    .piece-next {
+      font-family: 'Source Serif 4', serif;
+      font-size: .85rem;
+      font-weight: 300;
+      color: var(--dust);
+      line-height: 1.6;
+      font-style: italic;
+    }
+    @media (max-width: 500px) {
+      .piece-preview-inner { flex-direction: column; }
+      .piece-thumb { width: 100%; }
+      .piece-thumb img { height: 160px; }
+    }
+
     @media (max-width: 600px) {
       nav { padding: 1rem 1.25rem; }
       .nav-links { gap: 1.25rem; }
@@ -281,14 +339,16 @@
       <li><a href="art.html">The Art</a></li>
       <li><a href="stays.html">The Stays</a></li>
       <li><a href="story.html">The Story</a></li>
-      <li><a href="inquire.html">Contact</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
     </ul>
   </nav>
 
   <div class="page-wrap">
 
-    <h1 class="page-title">Let's start<br><em>a conversation</em></h1>
-    <p class="page-sub">Whether you're interested in a specific piece, a commission, or just want to know more — reach out directly. Every inquiry gets a personal response.</p>
+    <h1 class="page-title">Inquire or<br><em>Reserve a Piece</em></h1>
+    <p class="page-sub">Every inquiry gets a personal response. If the piece is available, I'll send you details and a payment link directly — no middleman, no gallery markup.</p>
+
+    <div id="piecePreview" style="display:none; margin-bottom:2.5rem;"></div>
 
     <!-- NETLIFY FORM -->
     <form
@@ -346,7 +406,7 @@
         ></textarea>
       </div>
 
-      <button type="submit" class="btn-submit">Send Inquiry</button>
+      <button type="submit" class="btn-submit">Send — I'll Be In Touch</button>
 
     </form>
 
@@ -364,26 +424,59 @@
       <li><a href="art.html">The Art</a></li>
       <li><a href="stays.html">The Stays</a></li>
       <li><a href="story.html">The Story</a></li>
-      <li><a href="inquire.html">Contact</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
     </ul>
   </footer>
 
   <script>
-    // NAV scroll
     const nav = document.getElementById('nav');
     window.addEventListener('scroll', () => {
       nav.classList.toggle('scrolled', window.scrollY > 60);
     }, { passive: true });
 
-    // Pre-fill piece from URL param
-    // Usage: inquire.html?piece=The+Chopper
+    const PIECES = {
+      'Illuminated Forms I: Shadow and Light': { img: 'illform1.jpeg', price: '$6,500' },
+      'The Chopper': { img: 'choppergallery.jpg', price: 'Price on Request' },
+      'Atoll': { img: 'atoll-insitu.png', price: '$8,500' },
+      'Fire in the Sky': { img: 'IMG_6885.jpeg', price: '$11,500' },
+      'Capulin Sunset No. 1': { img: 'capulin-sunset-1-insitu.jpeg', price: 'Prints & canvas available' },
+      'Illuminated Forms II: Vanity': { img: 'vanity-detail.jpeg', price: '$6,500' },
+      'Illuminated Forms III: Resonance': { img: 'ill_forms-Resonance.jpeg', price: '$3,200' },
+      'Illuminated Forms IV: Vanity's Echo': { img: 'ill_forms-vanitys-echo.jpg', price: '$4,800' },
+      'Illuminated Forms V: Vanity's Curves': { img: 'ill_forms-vanitys_curves.jpeg', price: '$1,800' },
+      'Sexy': { img: 'IMG_0963.jpeg', price: '$7,500' },
+      'Capulin Stone Table No. 1': { img: 'capulin-stone-table-studio.jpeg', price: '$3,800' },
+      'Facing West: Capulin Volcano View I': { img: 'capulin-sunset-1-insitu.jpeg', price: '$6,500' },
+      'Tower Rising': { img: 'choppergallery.jpg', price: '$1,200' },
+    };
+
     const params = new URLSearchParams(window.location.search);
     const piece = params.get('piece');
+
     if (piece) {
       document.getElementById('piece').value = piece;
+
+      // Show piece preview if we have catalog data
+      const data = PIECES[piece];
+      if (data) {
+        const preview = document.getElementById('piecePreview');
+        preview.innerHTML = `
+          <div class="piece-preview-inner">
+            <div class="piece-thumb">
+              <img src="${data.img}" alt="${piece}" />
+            </div>
+            <div class="piece-meta">
+              <p class="piece-label">You're inquiring about</p>
+              <h2 class="piece-name">${piece}</h2>
+              <p class="piece-price">${data.price}</p>
+              <p class="piece-next">I'm thrilled that you want to own an original piece of my artwork. Due to the scale of my work, the complexity of crating, shipping, and the associated costs — I'd love to have a personal conversation about the piece, provide any relevant details, answer any questions, and be certain that we're on the same page moving forward. I want this to be a fun and fulfilling journey together!</p>
+            </div>
+          </div>
+        `;
+        preview.style.display = 'block';
+      }
     }
 
-    // Show success message if redirected back with ?success=true
     if (params.get('success') === 'true') {
       document.getElementById('inquiryForm').style.display = 'none';
       document.getElementById('successMsg').style.display = 'block';
