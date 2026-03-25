@@ -453,6 +453,9 @@
     const params = new URLSearchParams(window.location.search);
     const piece = params.get('piece');
 
+    // DEBUG — remove after testing
+    document.title = 'piece=' + (piece || 'NONE');
+
     if (piece) {
       document.getElementById('piece').value = piece;
 
