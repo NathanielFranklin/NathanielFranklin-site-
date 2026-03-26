@@ -47,13 +47,13 @@
       display: block;
       border-bottom: 1px solid rgba(212,202,184,.1);
     }
-    .panel:first-child { margin-top: 0; }
+    .panel:first-child { margin-top: 100px; }
 
     .panel-img {
       position: absolute;
       top: 0;
-      left: 22.5%;
-      width: 55%;
+      left: 0;
+      width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: center;
@@ -67,7 +67,7 @@
 
     .panel-overlay {
       position: absolute;
-      top: 0; left: 22.5%; right: 22.5%; bottom: 0;
+      top: 0; left: 0; right: 0; bottom: 0;
       background: linear-gradient(0deg, rgba(17,14,12,.82) 0%, rgba(17,14,12,.15) 50%, transparent 100%);
     }
 
@@ -91,38 +91,43 @@
       margin-bottom: .75rem;
     }
     .panel-title {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: clamp(3.5rem, 8vw, 7rem);
-      line-height: .88;
-      letter-spacing: .04em;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 4.4vw, 3.85rem);
+      font-weight: 400;
+      line-height: 1.15;
+      letter-spacing: .02em;
       color: var(--bone);
       margin-bottom: .5rem;
+      text-shadow: 0 2px 12px rgba(0,0,0,.7);
     }
     .panel-sub {
       font-family: 'Cormorant Garamond', serif;
       font-style: italic;
       font-weight: 300;
-      font-size: clamp(1rem, 2vw, 1.25rem);
-      color: var(--dust);
+      font-size: clamp(1.1rem, 2.2vw, 1.27rem);
+      color: var(--bone);
       margin-bottom: 1.25rem;
       max-width: 480px;
+      text-shadow: 0 1px 8px rgba(0,0,0,.9), 0 2px 20px rgba(0,0,0,.7);
+      opacity: .9;
     }
     .panel-link {
       display: inline-block;
-      font-family: 'Bebas Neue', sans-serif;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
       font-size: 1.1rem;
-      font-weight: 700;
-      letter-spacing: .08em;
-      color: #E8825A;
+      font-weight: 400;
+      letter-spacing: .04em;
+      color: var(--rust-pale);
       text-shadow: 0 1px 6px rgba(0,0,0,.6);
-      border-bottom: 1px solid rgba(232,130,90,.4);
+      border-bottom: 1px solid rgba(196,114,74,.4);
       padding-bottom: 2px;
       margin-top: 2rem;
       transition: all .2s;
     }
     .panel:hover .panel-link {
-      color: #f0a070;
-      border-color: rgba(232,130,90,.7);
+      color: var(--bone);
+      border-color: rgba(196,114,74,.7);
     }
 
     footer {
@@ -167,7 +172,7 @@
   </nav>
 
   <a href="art.html" class="panel">
-    <img src="choppergallery.jpg" alt="The Art — Prairie Punk Gallery" class="panel-img" object-position="center center" />
+    <img src="choppergallery.jpg" alt="The Art — Prairie Punk Gallery" class="panel-img" style="object-fit: cover; object-position: center center; left: 0; width: 100%;" />
     <div class="panel-overlay"></div>
     <div class="panel-body">
       <h2 class="panel-title">The Art</h2>
@@ -187,7 +192,7 @@
   </a>
 
   <a href="story.html" class="panel">
-    <img src="CaldCashBrand.jpeg" alt="The Story — Life on the Ranch" class="panel-img" object-position="center 30%" />
+    <img src="CaldCashBrand.jpeg" alt="The Story — Life on the Ranch" class="panel-img" style="object-position: center 30%;" />
     <div class="panel-overlay"></div>
     <div class="panel-body">
       <h2 class="panel-title">The Story</h2>
