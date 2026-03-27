@@ -97,6 +97,7 @@
       width: 100%;
       display: block;
       line-height: 0;
+      padding-top: 72px; /* clear fixed nav */
     }
     .hero-img img {
       width: 100%;
@@ -729,8 +730,17 @@
     }
     @media (max-width: 540px) {
       nav { padding: 1rem 1.25rem; }
+      .hero-img { padding-top: 60px; }
       .section, .materials-inner, .commissions-inner { padding-left: 1.25rem; padding-right: 1.25rem; }
-      .hero { padding: 2rem 1.25rem 2.5rem; }
+      .section { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+      .hero-text { padding: 2rem 1.25rem 2.5rem; }
+      .materials { padding: 0; }
+      .materials-inner { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+      .gallery-context { padding: 2.5rem 1.25rem; }
+      .commissions { padding: 2.5rem 1.25rem; }
+      .print-grid { gap: 1.25rem; }
+      .print-img-wrap { aspect-ratio: 4 / 3; }
+      .email-capture { padding: 3rem 1.25rem; }
       .print-prices { flex-direction: column; gap: .75rem; }
       .print-divider { width: 40px; height: 1px; }
     }
