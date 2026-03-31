@@ -97,7 +97,7 @@
       width: 100%;
       display: block;
       line-height: 0;
-      padding-top: 72px; /* clear fixed nav */
+      padding-top: 115px; /* clear fixed nav — desktop */
     }
     .hero-img img {
       width: 100%;
@@ -117,16 +117,17 @@
       margin-bottom: 1rem;
     }
     .hero-text h1 {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: clamp(3.5rem, 10vw, 7.5rem);
-      line-height: .92;
-      letter-spacing: .04em;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 6vw, 3.5rem);
+      font-weight: 400;
+      line-height: 1.15;
+      letter-spacing: 0;
       color: var(--bone);
     }
     .hero-text h1 em {
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'Playfair Display', serif;
       font-style: italic;
-      font-weight: 300;
+      font-weight: 400;
       color: var(--rust-pale);
     }
     .hero-sub {
@@ -726,20 +727,28 @@
       .commission-grid { grid-template-columns: 1fr; }
       .work-card.featured { grid-column: span 1; }
       .work-grid { grid-template-columns: 1fr; }
-      .grid-header { flex-direction: column; align-items: flex-start; gap: 1.25rem; }
+      .grid-header { flex-direction: column; align-items: flex-start; gap: 1.25rem; margin-bottom: 1.25rem; padding-bottom: .75rem; }
+      .section-rule { margin-bottom: 1rem; }
+    }
+    @media (max-width: 860px) {
+      .hero-img { padding-top: 115px; }
     }
     @media (max-width: 540px) {
-      nav { padding: 1rem 1.25rem; }
-      .hero-img { padding-top: 60px; }
+      nav { padding: .75rem 1.25rem; }
+      .hero-img { padding-top: 115px; }
+      .hero-text h1 { font-size: 1.9rem; line-height: 1.15; }
       .section, .materials-inner, .commissions-inner { padding-left: 1.25rem; padding-right: 1.25rem; }
-      .section { padding-top: 2.5rem; padding-bottom: 2.5rem; }
-      .hero-text { padding: 2rem 1.25rem 2.5rem; }
+      .section { padding-top: .75rem; padding-bottom: .75rem; }
+      .hero-text { padding: .75rem 1.25rem .75rem; }
+      .grid-header { margin-bottom: .75rem; padding-bottom: .5rem; }
+      .card-category { font-size: .75rem; letter-spacing: .18em; }
+      .card-desc { font-size: .95rem; }
+      .card-title { font-size: 1.3rem; }
       .materials { padding: 0; }
       .materials-inner { padding-top: 2.5rem; padding-bottom: 2.5rem; }
       .gallery-context { padding: 2.5rem 1.25rem; }
       .commissions { padding: 2.5rem 1.25rem; }
       .print-grid { gap: 1.25rem; }
-      .print-img-wrap { aspect-ratio: 4 / 3; }
       .email-capture { padding: 3rem 1.25rem; }
       .print-prices { flex-direction: column; gap: .75rem; }
       .print-divider { width: 40px; height: 1px; }
@@ -820,9 +829,9 @@
   </div>
 
   <!-- WORK GRID -->
-  <section class="section" style="padding-bottom: 2rem;">
+  <section class="section" style="padding-bottom: 0;">
     <div class="grid-header">
-      <div style="border-top: 2px solid var(--rust); padding-top: 3rem; width: 100%;">
+      <div style="border-top: 2px solid var(--rust); padding-top: 1rem; width: 100%;">
         <h2 style="font-family:'Playfair Display',serif; font-size:clamp(1.4rem,3vw,2rem); font-weight:400; color:var(--bone); margin-bottom:0;">Available <em style="font-style:italic; color:var(--rust-pale);">Work</em></h2>
       </div>
     </div>
@@ -841,7 +850,7 @@
           <p class="card-desc">Steel pulled from the high plains — including metal from the same 1966 Chevy hood that became The Chopper. Each panel sits at a different depth off the wall, backlit from behind. The shadows shift with the light in the room. Can be hung vertically or horizontally. One of a kind.</p>
           <div class="card-footer">
             <span class="card-price">$6,500</span>
-            <a href="#" class="btn btn-primary">Buy</a>
+            <a href="inquire.html?piece=Illuminated Forms I%3A Shadow and Light" class="btn btn-primary">Buy</a>
           </div>
         </div>
       </div>
@@ -858,7 +867,7 @@
           <p class="card-desc">Three years in the making. Eighteen feet of reclaimed steel — a motorcycle sculpture built from the remnants of the American West. This is the piece everything else orbits.</p>
           <div class="card-footer">
             <span class="card-price por">Price on Request</span>
-            <a href="#" class="btn btn-primary">Inquire</a>
+            <a href="inquire.html?piece=The Chopper" class="btn btn-primary">Inquire</a>
           </div>
         </div>
       </div>
@@ -876,7 +885,7 @@
           <p class="card-desc">Heavily textured. Copper patina and verdigris built up over the canvas — aerial geology, islands seen from altitude. On view at Gallery House, available for purchase.</p>
           <div class="card-footer">
             <span class="card-price">$8,500</span>
-            <a href="#" class="btn btn-primary">Buy</a>
+            <a href="inquire.html?piece=Atoll" class="btn btn-primary">Buy</a>
           </div>
         </div>
       </div>
@@ -891,10 +900,13 @@
           <p class="card-category">Acrylic · 4-Panel · 22″ × 120″ · Original</p>
           <h3 class="card-title">Fire in the Sky</h3>
           <p class="card-desc">Ten feet of sky at full burn. The kind of sunset that stops whatever you were doing. Four panels, one horizon. Framed prints available: 10″ × 60″, edition of 25, signed and numbered.</p>
-          <p style="font-family:'Bebas Neue',sans-serif; font-size:.65rem; letter-spacing:.18em; color:var(--rust-pale); margin-bottom:.75rem;">Prints available · from $1,200 · signed &amp; numbered · edition of 25</p>
-          <div class="card-footer">
-            <span class="card-price">$11,500</span>
-            <a href="#" class="btn btn-primary">Buy</a>
+          <p style="font-family:'Bebas Neue',sans-serif; font-size:.65rem; letter-spacing:.18em; color:var(--rust-pale); margin-bottom:.75rem;">Prints available · $1,500 · signed &amp; numbered · edition of 25</p>
+          <div class="card-footer" style="flex-direction:column; align-items:stretch; gap:.5rem;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:.75rem;">
+              <span class="card-price">$11,500</span>
+              <a href="inquire.html?piece=Fire in the Sky" class="btn btn-primary">Buy Original</a>
+            </div>
+            <a href="prints.html#fire-in-the-sky" class="btn btn-ghost" style="text-align:center; font-size:.68rem;">Prints from $1,500 →</a>
           </div>
         </div>
       </div>
@@ -919,9 +931,12 @@
           <p class="card-desc">The volcano at last light — orange, teal, deep violet. Textured surface. The sky over this land does not repeat itself.</p>
           <p style="font-family:'Bebas Neue',sans-serif; font-size:.65rem; letter-spacing:.18em; color:var(--rust-pale); margin-bottom:.5rem;">2026 Music from Angel Fire · Official Season Artwork</p>
           <p style="font-family:'Bebas Neue',sans-serif; font-size:.65rem; letter-spacing:.18em; color:var(--dust); margin-bottom:.75rem;">Original available via Music from Angel Fire silent auction · Summer 2026</p>
-          <div class="card-footer">
-            <span class="card-price por">Prints &amp; canvas available</span>
-            <a href="#" class="btn btn-primary">Inquire</a>
+          <div class="card-footer" style="flex-direction:column; align-items:stretch; gap:.5rem;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:.75rem;">
+              <span class="card-price por">Original — Auction</span>
+              <a href="inquire.html?piece=Capulin Sunset No. 1" class="btn btn-primary">Auction Info</a>
+            </div>
+            <a href="prints.html#capulin-sunset" class="btn btn-ghost" style="text-align:center; font-size:.68rem;">Canvas Prints from $350 →</a>
           </div>
         </div>
       </div>
@@ -948,7 +963,7 @@
           <p class="card-desc">"You get to see whatever you want to see. Reality is separate." A hand mirror that shows you nothing. Gallery original is illuminated, no reflection. Reproductions available in illuminated or mirror versions, custom colorways, 3–4 week lead time.</p>
           <div class="card-footer">
             <span class="card-price">$6,500</span>
-            <a href="#" class="btn btn-primary">Buy</a>
+            <a href="inquire.html?piece=Illuminated Forms II%3A Vanity" class="btn btn-primary">Buy</a>
           </div>
         </div>
       </div>
@@ -965,7 +980,7 @@
           <p class="card-desc">Warm wood tones and fine blue lines set the stage for curving forms recalling musical strings. Subtle backlighting transforms the work into atmosphere, as though light itself were sound. Can be displayed vertically or horizontally.</p>
           <div class="card-footer">
             <span class="card-price">$3,200</span>
-            <a href="#" class="btn btn-primary">Buy</a>
+            <a href="inquire.html?piece=Illuminated Forms III%3A Resonance" class="btn btn-primary">Buy</a>
           </div>
         </div>
       </div>
@@ -983,7 +998,7 @@
           <p class="card-desc">Built from the cast-offs of Vanity. The curved wood panels are remnants — material that had no destination until this piece found its form. Backlit with LED, the light washes the wall and floor around it. Four feet tall, freestanding, available on view at Gallery House.</p>
           <div class="card-footer">
             <span class="card-price">$4,800</span>
-            <a href="#" class="btn btn-primary">Buy</a>
+            <a href="inquire.html?piece=Illuminated Forms IV%3A Vanity%27s Echo" class="btn btn-primary">Buy</a>
           </div>
         </div>
       </div>
@@ -1000,7 +1015,7 @@
           <p class="card-desc">Created from Vanity cast-offs, this illuminated work suggests two figures leaning in quiet relation when vertical, or layered horizons when horizontal — an exploration of curve, light, and reflection. Can be hung horizontally or vertically.</p>
           <div class="card-footer">
             <span class="card-price">$1,800</span>
-            <a href="#" class="btn btn-primary">Buy</a>
+            <a href="inquire.html?piece=Illuminated Forms V%3A Vanity%27s Curves" class="btn btn-primary">Buy</a>
           </div>
         </div>
       </div>
@@ -1017,7 +1032,7 @@
           <p class="card-desc">One of the first. Welded stainless, burnished to reveal the figure in the form. Custom matching pedestal. On view at Gallery House — one of the earliest sculptures, still one of the strongest.</p>
           <div class="card-footer">
             <span class="card-price">$7,500</span>
-            <a href="#" class="btn btn-primary">Buy</a>
+            <a href="inquire.html?piece=Sexy" class="btn btn-primary">Buy</a>
           </div>
         </div>
       </div>
@@ -1038,7 +1053,7 @@
           <p class="card-desc">Iron-rich sandstone from the ranch, cut flat, epoxy finished. Custom steel cradle with heated through-bars wrapped around square stock. 200 lbs. One of a kind. Commissions open — no two stones are the same.</p>
           <div class="card-footer">
             <span class="card-price">$3,800</span>
-            <a href="#" class="btn btn-primary">Buy</a>
+            <a href="inquire.html?piece=Capulin Stone Table No. 1" class="btn btn-primary">Buy</a>
           </div>
         </div>
       </div>
@@ -1078,11 +1093,11 @@
               <div style="display:flex; flex-direction:column; gap:.5rem; width:100%;">
                 <div style="display:flex; align-items:center; gap:.75rem;">
                   <span style="font-family:'Cormorant Garamond',serif; font-size:.85rem; color:var(--dust); min-width:90px;">$95 · signed</span>
-                  <a href="prints.html" class="btn btn-ghost" style="font-size:.72rem; padding:.5rem 1.25rem; flex:1; text-align:center;">Unframed</a>
+                  <a href="prints.html#printsGrid" class="btn btn-ghost" style="font-size:.72rem; padding:.5rem 1.25rem; flex:1; text-align:center;">Unframed</a>
                 </div>
                 <div style="display:flex; align-items:center; gap:.75rem;">
                   <span style="font-family:'Cormorant Garamond',serif; font-size:.85rem; color:var(--dust); min-width:90px;">$175 · framed</span>
-                  <a href="prints-framed.html" class="btn btn-primary" style="font-size:.72rem; padding:.5rem 1.25rem; flex:1; text-align:center;">Framed</a>
+                  <a href="prints-framed.html#printsGrid" class="btn btn-primary" style="font-size:.72rem; padding:.5rem 1.25rem; flex:1; text-align:center;">Framed</a>
                 </div>
               </div>
             </div>
@@ -1103,11 +1118,11 @@
               <div style="display:flex; flex-direction:column; gap:.5rem; width:100%;">
                 <div style="display:flex; align-items:center; gap:.75rem;">
                   <span style="font-family:'Cormorant Garamond',serif; font-size:.85rem; color:var(--dust); min-width:90px;">$95 · signed</span>
-                  <a href="prints.html" class="btn btn-ghost" style="font-size:.72rem; padding:.5rem 1.25rem; flex:1; text-align:center;">Unframed</a>
+                  <a href="prints.html#printsGrid" class="btn btn-ghost" style="font-size:.72rem; padding:.5rem 1.25rem; flex:1; text-align:center;">Unframed</a>
                 </div>
                 <div style="display:flex; align-items:center; gap:.75rem;">
                   <span style="font-family:'Cormorant Garamond',serif; font-size:.85rem; color:var(--dust); min-width:90px;">$175 · framed</span>
-                  <a href="prints-framed.html" class="btn btn-primary" style="font-size:.72rem; padding:.5rem 1.25rem; flex:1; text-align:center;">Framed</a>
+                  <a href="prints-framed.html#printsGrid" class="btn btn-primary" style="font-size:.72rem; padding:.5rem 1.25rem; flex:1; text-align:center;">Framed</a>
                 </div>
               </div>
             </div>
@@ -1128,11 +1143,11 @@
               <div style="display:flex; flex-direction:column; gap:.5rem; width:100%;">
                 <div style="display:flex; align-items:center; gap:.75rem;">
                   <span style="font-family:'Cormorant Garamond',serif; font-size:.85rem; color:var(--dust); min-width:90px;">$95 · signed</span>
-                  <a href="prints.html" class="btn btn-ghost" style="font-size:.72rem; padding:.5rem 1.25rem; flex:1; text-align:center;">Unframed</a>
+                  <a href="prints.html#printsGrid" class="btn btn-ghost" style="font-size:.72rem; padding:.5rem 1.25rem; flex:1; text-align:center;">Unframed</a>
                 </div>
                 <div style="display:flex; align-items:center; gap:.75rem;">
                   <span style="font-family:'Cormorant Garamond',serif; font-size:.85rem; color:var(--dust); min-width:90px;">$175 · framed</span>
-                  <a href="prints-framed.html" class="btn btn-primary" style="font-size:.72rem; padding:.5rem 1.25rem; flex:1; text-align:center;">Framed</a>
+                  <a href="prints-framed.html#printsGrid" class="btn btn-primary" style="font-size:.72rem; padding:.5rem 1.25rem; flex:1; text-align:center;">Framed</a>
                 </div>
               </div>
             </div>
@@ -1153,11 +1168,11 @@
               <div style="display:flex; flex-direction:column; gap:.5rem; width:100%;">
                 <div style="display:flex; align-items:center; gap:.75rem;">
                   <span style="font-family:'Cormorant Garamond',serif; font-size:.85rem; color:var(--dust); min-width:90px;">$95 · signed</span>
-                  <a href="prints.html" class="btn btn-ghost" style="font-size:.72rem; padding:.5rem 1.25rem; flex:1; text-align:center;">Unframed</a>
+                  <a href="prints.html#printsGrid" class="btn btn-ghost" style="font-size:.72rem; padding:.5rem 1.25rem; flex:1; text-align:center;">Unframed</a>
                 </div>
                 <div style="display:flex; align-items:center; gap:.75rem;">
                   <span style="font-family:'Cormorant Garamond',serif; font-size:.85rem; color:var(--dust); min-width:90px;">$175 · framed</span>
-                  <a href="prints-framed.html" class="btn btn-primary" style="font-size:.72rem; padding:.5rem 1.25rem; flex:1; text-align:center;">Framed</a>
+                  <a href="prints-framed.html#printsGrid" class="btn btn-primary" style="font-size:.72rem; padding:.5rem 1.25rem; flex:1; text-align:center;">Framed</a>
                 </div>
               </div>
             </div>
@@ -1178,11 +1193,11 @@
               <div style="display:flex; flex-direction:column; gap:.5rem; width:100%;">
                 <div style="display:flex; align-items:center; gap:.75rem;">
                   <span style="font-family:'Cormorant Garamond',serif; font-size:.85rem; color:var(--dust); min-width:90px;">$95 · signed</span>
-                  <a href="prints.html" class="btn btn-ghost" style="font-size:.72rem; padding:.5rem 1.25rem; flex:1; text-align:center;">Unframed</a>
+                  <a href="prints.html#printsGrid" class="btn btn-ghost" style="font-size:.72rem; padding:.5rem 1.25rem; flex:1; text-align:center;">Unframed</a>
                 </div>
                 <div style="display:flex; align-items:center; gap:.75rem;">
                   <span style="font-family:'Cormorant Garamond',serif; font-size:.85rem; color:var(--dust); min-width:90px;">$175 · framed</span>
-                  <a href="prints-framed.html" class="btn btn-primary" style="font-size:.72rem; padding:.5rem 1.25rem; flex:1; text-align:center;">Framed</a>
+                  <a href="prints-framed.html#printsGrid" class="btn btn-primary" style="font-size:.72rem; padding:.5rem 1.25rem; flex:1; text-align:center;">Framed</a>
                 </div>
               </div>
             </div>
@@ -1203,11 +1218,11 @@
               <div style="display:flex; flex-direction:column; gap:.5rem; width:100%;">
                 <div style="display:flex; align-items:center; gap:.75rem;">
                   <span style="font-family:'Cormorant Garamond',serif; font-size:.85rem; color:var(--dust); min-width:90px;">$95 · signed</span>
-                  <a href="prints.html" class="btn btn-ghost" style="font-size:.72rem; padding:.5rem 1.25rem; flex:1; text-align:center;">Unframed</a>
+                  <a href="prints.html#printsGrid" class="btn btn-ghost" style="font-size:.72rem; padding:.5rem 1.25rem; flex:1; text-align:center;">Unframed</a>
                 </div>
                 <div style="display:flex; align-items:center; gap:.75rem;">
                   <span style="font-family:'Cormorant Garamond',serif; font-size:.85rem; color:var(--dust); min-width:90px;">$175 · framed</span>
-                  <a href="prints-framed.html" class="btn btn-primary" style="font-size:.72rem; padding:.5rem 1.25rem; flex:1; text-align:center;">Framed</a>
+                  <a href="prints-framed.html#printsGrid" class="btn btn-primary" style="font-size:.72rem; padding:.5rem 1.25rem; flex:1; text-align:center;">Framed</a>
                 </div>
               </div>
             </div>
@@ -1228,11 +1243,11 @@
               <div style="display:flex; flex-direction:column; gap:.5rem; width:100%;">
                 <div style="display:flex; align-items:center; gap:.75rem;">
                   <span style="font-family:'Cormorant Garamond',serif; font-size:.85rem; color:var(--dust); min-width:90px;">$95 · signed</span>
-                  <a href="prints.html" class="btn btn-ghost" style="font-size:.72rem; padding:.5rem 1.25rem; flex:1; text-align:center;">Unframed</a>
+                  <a href="prints.html#printsGrid" class="btn btn-ghost" style="font-size:.72rem; padding:.5rem 1.25rem; flex:1; text-align:center;">Unframed</a>
                 </div>
                 <div style="display:flex; align-items:center; gap:.75rem;">
                   <span style="font-family:'Cormorant Garamond',serif; font-size:.85rem; color:var(--dust); min-width:90px;">$175 · framed</span>
-                  <a href="prints-framed.html" class="btn btn-primary" style="font-size:.72rem; padding:.5rem 1.25rem; flex:1; text-align:center;">Framed</a>
+                  <a href="prints-framed.html#printsGrid" class="btn btn-primary" style="font-size:.72rem; padding:.5rem 1.25rem; flex:1; text-align:center;">Framed</a>
                 </div>
               </div>
             </div>
@@ -1253,11 +1268,11 @@
               <div style="display:flex; flex-direction:column; gap:.5rem; width:100%;">
                 <div style="display:flex; align-items:center; gap:.75rem;">
                   <span style="font-family:'Cormorant Garamond',serif; font-size:.85rem; color:var(--dust); min-width:90px;">$95 · signed</span>
-                  <a href="prints.html" class="btn btn-ghost" style="font-size:.72rem; padding:.5rem 1.25rem; flex:1; text-align:center;">Unframed</a>
+                  <a href="prints.html#printsGrid" class="btn btn-ghost" style="font-size:.72rem; padding:.5rem 1.25rem; flex:1; text-align:center;">Unframed</a>
                 </div>
                 <div style="display:flex; align-items:center; gap:.75rem;">
                   <span style="font-family:'Cormorant Garamond',serif; font-size:.85rem; color:var(--dust); min-width:90px;">$175 · framed</span>
-                  <a href="prints-framed.html" class="btn btn-primary" style="font-size:.72rem; padding:.5rem 1.25rem; flex:1; text-align:center;">Framed</a>
+                  <a href="prints-framed.html#printsGrid" class="btn btn-primary" style="font-size:.72rem; padding:.5rem 1.25rem; flex:1; text-align:center;">Framed</a>
                 </div>
               </div>
             </div>
@@ -1272,7 +1287,7 @@
         </div>
         <div style="display:flex; gap:1rem; flex-shrink:0;">
           <a href="prints.html" class="btn btn-ghost">Order Unframed</a>
-          <a href="#" class="btn btn-solid">Order Framed</a>
+          <a href="prints-framed.html" class="btn btn-solid">Order Framed</a>
         </div>
       </div>
     </div>

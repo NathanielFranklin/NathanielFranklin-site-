@@ -401,8 +401,8 @@
 
   <div class="page-wrap">
 
-    <h1 class="page-title">You're one step away<br><em>from owning this piece</em></h1>
-    <p class="page-sub">This is an original, one-of-a-kind work. Once it's gone, it's gone. Please fill out the form below and I'll reach out personally — usually within a few hours — to get you everything you need to make it yours.</p>
+    <h1 class="page-title" id="pageTitle">You're one step away<br><em>from owning this piece</em></h1>
+    <p class="page-sub" id="pageSub">This is an original, one-of-a-kind work. Once it's gone, it's gone. Please fill out the form below and I'll reach out personally — usually within a few hours — to get you everything you need to make it yours.</p>
 
     <div id="piecePreview" style="display:none; margin-bottom:2.5rem;"></div>
 
@@ -512,7 +512,8 @@
       "Illuminated Forms V: Vanity's Curves": { img: "ill_forms-vanitys_curves.jpeg", price: "$1,800" },
       'Sexy': { img: 'IMG_0963.jpeg', price: '$7,500' },
       'Capulin Stone Table No. 1': { img: 'capulin-stone-table-studio.jpeg', price: '$3,800' },
-      'Facing West: Capulin Volcano View I': { img: 'capulin-sunset-1-insitu.jpeg', price: '$6,500' },
+      'Fire in the Sky Print': { img: 'IMG_6885.jpeg', price: '$1,500 · 10″ × 60″ · Edition of 25', print: true },
+      'Capulin Sunset No. 1 Print': { img: 'capulin-sunset-1-insitu.jpeg', price: 'From $350 · Gallery Wrap Canvas', print: true },
       'Tower Rising': { img: 'choppergallery.jpg', price: '$1,200' },
     };
 
@@ -524,6 +525,12 @@
       document.getElementById('piece').value = piece;
 
       const data = PIECES[piece] || {};
+
+      // Swap page header for prints
+      if (data.print) {
+        document.getElementById('pageTitle').innerHTML = "Let's get you<br><em>a print you'll love</em>";
+        document.getElementById('pageSub').textContent = "Fill out the form below and I'll be in touch personally — usually within a few hours — with everything you need to make it yours.";
+      }
       const preview = document.getElementById('piecePreview');
       const imgHtml = data.img ? `<div class="piece-thumb"><img src="${data.img}" alt="${piece}" /></div>` : '';
       const priceHtml = data.price ? `<p class="piece-price">${data.price}</p>` : '';
@@ -535,7 +542,7 @@
             <p class="piece-label">You're inquiring about</p>
             <h2 class="piece-name">${piece}</h2>
             ${priceHtml}
-            <p class="piece-next">I'm thrilled that you want to own an original piece of my artwork. Due to the scale of my work, the complexity of crating, shipping, and the associated costs — I'd love to have a personal conversation about the piece, provide any relevant details, answer any questions, and be certain that we're on the same page moving forward. I want this to be a fun and fulfilling journey together!</p>
+            <p class="piece-next">${data.print ? "I'm thrilled that you want to own a piece of my artwork! Fill out the form below and I'll get back to you personally — usually within a few hours — with sizing options, availability, and anything else you need. I want this to be a fun and fulfilling journey together!" : "I'm thrilled that you want to own an original piece of my artwork. Due to the scale of my work, the complexity of crating, shipping, and the associated costs — I'd love to have a personal conversation about the piece, provide any relevant details, answer any questions, and be certain that we're on the same page moving forward. I want this to be a fun and fulfilling journey together!"}</p>
           </div>
         </div>
       `;

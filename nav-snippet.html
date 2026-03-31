@@ -1,0 +1,52 @@
+<!-- ══════════════════════════════════════════
+     NATHANIEL FRANKLIN — LOCKED NAV BLOCK
+     Copy this entire block into every page.
+     Update active class on current page link.
+     ══════════════════════════════════════════ -->
+
+<!-- NAV CSS — paste inside <style> tag -->
+<style>
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 900; display: flex; align-items: center; justify-content: space-between; padding: 1.25rem 2.5rem; background: linear-gradient(to bottom, rgba(17,14,12,.95) 0%, rgba(17,14,12,0) 100%); transition: background .3s; }
+  nav.scrolled { background: rgba(17,14,12,.97); }
+  .nav-logo { display: flex; align-items: center; gap: 0.85rem; text-decoration: none; }
+  .nav-mono { font-family: 'Cormorant Garamond', serif; font-size: 3rem; font-weight: 300; letter-spacing: 0.05em; line-height: 1; color: #E8825A; border: 1px solid rgba(139,58,26,0.55); padding: 0.32rem 0.75rem 0.22rem; flex-shrink: 0; }
+  .nav-divider { width: 1px; height: 38px; background: rgba(212,202,184,0.2); }
+  .nav-sig { height: 72px; width: auto; display: block; }
+  .nav-sig-wrap { display: flex; flex-direction: column; gap: 0.15rem; }
+  .nav-tagline { font-family: 'Cormorant Garamond', serif; font-size: 0.825rem; font-weight: 300; font-style: italic; letter-spacing: 0.12em; color: #F2EDE4; white-space: nowrap; padding-left: 1px; }
+  .nav-links { display: flex; gap: 2.25rem; list-style: none; }
+  .nav-links a { font-family: 'Bebas Neue', sans-serif; font-size: .8rem; letter-spacing: .18em; color: var(--dust); transition: color .2s; }
+  .nav-links a:hover { color: var(--bone); }
+  .nav-links a.active { color: #E8825A; }
+
+  @media (max-width: 860px) { .nav-links { display: none; } }
+  @media (max-width: 540px) { nav { padding: .75rem 1.25rem; } }
+</style>
+
+<!-- NAV HTML — paste inside <body> tag -->
+<!-- ⚠ Replace NF_SIGNATURE_BASE64 with the actual base64 image string from any existing page -->
+<nav id="nav">
+  <a href="index.html" class="nav-logo">
+    <div class="nav-mono">NF</div>
+    <div class="nav-divider"></div>
+    <div class="nav-sig-wrap">
+      <img src="NF_SIGNATURE_BASE64" alt="Nathaniel Franklin" class="nav-sig" />
+      <span class="nav-tagline">Built by hand, shaped by the West.</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Welcome</a></li>
+    <li><a href="art.html">The Art</a></li>
+    <li><a href="stays.html">The Stays</a></li>
+    <li><a href="story.html">The Story</a></li>
+    <li><a href="inquire.html">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- NAV JS — paste before </body> tag -->
+<script>
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  }, { passive: true });
+</script>
