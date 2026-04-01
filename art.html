@@ -97,7 +97,7 @@
       width: 100%;
       display: block;
       line-height: 0;
-      padding-top: 115px; /* clear fixed nav — desktop */
+      padding-top: 100px; /* clear fixed nav — desktop */
     }
     .hero-img img {
       width: 100%;
@@ -106,7 +106,7 @@
     }
     .hero-text {
       background: var(--darker);
-      padding: 3.5rem 2.5rem 4rem;
+      padding: 2rem 2.5rem 2.5rem;
       border-bottom: 1px solid rgba(212,202,184,.08);
     }
     .hero-eyebrow {
@@ -118,7 +118,7 @@
     }
     .hero-text h1 {
       font-family: 'Playfair Display', serif;
-      font-size: clamp(2rem, 6vw, 3.5rem);
+      font-size: clamp(2rem, 4vw, 3.5rem);
       font-weight: 400;
       line-height: 1.15;
       letter-spacing: 0;
@@ -131,16 +131,16 @@
       color: var(--rust-pale);
     }
     .hero-sub {
-      margin-top: 1.25rem;
+      margin-top: 1rem;
       font-family: 'Cormorant Garamond', serif;
       font-style: italic;
-      font-size: 1.15rem;
+      font-size: 1.3rem;
       color: var(--dust);
-      max-width: 560px;
+      max-width: 620px;
     }
 
     /* ── SECTION UTILITY ── */
-    .section { padding: 5rem 2.5rem; max-width: 1180px; margin: 0 auto; }
+    .section { padding: 2rem 2.5rem; max-width: 1180px; margin: 0 auto; }
     .section-rule {
       width: 48px;
       height: 2px;
@@ -249,8 +249,8 @@
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
-      margin-bottom: 3rem;
-      padding-bottom: 1.5rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
       border-bottom: 1px solid rgba(212,202,184,.12);
     }
 
@@ -525,14 +525,14 @@
     /* ── GALLERY CONTEXT ── */
     .gallery-context {
       background: var(--darker);
-      padding: 5rem 2.5rem;
+      padding: 2.5rem 2.5rem;
     }
     .gallery-context-inner {
       max-width: 1180px;
       margin: 0 auto;
       display: grid;
       grid-template-columns: 1.2fr 1fr;
-      gap: 5rem;
+      gap: 3rem;
       align-items: start;
     }
     .gallery-coords {
@@ -565,7 +565,7 @@
     /* ── COMMISSIONS ── */
     .commissions {
       background: var(--dark);
-      padding: 5rem 2.5rem;
+      padding: 2.5rem 2.5rem;
     }
     .commissions-inner {
       max-width: 1180px;
@@ -575,11 +575,11 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 1px;
-      margin: 3rem 0;
+      margin: 1.5rem 0;
       border: 1px solid rgba(212,202,184,.08);
     }
     .comm-tier {
-      padding: 2.5rem;
+      padding: 1.75rem;
       background: var(--darker);
       transition: background .2s;
     }
@@ -607,7 +607,7 @@
       display: flex;
       align-items: center;
       gap: 1.5rem;
-      padding-top: 2rem;
+      padding-top: 1rem;
       border-top: 1px solid rgba(212,202,184,.08);
     }
     .comm-cta p {
@@ -727,23 +727,17 @@
       .commission-grid { grid-template-columns: 1fr; }
       .work-card.featured { grid-column: span 1; }
       .work-grid { grid-template-columns: 1fr; }
-      .grid-header { flex-direction: column; align-items: flex-start; gap: 1.25rem; margin-bottom: 1.25rem; padding-bottom: .75rem; }
-      .section-rule { margin-bottom: 1rem; }
+      .grid-header { flex-direction: column; align-items: flex-start; gap: 1.25rem; }
     }
     @media (max-width: 860px) {
-      .hero-img { padding-top: 115px; }
+      .hero-img { padding-top: 100px; }
     }
     @media (max-width: 540px) {
       nav { padding: .75rem 1.25rem; }
-      .hero-img { padding-top: 115px; }
-      .hero-text h1 { font-size: 1.9rem; line-height: 1.15; }
+      .hero-img { padding-top: 100px; }
       .section, .materials-inner, .commissions-inner { padding-left: 1.25rem; padding-right: 1.25rem; }
-      .section { padding-top: .75rem; padding-bottom: .75rem; }
-      .hero-text { padding: .75rem 1.25rem .75rem; }
-      .grid-header { margin-bottom: .75rem; padding-bottom: .5rem; }
-      .card-category { font-size: .75rem; letter-spacing: .18em; }
-      .card-desc { font-size: .95rem; }
-      .card-title { font-size: 1.3rem; }
+      .section { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+      .hero-text { padding: 2rem 1.25rem 2.5rem; }
       .materials { padding: 0; }
       .materials-inner { padding-top: 2.5rem; padding-bottom: 2.5rem; }
       .gallery-context { padding: 2.5rem 1.25rem; }
@@ -759,7 +753,7 @@
       background: var(--dark);
       border-top: 1px solid rgba(212,202,184,.08);
       border-bottom: 1px solid rgba(212,202,184,.08);
-      padding: 5rem 2.5rem;
+      padding: 3rem 2.5rem;
       text-align: center;
     }
     .email-capture-inner { max-width: 540px; margin: 0 auto; }
@@ -794,7 +788,7 @@
 
 
     .nav-sig-wrap { display: flex; flex-direction: column; gap: 0.15rem; }
-    .nav-tagline { font-family: 'Cormorant Garamond', serif; font-size: 0.825rem; font-weight: 300; font-style: italic; letter-spacing: 0.12em; color: #F2EDE4; white-space: nowrap; padding-left: 1px; }
+    .nav-tagline { font-family: 'Cormorant Garamond', serif; font-size: 0.75rem; font-weight: 300; font-style: italic; letter-spacing: 0.12em; color: #F2EDE4; white-space: nowrap; padding-left: 1px; }
   </style>
 </head>
 
@@ -806,7 +800,7 @@
       <div class="nav-mono">NF</div>
       <div class="nav-divider"></div>
       <div class="nav-sig-wrap"><img src="data:image/png;base64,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" alt="Nathaniel Franklin" class="nav-sig" />
-      <span class="nav-tagline">Built by hand, shaped by the West.</span>
+      <span class="nav-tagline">Rooted in the forgotten West.</span>
     </div>
     </a>
     <ul class="nav-links">
@@ -825,11 +819,11 @@
   <div class="hero-text">
     <p class="hero-eyebrow">Nathaniel Franklin · Original Work</p>
     <h1>Finding Beauty<br><em>in the Abandoned</em></h1>
-    <p class="hero-sub">Original sculpture, large-scale painting, and works on paper. Everything here was made with my hands, from materials that already had a life before they met mine.</p>
+    <p class="hero-sub">Large-scale sculpture, acrylic paintings, and watercolor works on paper — built by hand from reclaimed materials, exploring sky, ruin, and the American West.</p>
   </div>
 
   <!-- WORK GRID -->
-  <section class="section" style="padding-bottom: 0;">
+  <section class="section" style="padding-bottom: 2rem;">
     <div class="grid-header">
       <div style="border-top: 2px solid var(--rust); padding-top: 1rem; width: 100%;">
         <h2 style="font-family:'Playfair Display',serif; font-size:clamp(1.4rem,3vw,2rem); font-weight:400; color:var(--bone); margin-bottom:0;">Available <em style="font-style:italic; color:var(--rust-pale);">Work</em></h2>
@@ -850,7 +844,7 @@
           <p class="card-desc">Steel pulled from the high plains — including metal from the same 1966 Chevy hood that became The Chopper. Each panel sits at a different depth off the wall, backlit from behind. The shadows shift with the light in the room. Can be hung vertically or horizontally. One of a kind.</p>
           <div class="card-footer">
             <span class="card-price">$6,500</span>
-            <a href="inquire.html?piece=Illuminated Forms I%3A Shadow and Light" class="btn btn-primary">Buy</a>
+            <a href="#" class="btn btn-primary">Buy</a>
           </div>
         </div>
       </div>
@@ -867,7 +861,7 @@
           <p class="card-desc">Three years in the making. Eighteen feet of reclaimed steel — a motorcycle sculpture built from the remnants of the American West. This is the piece everything else orbits.</p>
           <div class="card-footer">
             <span class="card-price por">Price on Request</span>
-            <a href="inquire.html?piece=The Chopper" class="btn btn-primary">Inquire</a>
+            <a href="#" class="btn btn-primary">Inquire</a>
           </div>
         </div>
       </div>
@@ -885,7 +879,7 @@
           <p class="card-desc">Heavily textured. Copper patina and verdigris built up over the canvas — aerial geology, islands seen from altitude. On view at Gallery House, available for purchase.</p>
           <div class="card-footer">
             <span class="card-price">$8,500</span>
-            <a href="inquire.html?piece=Atoll" class="btn btn-primary">Buy</a>
+            <a href="#" class="btn btn-primary">Buy</a>
           </div>
         </div>
       </div>
@@ -900,13 +894,10 @@
           <p class="card-category">Acrylic · 4-Panel · 22″ × 120″ · Original</p>
           <h3 class="card-title">Fire in the Sky</h3>
           <p class="card-desc">Ten feet of sky at full burn. The kind of sunset that stops whatever you were doing. Four panels, one horizon. Framed prints available: 10″ × 60″, edition of 25, signed and numbered.</p>
-          <p style="font-family:'Bebas Neue',sans-serif; font-size:.65rem; letter-spacing:.18em; color:var(--rust-pale); margin-bottom:.75rem;">Prints available · $1,500 · signed &amp; numbered · edition of 25</p>
-          <div class="card-footer" style="flex-direction:column; align-items:stretch; gap:.5rem;">
-            <div style="display:flex; align-items:center; justify-content:space-between; gap:.75rem;">
-              <span class="card-price">$11,500</span>
-              <a href="inquire.html?piece=Fire in the Sky" class="btn btn-primary">Buy Original</a>
-            </div>
-            <a href="prints.html#fire-in-the-sky" class="btn btn-ghost" style="text-align:center; font-size:.68rem;">Prints from $1,500 →</a>
+          <p style="font-family:'Bebas Neue',sans-serif; font-size:.65rem; letter-spacing:.18em; color:var(--rust-pale); margin-bottom:.75rem;">Prints available · from $1,200 · signed &amp; numbered · edition of 25</p>
+          <div class="card-footer">
+            <span class="card-price">$11,500</span>
+            <a href="#" class="btn btn-primary">Buy</a>
           </div>
         </div>
       </div>
@@ -931,12 +922,9 @@
           <p class="card-desc">The volcano at last light — orange, teal, deep violet. Textured surface. The sky over this land does not repeat itself.</p>
           <p style="font-family:'Bebas Neue',sans-serif; font-size:.65rem; letter-spacing:.18em; color:var(--rust-pale); margin-bottom:.5rem;">2026 Music from Angel Fire · Official Season Artwork</p>
           <p style="font-family:'Bebas Neue',sans-serif; font-size:.65rem; letter-spacing:.18em; color:var(--dust); margin-bottom:.75rem;">Original available via Music from Angel Fire silent auction · Summer 2026</p>
-          <div class="card-footer" style="flex-direction:column; align-items:stretch; gap:.5rem;">
-            <div style="display:flex; align-items:center; justify-content:space-between; gap:.75rem;">
-              <span class="card-price por">Original — Auction</span>
-              <a href="inquire.html?piece=Capulin Sunset No. 1" class="btn btn-primary">Auction Info</a>
-            </div>
-            <a href="prints.html#capulin-sunset" class="btn btn-ghost" style="text-align:center; font-size:.68rem;">Canvas Prints from $350 →</a>
+          <div class="card-footer">
+            <span class="card-price por">Prints &amp; canvas available</span>
+            <a href="#" class="btn btn-primary">Inquire</a>
           </div>
         </div>
       </div>
@@ -963,7 +951,7 @@
           <p class="card-desc">"You get to see whatever you want to see. Reality is separate." A hand mirror that shows you nothing. Gallery original is illuminated, no reflection. Reproductions available in illuminated or mirror versions, custom colorways, 3–4 week lead time.</p>
           <div class="card-footer">
             <span class="card-price">$6,500</span>
-            <a href="inquire.html?piece=Illuminated Forms II%3A Vanity" class="btn btn-primary">Buy</a>
+            <a href="#" class="btn btn-primary">Buy</a>
           </div>
         </div>
       </div>
@@ -980,7 +968,7 @@
           <p class="card-desc">Warm wood tones and fine blue lines set the stage for curving forms recalling musical strings. Subtle backlighting transforms the work into atmosphere, as though light itself were sound. Can be displayed vertically or horizontally.</p>
           <div class="card-footer">
             <span class="card-price">$3,200</span>
-            <a href="inquire.html?piece=Illuminated Forms III%3A Resonance" class="btn btn-primary">Buy</a>
+            <a href="#" class="btn btn-primary">Buy</a>
           </div>
         </div>
       </div>
@@ -998,7 +986,7 @@
           <p class="card-desc">Built from the cast-offs of Vanity. The curved wood panels are remnants — material that had no destination until this piece found its form. Backlit with LED, the light washes the wall and floor around it. Four feet tall, freestanding, available on view at Gallery House.</p>
           <div class="card-footer">
             <span class="card-price">$4,800</span>
-            <a href="inquire.html?piece=Illuminated Forms IV%3A Vanity%27s Echo" class="btn btn-primary">Buy</a>
+            <a href="#" class="btn btn-primary">Buy</a>
           </div>
         </div>
       </div>
@@ -1015,7 +1003,7 @@
           <p class="card-desc">Created from Vanity cast-offs, this illuminated work suggests two figures leaning in quiet relation when vertical, or layered horizons when horizontal — an exploration of curve, light, and reflection. Can be hung horizontally or vertically.</p>
           <div class="card-footer">
             <span class="card-price">$1,800</span>
-            <a href="inquire.html?piece=Illuminated Forms V%3A Vanity%27s Curves" class="btn btn-primary">Buy</a>
+            <a href="#" class="btn btn-primary">Buy</a>
           </div>
         </div>
       </div>
@@ -1032,7 +1020,7 @@
           <p class="card-desc">One of the first. Welded stainless, burnished to reveal the figure in the form. Custom matching pedestal. On view at Gallery House — one of the earliest sculptures, still one of the strongest.</p>
           <div class="card-footer">
             <span class="card-price">$7,500</span>
-            <a href="inquire.html?piece=Sexy" class="btn btn-primary">Buy</a>
+            <a href="#" class="btn btn-primary">Buy</a>
           </div>
         </div>
       </div>
@@ -1053,7 +1041,7 @@
           <p class="card-desc">Iron-rich sandstone from the ranch, cut flat, epoxy finished. Custom steel cradle with heated through-bars wrapped around square stock. 200 lbs. One of a kind. Commissions open — no two stones are the same.</p>
           <div class="card-footer">
             <span class="card-price">$3,800</span>
-            <a href="inquire.html?piece=Capulin Stone Table No. 1" class="btn btn-primary">Buy</a>
+            <a href="#" class="btn btn-primary">Buy</a>
           </div>
         </div>
       </div>
@@ -1065,18 +1053,22 @@
 
   <!-- PRINT SERIES SECTION -->
   <section id="prints" style="background: var(--dark); border-top:1px solid rgba(212,202,184,.08);">
-    <div style="max-width:1180px; margin:0 auto; padding:5rem 2.5rem 2rem;">
+    <div style="max-width:1180px; margin:0 auto; padding:2rem 2.5rem 1rem;">
       <div style="border-top: 2px solid var(--rust); padding-top: 3rem; margin-bottom: 2.5rem;">
         <p style="font-family:'Bebas Neue',sans-serif; font-size:.7rem; letter-spacing:.3em; color:var(--rust-pale); margin-bottom:.75rem;">Works on Paper</p>
         <h2 style="font-family:'Playfair Display',serif; font-size:clamp(1.4rem,3vw,2rem); font-weight:400; color:var(--bone); margin-bottom:1rem;">Archival <em style="font-style:italic; color:var(--rust-pale);">Print Series</em></h2>
         <p class="body-text" style="max-width:680px;">
-          Signed archival prints from my watercolor studies — elevators, storefronts, ruins, and relics across the High Plains and Mountain West. These are the entry point into the work. Every location has a story. Every print is signed by hand.
+          Signed archival prints from my watercolor studies — elevators, storefronts, ruins, and relics across the High Plains and Mountain West. I am always adding to this collection with my travels and adventures. Check back often for new works.
         </p>
+        <div style="margin-top:1.5rem; display:flex; flex-wrap:wrap; gap:.5rem 2.5rem;">
+          <span style="font-family:'Cormorant Garamond',serif; font-size:1rem; color:var(--dust);">Unframed · Signed · Archival &nbsp;—&nbsp; Single <strong style="color:var(--bone);">$95</strong> &nbsp;·&nbsp; Tiered pricing up to <strong style="color:var(--bone);">$75 ea</strong></span>
+          <span style="font-family:'Cormorant Garamond',serif; font-size:1rem; color:var(--dust);">Framed · Signed · Free US Shipping &nbsp;—&nbsp; Single <strong style="color:var(--bone);">$175</strong> &nbsp;·&nbsp; Set of three <strong style="color:var(--bone);">$450</strong></span>
+        </div>
       </div>
     </div>
 
 
-    <div style="max-width:1180px; margin:0 auto; padding:2.5rem 2.5rem 5rem;">
+    <div style="max-width:1180px; margin:0 auto; padding:1rem 2.5rem 2rem;">
       <div class="print-grid">
 
         <div class="print-card fade-up">
@@ -1093,11 +1085,11 @@
               <div style="display:flex; flex-direction:column; gap:.5rem; width:100%;">
                 <div style="display:flex; align-items:center; gap:.75rem;">
                   <span style="font-family:'Cormorant Garamond',serif; font-size:.85rem; color:var(--dust); min-width:90px;">$95 · signed</span>
-                  <a href="prints.html#printsGrid" class="btn btn-ghost" style="font-size:.72rem; padding:.5rem 1.25rem; flex:1; text-align:center;">Unframed</a>
+                  <a href="prints.html" class="btn btn-ghost" style="font-size:.72rem; padding:.5rem 1.25rem; flex:1; text-align:center;">Unframed</a>
                 </div>
                 <div style="display:flex; align-items:center; gap:.75rem;">
                   <span style="font-family:'Cormorant Garamond',serif; font-size:.85rem; color:var(--dust); min-width:90px;">$175 · framed</span>
-                  <a href="prints-framed.html#printsGrid" class="btn btn-primary" style="font-size:.72rem; padding:.5rem 1.25rem; flex:1; text-align:center;">Framed</a>
+                  <a href="prints-framed.html" class="btn btn-primary" style="font-size:.72rem; padding:.5rem 1.25rem; flex:1; text-align:center;">Framed</a>
                 </div>
               </div>
             </div>
@@ -1118,11 +1110,11 @@
               <div style="display:flex; flex-direction:column; gap:.5rem; width:100%;">
                 <div style="display:flex; align-items:center; gap:.75rem;">
                   <span style="font-family:'Cormorant Garamond',serif; font-size:.85rem; color:var(--dust); min-width:90px;">$95 · signed</span>
-                  <a href="prints.html#printsGrid" class="btn btn-ghost" style="font-size:.72rem; padding:.5rem 1.25rem; flex:1; text-align:center;">Unframed</a>
+                  <a href="prints.html" class="btn btn-ghost" style="font-size:.72rem; padding:.5rem 1.25rem; flex:1; text-align:center;">Unframed</a>
                 </div>
                 <div style="display:flex; align-items:center; gap:.75rem;">
                   <span style="font-family:'Cormorant Garamond',serif; font-size:.85rem; color:var(--dust); min-width:90px;">$175 · framed</span>
-                  <a href="prints-framed.html#printsGrid" class="btn btn-primary" style="font-size:.72rem; padding:.5rem 1.25rem; flex:1; text-align:center;">Framed</a>
+                  <a href="prints-framed.html" class="btn btn-primary" style="font-size:.72rem; padding:.5rem 1.25rem; flex:1; text-align:center;">Framed</a>
                 </div>
               </div>
             </div>
@@ -1143,11 +1135,11 @@
               <div style="display:flex; flex-direction:column; gap:.5rem; width:100%;">
                 <div style="display:flex; align-items:center; gap:.75rem;">
                   <span style="font-family:'Cormorant Garamond',serif; font-size:.85rem; color:var(--dust); min-width:90px;">$95 · signed</span>
-                  <a href="prints.html#printsGrid" class="btn btn-ghost" style="font-size:.72rem; padding:.5rem 1.25rem; flex:1; text-align:center;">Unframed</a>
+                  <a href="prints.html" class="btn btn-ghost" style="font-size:.72rem; padding:.5rem 1.25rem; flex:1; text-align:center;">Unframed</a>
                 </div>
                 <div style="display:flex; align-items:center; gap:.75rem;">
                   <span style="font-family:'Cormorant Garamond',serif; font-size:.85rem; color:var(--dust); min-width:90px;">$175 · framed</span>
-                  <a href="prints-framed.html#printsGrid" class="btn btn-primary" style="font-size:.72rem; padding:.5rem 1.25rem; flex:1; text-align:center;">Framed</a>
+                  <a href="prints-framed.html" class="btn btn-primary" style="font-size:.72rem; padding:.5rem 1.25rem; flex:1; text-align:center;">Framed</a>
                 </div>
               </div>
             </div>
@@ -1168,11 +1160,11 @@
               <div style="display:flex; flex-direction:column; gap:.5rem; width:100%;">
                 <div style="display:flex; align-items:center; gap:.75rem;">
                   <span style="font-family:'Cormorant Garamond',serif; font-size:.85rem; color:var(--dust); min-width:90px;">$95 · signed</span>
-                  <a href="prints.html#printsGrid" class="btn btn-ghost" style="font-size:.72rem; padding:.5rem 1.25rem; flex:1; text-align:center;">Unframed</a>
+                  <a href="prints.html" class="btn btn-ghost" style="font-size:.72rem; padding:.5rem 1.25rem; flex:1; text-align:center;">Unframed</a>
                 </div>
                 <div style="display:flex; align-items:center; gap:.75rem;">
                   <span style="font-family:'Cormorant Garamond',serif; font-size:.85rem; color:var(--dust); min-width:90px;">$175 · framed</span>
-                  <a href="prints-framed.html#printsGrid" class="btn btn-primary" style="font-size:.72rem; padding:.5rem 1.25rem; flex:1; text-align:center;">Framed</a>
+                  <a href="prints-framed.html" class="btn btn-primary" style="font-size:.72rem; padding:.5rem 1.25rem; flex:1; text-align:center;">Framed</a>
                 </div>
               </div>
             </div>
@@ -1193,11 +1185,11 @@
               <div style="display:flex; flex-direction:column; gap:.5rem; width:100%;">
                 <div style="display:flex; align-items:center; gap:.75rem;">
                   <span style="font-family:'Cormorant Garamond',serif; font-size:.85rem; color:var(--dust); min-width:90px;">$95 · signed</span>
-                  <a href="prints.html#printsGrid" class="btn btn-ghost" style="font-size:.72rem; padding:.5rem 1.25rem; flex:1; text-align:center;">Unframed</a>
+                  <a href="prints.html" class="btn btn-ghost" style="font-size:.72rem; padding:.5rem 1.25rem; flex:1; text-align:center;">Unframed</a>
                 </div>
                 <div style="display:flex; align-items:center; gap:.75rem;">
                   <span style="font-family:'Cormorant Garamond',serif; font-size:.85rem; color:var(--dust); min-width:90px;">$175 · framed</span>
-                  <a href="prints-framed.html#printsGrid" class="btn btn-primary" style="font-size:.72rem; padding:.5rem 1.25rem; flex:1; text-align:center;">Framed</a>
+                  <a href="prints-framed.html" class="btn btn-primary" style="font-size:.72rem; padding:.5rem 1.25rem; flex:1; text-align:center;">Framed</a>
                 </div>
               </div>
             </div>
@@ -1218,11 +1210,11 @@
               <div style="display:flex; flex-direction:column; gap:.5rem; width:100%;">
                 <div style="display:flex; align-items:center; gap:.75rem;">
                   <span style="font-family:'Cormorant Garamond',serif; font-size:.85rem; color:var(--dust); min-width:90px;">$95 · signed</span>
-                  <a href="prints.html#printsGrid" class="btn btn-ghost" style="font-size:.72rem; padding:.5rem 1.25rem; flex:1; text-align:center;">Unframed</a>
+                  <a href="prints.html" class="btn btn-ghost" style="font-size:.72rem; padding:.5rem 1.25rem; flex:1; text-align:center;">Unframed</a>
                 </div>
                 <div style="display:flex; align-items:center; gap:.75rem;">
                   <span style="font-family:'Cormorant Garamond',serif; font-size:.85rem; color:var(--dust); min-width:90px;">$175 · framed</span>
-                  <a href="prints-framed.html#printsGrid" class="btn btn-primary" style="font-size:.72rem; padding:.5rem 1.25rem; flex:1; text-align:center;">Framed</a>
+                  <a href="prints-framed.html" class="btn btn-primary" style="font-size:.72rem; padding:.5rem 1.25rem; flex:1; text-align:center;">Framed</a>
                 </div>
               </div>
             </div>
@@ -1243,11 +1235,11 @@
               <div style="display:flex; flex-direction:column; gap:.5rem; width:100%;">
                 <div style="display:flex; align-items:center; gap:.75rem;">
                   <span style="font-family:'Cormorant Garamond',serif; font-size:.85rem; color:var(--dust); min-width:90px;">$95 · signed</span>
-                  <a href="prints.html#printsGrid" class="btn btn-ghost" style="font-size:.72rem; padding:.5rem 1.25rem; flex:1; text-align:center;">Unframed</a>
+                  <a href="prints.html" class="btn btn-ghost" style="font-size:.72rem; padding:.5rem 1.25rem; flex:1; text-align:center;">Unframed</a>
                 </div>
                 <div style="display:flex; align-items:center; gap:.75rem;">
                   <span style="font-family:'Cormorant Garamond',serif; font-size:.85rem; color:var(--dust); min-width:90px;">$175 · framed</span>
-                  <a href="prints-framed.html#printsGrid" class="btn btn-primary" style="font-size:.72rem; padding:.5rem 1.25rem; flex:1; text-align:center;">Framed</a>
+                  <a href="prints-framed.html" class="btn btn-primary" style="font-size:.72rem; padding:.5rem 1.25rem; flex:1; text-align:center;">Framed</a>
                 </div>
               </div>
             </div>
@@ -1268,11 +1260,11 @@
               <div style="display:flex; flex-direction:column; gap:.5rem; width:100%;">
                 <div style="display:flex; align-items:center; gap:.75rem;">
                   <span style="font-family:'Cormorant Garamond',serif; font-size:.85rem; color:var(--dust); min-width:90px;">$95 · signed</span>
-                  <a href="prints.html#printsGrid" class="btn btn-ghost" style="font-size:.72rem; padding:.5rem 1.25rem; flex:1; text-align:center;">Unframed</a>
+                  <a href="prints.html" class="btn btn-ghost" style="font-size:.72rem; padding:.5rem 1.25rem; flex:1; text-align:center;">Unframed</a>
                 </div>
                 <div style="display:flex; align-items:center; gap:.75rem;">
                   <span style="font-family:'Cormorant Garamond',serif; font-size:.85rem; color:var(--dust); min-width:90px;">$175 · framed</span>
-                  <a href="prints-framed.html#printsGrid" class="btn btn-primary" style="font-size:.72rem; padding:.5rem 1.25rem; flex:1; text-align:center;">Framed</a>
+                  <a href="prints-framed.html" class="btn btn-primary" style="font-size:.72rem; padding:.5rem 1.25rem; flex:1; text-align:center;">Framed</a>
                 </div>
               </div>
             </div>
@@ -1280,75 +1272,8 @@
         </div>
 
       </div>
-      <div class="series-set-cta">
-        <div style="flex:1;">
-          <p style="margin-bottom:.75rem;">Unframed · Signed · Archival &nbsp;—&nbsp; Single <strong>$95</strong> &nbsp;·&nbsp; Tiered pricing up to <strong>$75 ea</strong></p>
-          <p>Framed · Signed · Free US Shipping &nbsp;—&nbsp; Single <strong>$175</strong> &nbsp;·&nbsp; Set of three <strong>$450</strong></p>
-        </div>
-        <div style="display:flex; gap:1rem; flex-shrink:0;">
-          <a href="prints.html" class="btn btn-ghost">Order Unframed</a>
-          <a href="prints-framed.html" class="btn btn-solid">Order Framed</a>
-        </div>
-      </div>
     </div>
 
-  </section>
-
-  <!-- MATERIALS: "These materials have already lived something" -->
-  <section class="materials">
-    <div class="materials-inner">
-      <div>
-        <p class="section-label">The Practice</p>
-        <blockquote>
-          "These materials have already lived something. That's the whole point."
-          <cite>— Nathaniel Franklin</cite>
-        </blockquote>
-        <p class="body-text" style="margin-top:2rem;">
-          I don't source from suppliers. I pull steel off collapsed homesteads, fence lines from ranches that folded, buildings the prairie swallowed back. There's a story in every piece of plate steel before I ever touch it with a torch.
-        </p>
-        <p class="body-text" style="margin-top:1rem;">
-          The work isn't about the ruin itself — it's about what the ruin proves. That things were built here. That people tried. That the land holds memory whether we want it to or not.
-        </p>
-      </div>
-
-      <ul class="materials-list">
-        <li>
-          <div class="mat-dot"></div>
-          <div class="mat-text">
-            <strong>Reclaimed Prairie Steel</strong>
-            Collapsed homesteads, old fence lines, abandoned farm equipment pulled from the land around Raton and the Cimarron country.
-          </div>
-        </li>
-        <li>
-          <div class="mat-dot"></div>
-          <div class="mat-text">
-            <strong>Milled Ranch Timber</strong>
-            Harvested on our land, hauled out of the woods, milled to dimension locally. The Green Haus ceiling is juniper from the same ground it grew on.
-          </div>
-        </li>
-        <li>
-          <div class="mat-dot"></div>
-          <div class="mat-text">
-            <strong>Oils &amp; Industrial Ground</strong>
-            Large horizon paintings on panel and canvas — Capulin sunsets, volcanic silhouettes, the particular light of high desert evening.
-          </div>
-        </li>
-        <li>
-          <div class="mat-dot"></div>
-          <div class="mat-text">
-            <strong>Watercolor on Paper</strong>
-            Studies of forgotten main streets — the faded storefronts, the hand-lettered signs, the buildings that remember when there was a reason to be there.
-          </div>
-        </li>
-        <li>
-          <div class="mat-dot"></div>
-          <div class="mat-text">
-            <strong>Reclaimed Steel + Light</strong>
-            Illuminated sculptures that bring ranch steel into interior spaces — patinated surfaces lit from within.
-          </div>
-        </li>
-      </ul>
-    </div>
   </section>
 
 
@@ -1362,7 +1287,7 @@
         <p class="body-text">
           It's my studio and my storefront — a working creative space six miles from the ranch, outside Des Moines, New Mexico. Guests staying with us in Raton or at the Volcano View House can visit during their stay. Open by appointment only. It's not a polished white-box gallery. It's where I work.
         </p>
-        <a href="inquire.html" class="btn btn-ghost" style="margin-top:2rem;">Plan a Visit</a>
+        <a href="inquire.html?piece=visit" class="btn btn-solid" style="margin-top:2rem;">Plan a Visit</a>
       </div>
 
       <div class="gallery-coords">
@@ -1390,8 +1315,7 @@
   <section class="commissions">
     <div class="commissions-inner">
       <div style="max-width:640px;">
-        <p class="section-label">Commissions</p>
-        <h2 class="section-title">Something built<br><em>for where you live.</em></h2>
+        <h2 class="section-title">Commissions</h2>
         <p class="body-text">
           Commission work isn't for everyone, and that's by design. The best pieces come from the right conversation — the right space, the right client, the right problem. If you have something in mind, reach out. We'll figure out together whether it's a project worth doing.
         </p>
@@ -1417,7 +1341,7 @@
 
       <div class="comm-cta">
         <p>Every commission starts with a conversation — not a form.</p>
-        <a href="inquire.html" class="btn btn-solid">Start That Conversation</a>
+        <a href="inquire.html?piece=commission" class="btn btn-solid">Start That Conversation</a>
       </div>
     </div>
   </section>
