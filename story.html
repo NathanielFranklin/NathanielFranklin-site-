@@ -45,9 +45,10 @@
       justify-content: space-between;
       align-items: center;
       padding: 1.5rem 3rem;
-      background: linear-gradient(to bottom, rgba(17,14,12,0.92) 0%, transparent 100%);
-      backdrop-filter: blur(2px);
+      background: linear-gradient(to bottom, rgba(17,14,12,.95) 0%, rgba(17,14,12,0) 100%);
+      transition: background .3s;
     }
+    nav.scrolled { background: rgba(17,14,12,.97) !important; backdrop-filter: none; }
     .nav-logo { display: flex; align-items: center; gap: 0.85rem; text-decoration: none; }
     .nav-mono {
       font-family: 'Cormorant Garamond', serif;
@@ -466,7 +467,7 @@
 </head>
 <body>
 
-  <nav>
+  <nav id="nav">
     <a href="index.html" class="nav-logo">
       <div class="nav-mono">NF</div>
       <div class="nav-divider"></div>
@@ -667,8 +668,22 @@
   </footer>
 
   <script>
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    }, { passive: true });
+
     document.body.classList.add('js-loaded');
     window.addEventListener('load', () => {
       document.getElementById('heroBg').classList.add('loaded');
     });
     const reveals = document.querySelectorAll('.reveal')
+    reveals.forEach(el => {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) el.classList.add('visible'); });
+      }, { threshold: 0.15 });
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>

@@ -363,19 +363,18 @@
     }
 
     .btn-clear {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 0.85rem;
-      color: var(--mid);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      color: var(--bone);
       background: none;
-      border: none;
+      border: 1px solid rgba(242,237,228,0.35);
       cursor: pointer;
-      letter-spacing: 0.05em;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-      padding: 0;
+      padding: 0.6rem 1.25rem;
+      transition: all 0.2s;
     }
 
-    .btn-clear:hover { color: var(--bone); }
+    .btn-clear:hover { background: rgba(242,237,228,0.1); }
 
     .btn-purchase {
       font-family: 'Bebas Neue', sans-serif;
@@ -547,7 +546,7 @@
     }
 
     @media (max-width: 600px) {
-      nav { padding: .75rem 1.25rem; }
+      nav { padding: .75rem 1.25rem; background: rgba(17,14,12,.97); }
       .nav-links { display: none; }
       .page-header { padding: 9rem 1.25rem 2rem; }
       .pricing-banner { margin: 0 1.25rem 2rem; padding: 1.2rem 1.25rem; }
@@ -868,7 +867,7 @@
       <span class="cart-next-tier" id="cartNextTier"></span>
     </div>
     <div class="cart-actions">
-      <button class="btn-clear" onclick="clearCart()">Clear selection</button>
+      <button class="btn-clear" onclick="clearCart()">← Change selection</button>
       <a href="#" class="btn-purchase disabled" id="purchaseBtn">Purchase Framed — Shipping Included</a>
     </div>
   </div>
