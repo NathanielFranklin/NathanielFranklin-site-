@@ -296,15 +296,15 @@
     .family-photo-card:hover .family-photo-img { transform: scale(1.03); }
     .family-photo-overlay {
       position: absolute; inset: 0;
-      background: linear-gradient(0deg, rgba(17,14,12,0.88) 0%, rgba(17,14,12,0.2) 50%, transparent 100%);
+      background: linear-gradient(0deg, rgba(17,14,12,0.92) 0%, rgba(17,14,12,0.35) 50%, transparent 100%);
       display: flex; flex-direction: column; justify-content: flex-end;
       padding: 2rem;
-      opacity: 0.85;
+      opacity: 1;
       transition: opacity 0.3s;
     }
     .family-photo-name { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 400; color: var(--bone); margin-bottom: 0.25rem; }
     .family-photo-role { font-size: 0.63rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--rust-pale); margin-bottom: 0.6rem; }
-    .family-photo-desc { font-size: 0.82rem; line-height: 1.6; color: var(--dust); }
+    .family-photo-desc { font-size: 0.82rem; line-height: 1.6; color: var(--bone); }
 
     /* ── GUEST QUOTE ── */
     .guest-quote-section {
@@ -517,7 +517,7 @@
     <div class="hero-content">
       <p class="hero-eyebrow">Northeastern New Mexico</p>
       <h1 class="hero-title">The<br><span>Story</span></h1>
-      <p class="hero-sub">Tribal people, conquistadors, homesteaders, outlaws — this land has never belonged to any one of them, it doesn't belong to us either. We're just the next ones to call it home, for now.</p>
+      <p class="hero-sub" style="color: var(--bone);">Tribal people, conquistadors, homesteaders, outlaws — this land has never belonged to any one of them, it doesn't belong to us either. We're just the next ones to call it home, for now.</p>
     </div>
     <div class="scroll-hint">
       <div class="scroll-line"></div>
@@ -552,7 +552,7 @@
     </div>
 
     <!-- Portrait + self-taught copy side by side -->
-    <div style="display: grid; grid-template-columns: 1.1fr 1fr; max-width: 1280px; margin: 0 auto; padding: 4rem 4rem 6rem; gap: 5rem; align-items: start;">
+    <div style="display: grid; grid-template-columns: 1.1fr 1fr; max-width: 1280px; margin: 0 auto; padding: 4rem 4rem 2rem; gap: 4rem; align-items: start;">
       <div class="reveal" style="padding-top: 5.5rem;">
         <div class="origin-photo-wrap">
           <img src="IMG_5098.jpeg" alt="Nathaniel Franklin — Prairie Punk Gallery" class="origin-photo" />
@@ -564,15 +564,19 @@
         <div class="body-text">
           <p>I'm self-taught in many mediums and techniques—welding, fabrication, painting, design, construction. But if I'm honest, the things that matter most were shown to me. I had strong examples—people who put family first and understood what it meant to build something worth passing down.</p>
           <p>I learned the rest by doing—by saying yes to things I had no business saying yes to, and figuring them out along the way.</p>
-          <p>That same mindset shapes how I work with materials. I don't reach for something new if I can find something that's already been through life. Reclaimed steel. Salvaged wood. Prairie relics. Materials that have already lived a life.</p>
-          <p>When you live it—when you pay attention, and when you're willing—those things start to shape you too.</p>
         </div>
+      </div>
+    </div>
+    <div style="max-width: 1280px; margin: 0 auto; padding: 0 4rem 4rem;">
+      <div class="body-text">
+        <p>That same mindset shapes how I work with materials. I don't reach for something new if I can find something that's already been through life. Reclaimed steel. Salvaged wood. Prairie relics. Materials that have already lived a life.</p>
+        <p style="font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 300; font-style: italic; color: var(--bone); line-height: 1.8;">When you live it—when you pay attention, and when you're willing—those things start to shape you too.</p>
       </div>
     </div>
   </section>
 
   <section style="background: var(--darker);">
-    <div class="family-section">
+    <div class="family-section" style="padding-top: 2rem;">
       <div class="family-intro reveal">
         <p class="section-label">The People</p>
         <h2>This was never a <em>solo</em> operation.</h2>
