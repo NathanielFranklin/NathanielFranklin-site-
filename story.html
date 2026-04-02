@@ -399,11 +399,15 @@
     @media (max-width: 960px) {
       nav { padding: 1.25rem 1.5rem; }
       .nav-links { display: none; }
+      .nav-tagline { display: none; }
       .hero-content { padding: 0 1.5rem 4rem; }
       .scroll-hint { right: 1.5rem; }
       .origin-section { grid-template-columns: 1fr; gap: 3rem; padding: 5rem 1.5rem; }
+      /* New portrait+copy grid */
+      div[style*="grid-template-columns: 1.1fr 1fr"] { grid-template-columns: 1fr !important; padding: 0 1.5rem 4rem !important; gap: 3rem !important; }
+      div[style*="grid-template-columns: 1fr 42%"] { grid-template-columns: 1fr !important; padding: 4rem 1.5rem 2rem !important; gap: 3rem !important; }
       .at-work { grid-template-columns: 1fr; max-height: none; }
-      .at-work-photo { height: 420px; }
+      .at-work-photo { height: 340px; }
       .work-section { padding: 5rem 1.5rem; }
       .work-header { grid-template-columns: 1fr; gap: 2rem; }
       .work-grid { grid-template-columns: 1fr; }
@@ -417,9 +421,32 @@
       .guest-quote-section { padding: 4rem 1.5rem; }
       .close-section { padding: 5rem 1.5rem; }
       footer { padding: 2.5rem 1.5rem; }
+      /* Portrait overlay: stack text below image on mobile */
+      .portrait-wrap { position: relative; }
+      .portrait-overlay {
+        position: relative !important;
+        background: var(--dark) !important;
+        padding: 2rem 1.5rem !important;
+        height: auto !important;
+        display: block !important;
+      }
+      .portrait-overlay > div {
+        position: static !important;
+        width: 100% !important;
+        text-align: left !important;
+      }
+      /* Inline quote block padding */
+      div[style*="padding: 3rem 4rem"] {
+        padding: 3rem 1.5rem !important;
+      }
     }
     @media (max-width: 540px) {
-      .family-grid { grid-template-columns: 1fr; }
+      /* Correct selector — was .family-grid (typo), actual class is .family-photo-grid */
+      .family-photo-grid { grid-template-columns: 1fr; }
+      .family-photo-img { height: 280px; }
+      .at-work-photo { height: 260px; }
+      .cta-pair { flex-direction: column; align-items: center; }
+      .btn-primary, .btn-ghost { width: 100%; text-align: center; }
     }
   
     /* EMAIL CAPTURE */
@@ -499,33 +526,46 @@
   </section>
 
   <section style="background: var(--darker);">
-    <div class="origin-section">
-      <div class="origin-text reveal">
+    <!-- Origin: text left, Amanda photo right -->
+    <div style="display: grid; grid-template-columns: 1fr 36%; max-width: 1280px; margin: 0 auto; padding: 0.5rem 4rem 0; gap: 4rem; align-items: end;">
+      <div class="reveal">
         <p class="section-label">Origin</p>
-        <h2>I followed<br>a <em>pretty girl.</em></h2>
+        <h2 style="font-family: 'Cormorant Garamond', serif; font-size: clamp(2.2rem, 3.8vw, 3.2rem); font-weight: 300; line-height: 1.15; color: var(--bone); margin-bottom: 2.5rem;">People ask how we ended up here.</h2>
         <div class="body-text">
-          <p>Amanda had lived this life before — she knew why she wanted to come back. When people ask how I ended up here, my answer is simple: I followed a pretty girl.</p>
-          <p>We've been here over twenty years now. Amanda's family — on both sides — has been within a couple of counties since homestead days. She is the ranching lineage in this soil. We didn't stumble into this life. We chose the opportunity, then built it to match.</p>
-          <p>I'm self-taught in many mediums and techniques — welding, fabrication, painting, design, construction. But if I'm honest, the things that really matter were shown to me. I had amazing examples to follow in life — people who prioritized family above all else, who understood what it meant to build something worth passing down. I learned the rest by doing — by saying yes to almost everything, including many things I had no business saying yes to.</p>
-          <p>That shapes how I work with materials too. I don't reach for something new if I can find something that's already been through life. Reclaimed steel. Salvaged wood, prairie relics. Those things have experience — life experience. When you live it, when you're aware of it, and when you're willing, over a lifetime... they start to shape you too.</p>
-          <p>We live on a working cattle ranch, 40 miles from the nearest pizza. Pizza and groceries are nearly a hundred miles away — round trip. We've called this home for over twenty years — raised our family here, built our life here. Dry seasons and wet ones. Wind every single one of them. Everything out here is tough. The plants, the wildlife, the people. You have to be. But in exchange for that toughness, you get to live inside a beauty that few people in this generation — or those to come — will ever see.</p>
+          <p>The short answer is: this wasn't accidental.</p>
+          <p>Amanda had lived this life before—she knew exactly why she wanted to come back. Her family has been in this part of New Mexico since homestead days. Not recently. Not casually. Generations of ranching, working this same ground. This isn't a place we discovered—it's one we stepped into, then chose to build our life around.</p>
+          <p>We've been here over twenty years now—raised our family here, built everything we have here. We live on a working cattle ranch in the high prairie of northeastern New Mexico, where the horizon is broken only by ancient volcanic formations. The closest groceries—and any restaurant—are nearly a hundred miles round trip. You don't end up here by accident. You plan for it.</p>
+          <p>This place doesn't give anything easily. Dry years. Wet years. Wind in all of them. Everything that survives out here—plants, wildlife, people—has earned it.</p>
+          <p>And in exchange, you get to live inside a kind of beauty most people will never experience—and fewer still will understand.</p>
         </div>
       </div>
-
-      <div class="origin-aside reveal reveal-delay-2">
+      <div class="reveal reveal-delay-2">
         <div class="origin-photo-wrap">
-          <img src="P1020302.JPG" alt="Nathaniel and Amanda Franklin" class="origin-photo" />
+          <img src="P1020302.JPG" alt="Nathaniel &amp; Amanda Franklin" class="origin-photo" />
           <div class="origin-photo-caption">Nathaniel &amp; Amanda — Northeastern New Mexico</div>
         </div>
-        <div class="pull-quote">
+        <div class="pull-quote" style="margin-top: 2rem;">
           <p>"We learned by doing. By experience. By saying yes to almost everything — including many things we had no business saying yes to. By trying, trying hard, trying again, and hopefully, trying smarter."</p>
           <cite>— Nathaniel Franklin</cite>
         </div>
-        <div class="stat-stack">
-          <div class="stat-item"><span class="stat-label">Years on the land</span><span class="stat-value">20+</span></div>
-          <div class="stat-item"><span class="stat-label">Properties built &amp; restored</span><span class="stat-value">6</span></div>
-          <div class="stat-item"><span class="stat-label">Original works in lodging</span><span class="stat-value">30+</span></div>
-          <div class="stat-item"><span class="stat-label">Training</span><span class="stat-value">Self-taught</span></div>
+      </div>
+    </div>
+
+    <!-- Portrait + self-taught copy side by side -->
+    <div style="display: grid; grid-template-columns: 1.1fr 1fr; max-width: 1280px; margin: 0 auto; padding: 4rem 4rem 6rem; gap: 5rem; align-items: start;">
+      <div class="reveal" style="padding-top: 5.5rem;">
+        <div class="origin-photo-wrap">
+          <img src="IMG_5098.jpeg" alt="Nathaniel Franklin — Prairie Punk Gallery" class="origin-photo" />
+        </div>
+      </div>
+      <div class="reveal reveal-delay-2" style="padding-top: 2rem;">
+        <p class="section-label">The Work</p>
+        <h2 style="font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 300; line-height: 1.15; color: var(--bone); margin-bottom: 2rem;">I Said Yes Before<br>I Was Ready.</h2>
+        <div class="body-text">
+          <p>I'm self-taught in many mediums and techniques—welding, fabrication, painting, design, construction. But if I'm honest, the things that matter most were shown to me. I had strong examples—people who put family first and understood what it meant to build something worth passing down.</p>
+          <p>I learned the rest by doing—by saying yes to things I had no business saying yes to, and figuring them out along the way.</p>
+          <p>That same mindset shapes how I work with materials. I don't reach for something new if I can find something that's already been through life. Reclaimed steel. Salvaged wood. Prairie relics. Materials that have already lived a life.</p>
+          <p>When you live it—when you pay attention, and when you're willing—those things start to shape you too.</p>
         </div>
       </div>
     </div>
@@ -581,20 +621,7 @@
     <p style="margin-top: 1.2rem; font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--rust-pale);">— Nathaniel Franklin</p>
   </div>
 
-  <section style="background: var(--darker);">
-    <div class="work-section">
-      <div class="portrait-wrap reveal">
-        <img src="IMG_5098.jpeg" alt="Nathaniel Franklin — Prairie Punk Gallery" class="portrait-img" />
-        <div class="portrait-overlay" style="opacity:1; background: none;">
-          <div style="position:absolute; top:5%; right:2%; width:33%; text-align: center;">
-            <p class="section-label" style="margin-bottom:0.8rem; font-weight:700; color:var(--bone);">The Art</p>
-            <h2 style="font-family:'Cormorant Garamond',serif; font-size:clamp(1.1rem,1.6vw,1.6rem); font-weight:600; color:var(--bone); line-height:1.2; margin-bottom:1rem; text-shadow: 0 1px 6px rgba(17,14,12,0.8);">Finding beauty<br>in the <em style="color:var(--rust-pale);">abandoned</em></h2>
-            <p style="font-family:'Cormorant Garamond',serif; font-size:1.15rem; line-height:1.55; color:var(--bone); font-weight:300; font-style:italic;">From abandoned buildings to neglected automobiles, dust bowl-era buggies melting back into the prairie — there is a beauty in all of it. Sometimes you just need to find the right lighting. Sometimes you have to unearth it. Sometimes it needs to be polished back up. Sometimes it just needs a new vision. That's what I do. I find it.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+
 
   <section class="chopper-section">
     <div class="chopper-photo-strip">
