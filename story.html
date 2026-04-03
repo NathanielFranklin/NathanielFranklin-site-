@@ -296,9 +296,9 @@
     .family-photo-card:hover .family-photo-img { transform: scale(1.03); }
     .family-photo-overlay {
       position: absolute; inset: 0;
-      background: linear-gradient(0deg, rgba(17,14,12,0.92) 0%, rgba(17,14,12,0.35) 50%, transparent 100%);
+      background: linear-gradient(0deg, rgba(17,14,12,0.96) 0%, rgba(17,14,12,0.7) 35%, rgba(17,14,12,0.1) 65%, transparent 100%);
       display: flex; flex-direction: column; justify-content: flex-end;
-      padding: 2rem;
+      padding: 1.5rem 1.5rem 1.5rem;
       opacity: 1;
       transition: opacity 0.3s;
     }
@@ -403,9 +403,16 @@
       .hero-content { padding: 0 1.5rem 4rem; }
       .scroll-hint { right: 1.5rem; }
       .origin-section { grid-template-columns: 1fr; gap: 3rem; padding: 5rem 1.5rem; }
-      /* New portrait+copy grid */
-      div[style*="grid-template-columns: 1.1fr 1fr"] { grid-template-columns: 1fr !important; padding: 0 1.5rem 4rem !important; gap: 3rem !important; }
-      div[style*="grid-template-columns: 1fr 42%"] { grid-template-columns: 1fr !important; padding: 4rem 1.5rem 2rem !important; gap: 3rem !important; }
+      /* Origin: text + Amanda photo grid */
+      div[style*="grid-template-columns: 1fr 36%"] { grid-template-columns: 1fr !important; padding: 0.5rem 1.5rem 0 !important; gap: 2rem !important; }
+      /* Work: photo + text grid wrapper */
+      div[style*="padding: 4rem 4rem 4rem"] { padding: 3rem 1.5rem 2rem !important; }
+      div[style*="grid-template-columns: 1.1fr 1fr"] { grid-template-columns: 1fr !important; gap: 2rem !important; }
+      /* Reverse order on mobile: text first, photo second */
+      div[style*="grid-template-columns: 1.1fr 1fr"] .reveal:first-child { order: 2; padding-top: 0 !important; }
+      div[style*="grid-template-columns: 1.1fr 1fr"] .reveal:last-child { order: 1; padding-top: 0 !important; }
+      /* Full-width copy below photo */
+      div[style*="margin-top: 1.4em"] { padding: 0 !important; }
       .at-work { grid-template-columns: 1fr; max-height: none; }
       .at-work-photo { height: 340px; }
       .work-section { padding: 5rem 1.5rem; }
@@ -414,9 +421,17 @@
       .chopper-photo-overlay { padding: 0 1.5rem 2.5rem; }
       .chopper-inner { padding: 3rem 1.5rem 5rem; }
       .chopper-body { grid-template-columns: 1fr; gap: 3rem; }
-      .family-section { padding: 5rem 1.5rem; }
+      .family-section { padding: 3rem 1.5rem; }
       .family-photo-grid { grid-template-columns: 1fr; }
-      .family-photo-img { height: 320px; }
+      .family-photo-img { height: 420px; }
+      .family-photo-card .family-photo-overlay {
+        position: relative;
+        background: none;
+        padding: 1rem 0 2rem;
+        opacity: 1;
+      }
+      .family-photo-card .family-photo-name { color: var(--bone); }
+      .family-photo-card .family-photo-desc { color: var(--bone); }
       .email-section { grid-template-columns: 1fr; gap: 3rem; padding: 4rem 1.5rem; }
       .guest-quote-section { padding: 4rem 1.5rem; }
       .close-section { padding: 5rem 1.5rem; }
@@ -552,23 +567,23 @@
     </div>
 
     <!-- Portrait + self-taught copy side by side -->
-    <div style="display: grid; grid-template-columns: 1.1fr 1fr; max-width: 1280px; margin: 0 auto; padding: 4rem 4rem 2rem; gap: 4rem; align-items: start;">
-      <div class="reveal" style="padding-top: 5.5rem;">
-        <div class="origin-photo-wrap">
-          <img src="IMG_5098.jpeg" alt="Nathaniel Franklin — Prairie Punk Gallery" class="origin-photo" />
+    <div style="max-width: 1280px; margin: 0 auto; padding: 4rem 4rem 4rem;">
+      <div style="display: grid; grid-template-columns: 1.1fr 1fr; gap: 4rem; align-items: start;">
+        <div class="reveal" style="padding-top: 5.5rem;">
+          <div class="origin-photo-wrap">
+            <img src="IMG_5098.jpeg" alt="Nathaniel Franklin — Prairie Punk Gallery" class="origin-photo" />
+          </div>
+        </div>
+        <div class="reveal reveal-delay-2" style="padding-top: 6rem;">
+          <p class="section-label">The Work</p>
+          <h2 style="font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 300; line-height: 1.15; color: var(--bone); margin-bottom: 2rem;">I Said Yes Before<br>I Was Ready.</h2>
+          <div class="body-text">
+            <p>I'm self-taught in many mediums and techniques—welding, fabrication, painting, design, construction. But if I'm honest, the things that matter most were shown to me. I had strong examples—people who put family first and understood what it meant to build something worth passing down.</p>
+            <p>I learned the rest by doing—by saying yes to things I had no business saying yes to, and figuring them out along the way.</p>
+          </div>
         </div>
       </div>
-      <div class="reveal reveal-delay-2" style="padding-top: 2rem;">
-        <p class="section-label">The Work</p>
-        <h2 style="font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 300; line-height: 1.15; color: var(--bone); margin-bottom: 2rem;">I Said Yes Before<br>I Was Ready.</h2>
-        <div class="body-text">
-          <p>I'm self-taught in many mediums and techniques—welding, fabrication, painting, design, construction. But if I'm honest, the things that matter most were shown to me. I had strong examples—people who put family first and understood what it meant to build something worth passing down.</p>
-          <p>I learned the rest by doing—by saying yes to things I had no business saying yes to, and figuring them out along the way.</p>
-        </div>
-      </div>
-    </div>
-    <div style="max-width: 1280px; margin: 0 auto; padding: 0 4rem 4rem;">
-      <div class="body-text">
+      <div class="body-text" style="margin-top: 1.4em;">
         <p>That same mindset shapes how I work with materials. I don't reach for something new if I can find something that's already been through life. Reclaimed steel. Salvaged wood. Prairie relics. Materials that have already lived a life.</p>
         <p style="font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 300; font-style: italic; color: var(--bone); line-height: 1.8;">When you live it—when you pay attention, and when you're willing—those things start to shape you too.</p>
       </div>
@@ -594,24 +609,20 @@
           <img src="IMG_7445.jpeg" alt="Miss Amanda" class="family-photo-img" style="object-position: center top;" />
           <div class="family-photo-overlay">
             <p class="family-photo-name">Miss Amanda</p>
-            <p class="family-photo-role">Partner · Two ranching lineages</p>
-            <p class="family-photo-desc">Amanda's family has been within a couple of counties since homestead days. She is the ranching lineage in this soil — and the reason we do it the right way.</p>
+            <p class="family-photo-desc">Amanda's family has been in this part of New Mexico since homestead days—on both sides. This life isn't new to her. It's something she chose to return to—and something we've built around together.</p>
           </div>
         </div>
         <div class="family-photo-card reveal reveal-delay-1">
           <img src="IMG_8629.JPG" alt="Katie — The Boozy Botanist" class="family-photo-img" />
           <div class="family-photo-overlay">
             <p class="family-photo-name">Katie</p>
-            <p class="family-photo-role">The Boozy Botanist</p>
             <p class="family-photo-desc">Katie built The Boozy Botanist from the ground up. Her botanical products appear throughout the guest experience — the kind of thing you find on a tray and take home.</p>
           </div>
         </div>
         <div class="family-photo-card reveal reveal-delay-2">
           <img src="IMG_2029.JPG" alt="Calder, Cash, and Chance" class="family-photo-img" style="object-position: center top;" />
           <div class="family-photo-overlay">
-            <p class="family-photo-name">Calder, Cash &amp; Chance</p>
-            <p class="family-photo-role">Photographer · Cowboy · Next generation</p>
-            <p class="family-photo-desc">Calder grew up here — it's in his blood. He has an amazing eye and found his art through the lens. Cash is the real thing — a working cowboy who came up in this landscape. Chance is 12 and already has the land in his blood.</p>
+            <p class="family-photo-desc">Calder grew up here—it shows in his eye and the way he sees through a lens. Cash is the real thing—a working cowboy, shaped by this landscape. Chance is twelve and already coming up the same way.</p>
           </div>
         </div>
       </div>
@@ -676,7 +687,7 @@
     <div class="close-inner reveal">
       <p class="close-label">What comes next</p>
       <h2 class="close-headline">The art is for sale.<br>The <em>stays</em> are open.</h2>
-      <p class="close-body">Buy a piece of the work, or sleep inside it. The properties are full of original art — any of it can come home with you. Or stay out on the ranch under Capulin's dark skies and let the place do what it does.</p>
+      <p class="close-body">Take a piece of the work with you—or stay inside it. The properties are filled with original art, all tied to this place. Or step out onto the ranch under Capulin's dark skies and experience it for yourself.</p>
       <div class="cta-pair">
         <a href="art.html" class="btn-primary">See the Art</a>
         <a href="index.html" class="btn-ghost">Book a Stay</a>
