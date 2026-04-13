@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <script>
+    const p = new URLSearchParams(window.location.search).get('piece');
+    window.location.replace('../../inquire.html' + (p ? '?piece=' + encodeURIComponent(p) : ''));
+  </script>
+</head>
+<body></body>
+</html>
