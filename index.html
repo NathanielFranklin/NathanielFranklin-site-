@@ -73,9 +73,12 @@
 
     .panel-body {
       position: absolute;
-      bottom: 20%; left: 22.5%; right: 22.5%;
-      padding: 2.5rem 2rem 4.5rem;
+      bottom: 15%;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 0;
       z-index: 2;
+      white-space: nowrap;
     }
     .panel-body-bottom {
       display: flex;
@@ -102,6 +105,22 @@
       transition: color .3s ease;
     }
     .panel:hover .panel-title { color: var(--rust-pale); }
+    .panel-btn {
+      display: inline-block;
+      margin-top: 0;
+      padding: 1rem 2.5rem;
+      background: var(--rust);
+      color: var(--bone);
+      font-family: 'Source Serif 4', serif;
+      font-size: 1rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      border: none;
+      transition: background 0.25s;
+      text-shadow: none;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.5);
+    }
+    .panel:hover .panel-btn { background: var(--rust-lt); }
     .panel-sub {
       font-family: 'Cormorant Garamond', serif;
       font-style: italic;
@@ -246,7 +265,7 @@
     <img src="choppergallery.jpg" alt="The Art — Prairie Punk Gallery" class="panel-img" style="object-fit: cover; object-position: center center; left: 0; width: 100%;" />
     <div class="panel-overlay"></div>
     <div class="panel-body">
-      <h2 class="panel-title">Explore the Art</h2>
+      <span class="panel-btn">Explore the Art</span>
     </div>
   </a>
 
@@ -254,7 +273,7 @@
     <img src="carriagefrost.jpg" alt="The Stays — Raton, New Mexico" class="panel-img" />
     <div class="panel-overlay"></div>
     <div class="panel-body">
-      <h2 class="panel-title">Book a Stay</h2>
+      <span class="panel-btn">Book a Stay</span>
     </div>
   </a>
 
@@ -262,7 +281,7 @@
     <img src="CaldCashBrand.jpeg" alt="The Story — Life on the Ranch" class="panel-img" style="object-position: center 30%;" />
     <div class="panel-overlay"></div>
     <div class="panel-body">
-      <h2 class="panel-title">Read the Story</h2>
+      <span class="panel-btn">Read the Story</span>
     </div>
   </a>
 
