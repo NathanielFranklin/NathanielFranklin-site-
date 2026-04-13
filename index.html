@@ -79,6 +79,7 @@
       padding: 0;
       z-index: 2;
       white-space: nowrap;
+      text-align: center;
     }
     .panel-body-bottom {
       display: flex;
@@ -170,10 +171,25 @@
     @media (max-width: 640px) {
       nav { padding: .75rem 1.25rem; background: rgba(17,14,12,.97); }
       .nav-links { display: none; }
-      .panel:first-child { margin-top: 150px; }
-      .panel-body { left: 0; right: 0; padding: 1.25rem 1.5rem 3rem; bottom: 15%; }
+      .nav-mono { font-size: 2rem; padding: 0.22rem 0.55rem 0.15rem; }
+      .nav-sig { height: 48px; }
+      .nav-tagline { font-size: 0.7rem; letter-spacing: 0.08em; }
+      .nav-divider { height: 28px; }
+      .panel:first-child { margin-top: 80px; }
+      .panel-body {
+        left: 1.5rem;
+        right: 1.5rem;
+        transform: none;
+        padding: 0;
+        bottom: 12%;
+        white-space: normal;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
       .panel-title { font-size: clamp(1.8rem, 8vw, 2.8rem); }
       .panel { height: 55vh; }
+      .panel-btn { padding: 1rem 2.5rem; font-size: .95rem; display: inline-block; text-align: center; }
     }
     /* EMAIL CAPTURE */
     .email-capture {
@@ -239,7 +255,7 @@
 
 
     .nav-sig-wrap { display: flex; flex-direction: column; gap: 0.15rem; }
-    .nav-tagline { font-family: 'Cormorant Garamond', serif; font-size: 0.825rem; font-weight: 300; font-style: italic; letter-spacing: 0.12em; color: #F2EDE4; white-space: nowrap; padding-left: 1px; }
+    .nav-tagline { font-family: 'Cormorant Garamond', serif; font-size: 0.825rem; font-weight: 300; font-style: italic; letter-spacing: 0.12em; color: #F2EDE4; padding-left: 1px; }
   </style>
 </head>
 <body>
@@ -298,14 +314,12 @@
   </section>
 
   <footer>
-    <p class="footer-sig">© 2026 Nathaniel Franklin · Raton, New Mexico</p>
+    <p class="footer-sig">© 2026 Nathaniel Franklin · Northeastern New Mexico</p>
     <ul class="footer-links">
       <li><a href="art.html">The Art</a></li>
-      <li><a href="gallery-house.html">Gallery House</a></li>
-      <li><a href="carriage-house.html">Carriage House</a></li>
-      <li><a href="casita.html">Casita</a></li>
-      <li><a href="bunkhouse.html">Bunkhouse</a></li>
+      <li><a href="stays.html">The Stays</a></li>
       <li><a href="story.html">The Story</a></li>
+      <li><a href="inquire.html">Contact</a></li>
       <li><a href="https://www.youtube.com/@prairiepunk" target="_blank">@prairiepunk</a></li>
     </ul>
   </footer>
