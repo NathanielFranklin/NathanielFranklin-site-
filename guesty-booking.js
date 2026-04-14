@@ -197,7 +197,7 @@ export function initBookingWidget(propertySlug) {
 
 // ─── NATIVE MODAL ───────────────────────────────────────────────────────────
 
-function openNativeBookingModal(propertySlug) {
+export function openNativeBookingModal(propertySlug) {
   // Remove any existing modal
   document.getElementById('nf-booking-modal')?.remove();
 
