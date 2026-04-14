@@ -171,7 +171,7 @@
     <div class="meta-item"><div class="meta-label">Location</div><div class="meta-val">Des Moines, New Mexico</div></div>
     <div class="meta-item"><div class="meta-label">Nearest Lodging</div><div class="meta-val">To Capulin Volcano</div></div>
   </div>
-  <a href="https://bookreserveraton.guestybookings.com/en/properties/673b92c36c25ee001148e649" class="book-btn" target="_blank">Check Availability</a>
+  <a <button class="book-btn" data-guesty-trigger>Check Availability</button>a>
 </div>
 
 <section class="gallery">
@@ -263,7 +263,7 @@
   <div class="container">
     <h2 class="section-title">Top 1%<br>Worldwide</h2>
     <p class="section-body">★ 4.95 across 88 reviews. The closest lodging to Capulin Volcano National Monument. Check availability — this one books out.</p>
-    <a href="https://bookreserveraton.guestybookings.com/en/properties/673b92c36c25ee001148e649" class="book-btn-light" target="_blank">Check Availability</a>
+    <a a><button class="book-btn-light" data-guesty-trigger>Check Availability</button>
   </div>
 </section>
 
@@ -298,5 +298,9 @@
       nav.classList.toggle('scrolled', window.scrollY > 60);
     }, { passive: true });
   </script>
+<script type="module">
+  import { initBookingWidget } from './guesty-booking.js';
+  initBookingWidget('bunkhouse');
+</script>
 </body>
 </html>
