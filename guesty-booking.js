@@ -31,6 +31,13 @@ const PROPERTIES = {
   'bunkhouse':      '673b92c36c25ee001148e649',
 };
 
+const PROPERTY_NAMES = {
+  'gallery-house':  'Gallery House',
+  'carriage-house': 'Carriage House',
+  'casita':         'The Casita',
+  'bunkhouse':      'Capulin Volcano View',
+};
+
 // ─── TOKEN MANAGEMENT ──────────────────────────────────────────────────────
 // BE-API uses OAuth2 client_credentials flow.
 // Token is cached in memory for the session (expires in ~1hr).
@@ -217,6 +224,10 @@ export function openNativeBookingModal(propertySlug) {
 
   // Initialize date picker step
   initDateStep(modal, propertySlug);
+
+  // Set property name in header
+  const nameEl = modal.querySelector('#nf-property-name');
+  if (nameEl) nameEl.textContent = PROPERTY_NAMES[propertySlug] || 'Check Availability';
 }
 
 function closeNativeModal() {
@@ -238,7 +249,7 @@ function buildModalHTML() {
   display: flex; align-items: center; justify-content: center;
 }
 #nf-booking-inner {
-  position: relative; width: 90vw; max-width: 540px;
+  position: relative; width: 90vw; max-width: 720px;
   background: #1C1714; border: 1px solid rgba(212,202,184,.12);
   padding: 2.5rem; max-height: 92vh; overflow-y: auto;
 }
@@ -325,7 +336,7 @@ function buildModalHTML() {
   <!-- STEP 1: DATES -->
   <div id="nf-step-dates">
     <p class="nf-modal-eyebrow">Reserve Your Stay</p>
-    <p class="nf-modal-title">Check Availability</p>
+    <p class="nf-modal-title" id="nf-property-name">Check Availability</p>
 
     <div class="nf-row">
       <div class="nf-field">
@@ -428,13 +439,19 @@ function initDateStep(modal, propertySlug) {
   modal.querySelector('#nf-checkin').min = today;
   modal.querySelector('#nf-checkout').min = today;
 
-  // Auto-advance checkout when checkin set
+  // Auto-advance checkout when checkin set, focus checkout so checkin calendar dismisses
   modal.querySelector('#nf-checkin').addEventListener('change', e => {
     const co = modal.querySelector('#nf-checkout');
     if (!co.value || co.value <= e.target.value) {
       co.value = toDateStr(addDays(new Date(e.target.value + 'T00:00:00'), 1));
     }
     co.min = toDateStr(addDays(new Date(e.target.value + 'T00:00:00'), 1));
+    setTimeout(() => co.focus(), 50);
+  });
+
+  // Dismiss checkout calendar after selection
+  modal.querySelector('#nf-checkout').addEventListener('change', () => {
+    setTimeout(() => modal.querySelector('#nf-checkout').blur(), 50);
   });
 
   modal.querySelector('#nf-btn-quote').addEventListener('click', () =>
