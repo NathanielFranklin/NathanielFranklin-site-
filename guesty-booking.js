@@ -20,7 +20,7 @@ const GUESTY_CONFIG = {
   clientId:     '0oau392vsd1mKsqef5d7',
   clientSecret: '7AiAOB_zryjI19BEHD69dzdY8FLizsBDnKPcyOTZM-VPJDM04xBuw8br8w6TZ5lO',
   apiBase:      'https://booking.guesty.com/api',   // BE-API base
-  tokenUrl:     'https://api.guesty.com/oauth2/token',
+  tokenUrl:     'https://booking.guesty.com/oauth2/token',
 };
 
 // Property map — IDs confirmed correct
@@ -41,17 +41,20 @@ let _tokenExpiry = 0;
 async function getToken() {
   if (_token && Date.now() < _tokenExpiry) return _token;
 
-  const res = await fetch(GUESTY_CONFIG.tokenUrl, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      grant_type:    'client_credentials',
-      client_id:     GUESTY_CONFIG.clientId,
-      client_secret: GUESTY_CONFIG.clientSecret,
-      scope:         'be-api',
-    }),
-  });
+ const params = new URLSearchParams();
+params.append('grant_type', 'client_credentials');
+params.append('client_id', GUESTY_CONFIG.clientId);
+params.append('client_secret', GUESTY_CONFIG.clientSecret);
+params.append('scope', 'booking_engine:api');
 
+const res = await fetch('https://booking.guesty.com/oauth2/token', {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/x-www-form-urlencoded',
+    'accept': 'application/json',
+  },
+  body: params,
+});
   if (!res.ok) throw new Error('Guesty auth failed — check credentials');
   const data = await res.json();
   _token = data.access_token;
