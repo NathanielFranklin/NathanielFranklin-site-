@@ -17,8 +17,8 @@
 // ─── CONFIG ────────────────────────────────────────────────────────────────
 
 const GUESTY_CONFIG = {
-  clientId:     '0oau392vsd1mKsqef5d7',
-  clientSecret: '7AiAOB_zryjI19BEHD69dzdY8FLizsBDnKPcyOTZM-VPJDM04xBuw8br8w6TZ5lO',
+  clientId:     '0oau3a6w64EPZYRJ35d7',
+  clientSecret: 'Pt3mLrLZVOTZo6SGDhVMiA719DsCD4Vh16MI5DM-oJ6RNn9rHdHhvJ993H_ibd03',
   apiBase:      'https://booking.guesty.com/api',   // BE-API base
   tokenUrl:     'https://booking.guesty.com/oauth2/token',
 };
