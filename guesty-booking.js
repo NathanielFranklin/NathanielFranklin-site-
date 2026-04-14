@@ -20,7 +20,7 @@ const GUESTY_CONFIG = {
   clientId:     '0oau392vsd1mKsqef5d7',
   clientSecret: '7AiAOB_zryjI19BEHD69dzdY8FLizsBDnKPcyOTZM-VPJDM04xBuw8br8w6TZ5lO',
   apiBase:      'https://booking.guesty.com/api',   // BE-API base
-  tokenUrl:     'https://auth.guesty.com/oauth/token',
+  tokenUrl:     'tokenUrl: 'https://api.guesty.com/oauth2/token',',
 };
 
 // Property map — IDs confirmed correct
