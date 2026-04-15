@@ -59,6 +59,9 @@ const res = await fetch('https://booking.guesty.com/oauth2/token', {
   headers: {
     'Content-Type': 'application/x-www-form-urlencoded',
     'accept': 'application/json',
+    'cache-control': 'no-cache,no-cache',
+    'client_id': GUESTY_CONFIG.clientId,
+    'client_secret': GUESTY_CONFIG.clientSecret,
   },
   body: params,
 });
