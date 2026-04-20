@@ -439,7 +439,7 @@ function buildModalHTML() {
       <input class="nf-input" type="email" id="nf-email" placeholder="you@example.com" />
     </div>
     <div class="nf-field">
-      <label class="nf-label" for="nf-phone">Phone (optional)</label>
+      <label class="nf-label" for="nf-phone">Phone </label>
       <input class="nf-input" type="tel" id="nf-phone" placeholder="+1 (505) 000-0000" />
     </div>
 
