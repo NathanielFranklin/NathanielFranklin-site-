@@ -48,7 +48,7 @@ async function getToken() {
   return _token;
 }
 
-export async function handler(event) {
+exports.handler = async function(event) {
   // CORS headers so the browser can call this function
   const cors = {
     'Access-Control-Allow-Origin':  '*',
