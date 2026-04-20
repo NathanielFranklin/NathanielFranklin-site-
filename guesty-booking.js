@@ -535,9 +535,7 @@ function initDateStep(modal, propertySlug) {
 
   getAvailability(propertySlug, 5).then(days => {
     days.forEach(d => { modal._calendarDays[d.date] = d; });
-    const mns = days.filter(d => d.minNights > 1).map(d => d.minNights);
-    if (mns.length) modal._minNights = Math.min(...mns);
-    console.log('minNights set to:', modal._minNights, '| Apr 24 data:', modal._calendarDays['2026-04-24']);
+    // minNights is read per check-in date in handleDayClick
     renderCalendar(modal);
   }).catch(() => {
     renderCalendar(modal);
@@ -629,6 +627,9 @@ function handleDayClick(modal, dateStr) {
     modal._checkIn   = dateStr;
     modal._checkOut  = null;
     modal._selecting = 'out';
+    // Set minNights from the selected check-in date specifically
+    const ciDay = modal._calendarDays[dateStr];
+    modal._minNights = (ciDay && ciDay.minNights > 0) ? ciDay.minNights : 1;
     updateDateDisplay(modal);
     renderCalendar(modal);
     return;
