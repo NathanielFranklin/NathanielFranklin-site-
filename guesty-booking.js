@@ -895,7 +895,7 @@ function formatCurrency(amount, currency = 'USD') {
     currency,
     minimumFractionDigits: 0,
     maximumFractionDigits: 0,
-  }).format(amount / 100); // Guesty returns amounts in cents
+  }).format(amount); // Guesty BE-API returns amounts in dollars
 }
 
 function formatDate(str) {
