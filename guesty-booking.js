@@ -594,7 +594,7 @@ function renderCalendar(modal) {
   const label = modal._selecting === 'in' ? 'Select check-in date' : 'Select check-out date';
 
   container.innerHTML =
-    '<p style="font-family:&quot;Source Serif 4&quot;,serif;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:#7A6E62;margin-bottom:.75rem;">' + label + '</p>' +
+    '<p style="font-family:"Source Serif 4",serif;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:#7A6E62;margin-bottom:.75rem;">' + label + '</p>' +
     '<div class="nf-cal-header">' +
       '<button class="nf-cal-nav" id="nf-cal-prev"' + (canPrev ? '' : ' disabled style="opacity:.3;cursor:not-allowed;"') + '>‹</button>' +
       '<span class="nf-cal-month">' + monthNames[month] + ' ' + year + '</span>' +
@@ -745,13 +745,13 @@ async function handleQuoteStep(modal, propertySlug) {
     let msg = 'Unable to get a quote right now. Please try again or <a href="https://bookreserveraton.guestybookings.com" target="_blank" style="color:#C4724A;">check availability on Airbnb</a>.';
 
     if (err.message.includes('LISTING_IS_NOT_AVAILABLE') || err.message.includes('not applicable')) {
-      msg = 'Those dates aren't available due to booking restrictions. Try different dates or a longer stay.';
+      msg = "Those dates aren't available due to booking restrictions. Try different dates or a longer stay.";
     } else if (err.message.includes('minNights') || err.message.includes('minimum')) {
       msg = `A minimum stay applies for those dates. Please try a longer stay.`;
     } else if (err.message.includes('advanceNotice') || err.message.includes('advance')) {
       msg = 'Those dates require more advance notice. Please book further out.';
     } else if (err.message.includes('unavailable') || err.message.includes('blocked')) {
-      msg = 'Those dates aren't available. Please choose different dates.';
+      msg = "Those dates aren't available. Please choose different dates.";
     }
 
     setError(errEl, msg);
