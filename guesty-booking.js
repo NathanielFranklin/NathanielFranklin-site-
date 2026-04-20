@@ -594,7 +594,7 @@ function renderCalendar(modal) {
   const label = modal._selecting === 'in' ? 'Select check-in date' : 'Select check-out date';
 
   container.innerHTML =
-    '<p style="font-family:'Source Serif 4',serif;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:#7A6E62;margin-bottom:.75rem;">' + label + '</p>' +
+    '<p style="font-family:&quot;Source Serif 4&quot;,serif;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:#7A6E62;margin-bottom:.75rem;">' + label + '</p>' +
     '<div class="nf-cal-header">' +
       '<button class="nf-cal-nav" id="nf-cal-prev"' + (canPrev ? '' : ' disabled style="opacity:.3;cursor:not-allowed;"') + '>‹</button>' +
       '<span class="nf-cal-month">' + monthNames[month] + ' ' + year + '</span>' +
