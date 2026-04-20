@@ -60,7 +60,9 @@ async function apiPost(path, body) {
   });
   if (!res.ok) {
     const err = await res.json().catch(() => ({}));
-    throw new Error(err.message || `API error ${res.status}`);
+    const code = err.error?.code || err.code || '';
+    const msg  = err.error?.message || err.message || 'API error ' + res.status;
+    throw new Error(code + ' ' + msg);
   }
   return res.json();
 }
