@@ -85,17 +85,20 @@ export async function getAvailability(propertySlug, monthsAhead = 4) {
 // Fetches a full price quote for given dates + guest count.
 // Returns: { nightlyRate, nights, fees, taxes, total, currency }
 
-export async function getQuote(propertySlug, checkIn, checkOut, guests = 2) {
+export async function getQuote(propertySlug, checkIn, checkOut, guests = 2, coupon = null) {
   const propertyId = PROPERTIES[propertySlug];
   if (!propertyId) throw new Error(`Unknown property: ${propertySlug}`);
 
-  // Guesty BE-API: POST /reservations/quotes
-  const data = await apiPost('/reservations/quotes', {
+  const body = {
     listingId:            propertyId,
     checkInDateLocalized:  checkIn,
     checkOutDateLocalized: checkOut,
     guestsCount:           guests,
-  });
+  };
+  if (coupon) body.coupons = coupon;
+
+  // Guesty BE-API: POST /reservations/quotes
+  const data = await apiPost('/reservations/quotes', body);
 
   // Extract pricing from the first rate plan returned
   // Structure: data.rates.ratePlans[0].ratePlan.money
@@ -252,6 +255,81 @@ function buildModalHTML() {
 .nf-input::placeholder { color: rgba(242,237,228,.3); }
 .nf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
 .nf-field { margin-bottom: 1.25rem; }
+/* ── Custom Calendar ── */
+.nf-cal-wrap { margin-bottom: 1.25rem; }
+.nf-cal-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 1rem;
+}
+.nf-cal-nav {
+  background: none; border: 1px solid rgba(212,202,184,.2); color: #A89880;
+  width: 2rem; height: 2rem; cursor: pointer; font-size: 1rem;
+  display: flex; align-items: center; justify-content: center;
+  transition: all .2s;
+}
+.nf-cal-nav:hover { border-color: #8B3A1A; color: #F2EDE4; }
+.nf-cal-month {
+  font-family: 'Cormorant Garamond', serif; font-size: 1rem;
+  color: #F2EDE4; font-weight: 400; letter-spacing: .05em;
+}
+.nf-cal-grid { width: 100%; border-collapse: collapse; }
+.nf-cal-grid th {
+  font-family: 'Source Serif 4', serif; font-size: .62rem;
+  letter-spacing: .18em; text-transform: uppercase; color: #7A6E62;
+  padding: .3rem 0; text-align: center;
+}
+.nf-cal-grid td { padding: 2px; text-align: center; }
+.nf-cal-day {
+  width: 100%; aspect-ratio: 1; border: none; background: none;
+  color: #F2EDE4; font-family: 'Source Serif 4', serif; font-size: .82rem;
+  cursor: pointer; border-radius: 0; transition: background .15s;
+  position: relative;
+}
+.nf-cal-day:hover:not(:disabled) { background: rgba(139,58,26,.3); }
+.nf-cal-day.nf-cal-unavailable {
+  color: rgba(242,237,228,.2); cursor: not-allowed;
+  text-decoration: line-through;
+}
+.nf-cal-day.nf-cal-past { color: rgba(242,237,228,.15); cursor: not-allowed; }
+.nf-cal-day.nf-cal-selected {
+  background: #8B3A1A; color: #F2EDE4;
+}
+.nf-cal-day.nf-cal-in-range {
+  background: rgba(139,58,26,.25); color: #F2EDE4;
+}
+.nf-cal-day.nf-cal-checkin { background: #8B3A1A; color: #F2EDE4; border-radius: 2px 0 0 2px; }
+.nf-cal-day.nf-cal-checkout { background: #8B3A1A; color: #F2EDE4; border-radius: 0 2px 2px 0; }
+.nf-cal-day.nf-cal-today { outline: 1px solid rgba(212,202,184,.3); }
+.nf-cal-loading {
+  text-align: center; padding: 2rem 0;
+  font-family: 'Cormorant Garamond', serif; font-style: italic; color: #7A6E62;
+}
+.nf-date-display {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;
+}
+.nf-date-box {
+  border: 1px solid rgba(212,202,184,.2); padding: .6rem .85rem;
+  cursor: pointer; transition: border .2s;
+}
+.nf-date-box.nf-date-active { border-color: #8B3A1A; }
+.nf-date-box-label {
+  font-family: 'Source Serif 4', serif; font-size: .62rem;
+  letter-spacing: .18em; text-transform: uppercase; color: #7A6E62;
+  display: block; margin-bottom: .2rem;
+}
+.nf-date-box-value {
+  font-family: 'Cormorant Garamond', serif; font-size: 1rem;
+  color: #F2EDE4;
+}
+.nf-date-box-value.nf-placeholder { color: rgba(242,237,228,.3); font-style: italic; }
+.nf-cal-legend {
+  display: flex; gap: 1rem; margin-bottom: .75rem;
+  font-family: 'Source Serif 4', serif; font-size: .68rem; color: #7A6E62;
+}
+.nf-cal-legend span { display: flex; align-items: center; gap: .35rem; }
+.nf-cal-legend-dot {
+  width: 10px; height: 10px; border-radius: 1px; display: inline-block;
+}
 .nf-btn {
   display: block; width: 100%; padding: .9rem;
   background: #8B3A1A; color: #F2EDE4;
@@ -302,14 +380,27 @@ function buildModalHTML() {
     <p class="nf-modal-eyebrow">Reserve Your Stay</p>
     <p class="nf-modal-title" id="nf-property-name">Check Availability</p>
 
-    <div class="nf-row">
-      <div class="nf-field">
-        <label class="nf-label" for="nf-checkin">Check In</label>
-        <input class="nf-input" type="date" id="nf-checkin" />
+    <!-- Selected date display -->
+    <div class="nf-date-display">
+      <div class="nf-date-box nf-date-active" id="nf-box-checkin">
+        <span class="nf-date-box-label">Check In</span>
+        <span class="nf-date-box-value nf-placeholder" id="nf-display-checkin">Select date</span>
       </div>
-      <div class="nf-field">
-        <label class="nf-label" for="nf-checkout">Check Out</label>
-        <input class="nf-input" type="date" id="nf-checkout" />
+      <div class="nf-date-box" id="nf-box-checkout">
+        <span class="nf-date-box-label">Check Out</span>
+        <span class="nf-date-box-value nf-placeholder" id="nf-display-checkout">Select date</span>
+      </div>
+    </div>
+
+    <!-- Calendar -->
+    <div class="nf-cal-wrap">
+      <div class="nf-cal-legend">
+        <span><span class="nf-cal-legend-dot" style="background:#8B3A1A;"></span>Selected</span>
+        <span><span class="nf-cal-legend-dot" style="background:rgba(139,58,26,.25);"></span>Your stay</span>
+        <span><span class="nf-cal-legend-dot" style="background:rgba(212,202,184,.1); text-decoration:line-through; font-size:9px; color:rgba(242,237,228,.3);">—</span>Unavailable</span>
+      </div>
+      <div id="nf-cal-container">
+        <div class="nf-cal-loading">Loading availability…</div>
       </div>
     </div>
 
@@ -319,7 +410,7 @@ function buildModalHTML() {
     </div>
 
     <div id="nf-dates-error"></div>
-    <button class="nf-btn" id="nf-btn-quote">Get Quote →</button>
+    <button class="nf-btn" id="nf-btn-quote" disabled>Select dates to continue →</button>
   </div>
 
   <!-- LOADING -->
@@ -350,6 +441,11 @@ function buildModalHTML() {
     <div class="nf-field">
       <label class="nf-label" for="nf-phone">Phone (optional)</label>
       <input class="nf-input" type="tel" id="nf-phone" placeholder="+1 (505) 000-0000" />
+    </div>
+
+    <div class="nf-field">
+      <label class="nf-label" for="nf-coupon">Promo Code (optional)</label>
+      <input class="nf-input" type="text" id="nf-coupon" placeholder="Enter code" style="text-transform:uppercase;" />
     </div>
 
     <!-- Stripe card element mounts here -->
@@ -397,35 +493,208 @@ function setError(el, msg) {
   el.innerHTML = msg ? `<div class="nf-error">${msg}</div>` : '';
 }
 
-// Enforce today as minimum date
+// ─── CUSTOM CALENDAR ────────────────────────────────────────────────────────
+
 function initDateStep(modal, propertySlug) {
-  const today = toDateStr(new Date());
-  modal.querySelector('#nf-checkin').min = today;
-  modal.querySelector('#nf-checkout').min = today;
+  modal._checkIn      = null;
+  modal._checkOut     = null;
+  modal._calendarDays = {};
+  modal._minNights    = 2;
+  modal._selecting    = 'in';
+  modal._viewYear     = new Date().getFullYear();
+  modal._viewMonth    = new Date().getMonth();
 
-  // Auto-advance checkout when checkin set, focus checkout so checkin calendar dismisses
-  modal.querySelector('#nf-checkin').addEventListener('change', e => {
-    const co = modal.querySelector('#nf-checkout');
-    if (!co.value || co.value <= e.target.value) {
-      co.value = toDateStr(addDays(new Date(e.target.value + 'T00:00:00'), 1));
-    }
-    co.min = toDateStr(addDays(new Date(e.target.value + 'T00:00:00'), 1));
-    setTimeout(() => co.focus(), 50);
-  });
-
-  // Dismiss checkout calendar after selection
-  modal.querySelector('#nf-checkout').addEventListener('change', () => {
-    setTimeout(() => modal.querySelector('#nf-checkout').blur(), 50);
-  });
+  const errEl = modal.querySelector('#nf-dates-error');
 
   modal.querySelector('#nf-btn-quote').addEventListener('click', () =>
     handleQuoteStep(modal, propertySlug)
   );
+
+  modal.querySelector('#nf-box-checkin').addEventListener('click', () => {
+    modal._selecting = 'in';
+    modal._checkIn   = null;
+    modal._checkOut  = null;
+    updateDateDisplay(modal);
+    renderCalendar(modal);
+    setError(errEl, '');
+    modal.querySelector('#nf-btn-quote').disabled = true;
+    modal.querySelector('#nf-btn-quote').textContent = 'Select dates to continue →';
+  });
+
+  modal.querySelector('#nf-box-checkout').addEventListener('click', () => {
+    if (modal._checkIn) {
+      modal._selecting = 'out';
+      modal._checkOut  = null;
+      updateDateDisplay(modal);
+      renderCalendar(modal);
+      setError(errEl, '');
+      modal.querySelector('#nf-btn-quote').disabled = true;
+      modal.querySelector('#nf-btn-quote').textContent = 'Select dates to continue →';
+    }
+  });
+
+  getAvailability(propertySlug, 5).then(days => {
+    days.forEach(d => { modal._calendarDays[d.date] = d; });
+    const mns = days.filter(d => d.minNights > 0).map(d => d.minNights);
+    if (mns.length) modal._minNights = Math.min(...mns);
+    renderCalendar(modal);
+  }).catch(() => {
+    renderCalendar(modal);
+  });
+
+  renderCalendar(modal);
 }
 
+function renderCalendar(modal) {
+  const container = modal.querySelector('#nf-cal-container');
+  const year      = modal._viewYear;
+  const month     = modal._viewMonth;
+  const today     = toDateStr(new Date());
+  const monthNames = ['January','February','March','April','May','June',
+                      'July','August','September','October','November','December'];
+
+  const firstDay    = new Date(year, month, 1).getDay();
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+  let cells = '';
+  for (let i = 0; i < firstDay; i++) cells += '<td></td>';
+
+  for (let d = 1; d <= daysInMonth; d++) {
+    const dateStr = year + '-' + String(month+1).padStart(2,'0') + '-' + String(d).padStart(2,'0');
+    const calDay  = modal._calendarDays[dateStr];
+    const isPast  = dateStr < today;
+    const isUnavail = calDay && calDay.status !== 'available';
+    const isCI    = modal._checkIn  === dateStr;
+    const isCO    = modal._checkOut === dateStr;
+    const inRange = modal._checkIn && modal._checkOut &&
+                    dateStr > modal._checkIn && dateStr < modal._checkOut;
+    const isToday = dateStr === today;
+
+    let cls = 'nf-cal-day';
+    if (isPast)      cls += ' nf-cal-past';
+    else if (isUnavail) cls += ' nf-cal-unavailable';
+    if (isCI)        cls += ' nf-cal-checkin';
+    else if (isCO)   cls += ' nf-cal-checkout';
+    else if (inRange) cls += ' nf-cal-in-range';
+    if (isToday)     cls += ' nf-cal-today';
+
+    const dis = (isPast || isUnavail) ? 'disabled' : '';
+    cells += '<td><button class="' + cls + '" data-date="' + dateStr + '" ' + dis + '>' + d + '</button></td>';
+
+    if ((firstDay + d) % 7 === 0 && d < daysInMonth) cells += '</tr><tr>';
+  }
+
+  const now      = new Date();
+  const canPrev  = year > now.getFullYear() || (year === now.getFullYear() && month > now.getMonth());
+  const prevYear  = month === 0 ? year - 1 : year;
+  const prevMonth = month === 0 ? 11 : month - 1;
+  const nextYear  = month === 11 ? year + 1 : year;
+  const nextMonth = month === 11 ? 0 : month + 1;
+
+  const label = modal._selecting === 'in' ? 'Select check-in date' : 'Select check-out date';
+
+  container.innerHTML =
+    '<p style="font-family:'Source Serif 4',serif;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:#7A6E62;margin-bottom:.75rem;">' + label + '</p>' +
+    '<div class="nf-cal-header">' +
+      '<button class="nf-cal-nav" id="nf-cal-prev"' + (canPrev ? '' : ' disabled style="opacity:.3;cursor:not-allowed;"') + '>‹</button>' +
+      '<span class="nf-cal-month">' + monthNames[month] + ' ' + year + '</span>' +
+      '<button class="nf-cal-nav" id="nf-cal-next">›</button>' +
+    '</div>' +
+    '<table class="nf-cal-grid"><thead><tr>' +
+      '<th>Su</th><th>Mo</th><th>Tu</th><th>We</th><th>Th</th><th>Fr</th><th>Sa</th>' +
+    '</tr></thead><tbody><tr>' + cells + '</tr></tbody></table>';
+
+  container.querySelector('#nf-cal-prev').addEventListener('click', () => {
+    modal._viewYear  = prevYear;
+    modal._viewMonth = prevMonth;
+    renderCalendar(modal);
+  });
+  container.querySelector('#nf-cal-next').addEventListener('click', () => {
+    modal._viewYear  = nextYear;
+    modal._viewMonth = nextMonth;
+    renderCalendar(modal);
+  });
+
+  container.querySelectorAll('.nf-cal-day:not([disabled])').forEach(function(btn) {
+    btn.addEventListener('click', function() { handleDayClick(modal, btn.dataset.date); });
+  });
+}
+
+function handleDayClick(modal, dateStr) {
+  const errEl = modal.querySelector('#nf-dates-error');
+  setError(errEl, '');
+
+  if (modal._selecting === 'in') {
+    modal._checkIn   = dateStr;
+    modal._checkOut  = null;
+    modal._selecting = 'out';
+    updateDateDisplay(modal);
+    renderCalendar(modal);
+    return;
+  }
+
+  if (dateStr <= modal._checkIn) {
+    setError(errEl, 'Check-out must be after check-in.');
+    return;
+  }
+
+  const nights = Math.round((new Date(dateStr) - new Date(modal._checkIn)) / 86400000);
+  if (nights < modal._minNights) {
+    setError(errEl, 'Minimum stay is ' + modal._minNights + ' night' + (modal._minNights !== 1 ? 's' : '') + '. Please select a later check-out.');
+    return;
+  }
+
+  // Check for blocked nights in range
+  let cursor = addDays(new Date(modal._checkIn + 'T00:00:00'), 1);
+  while (toDateStr(cursor) < dateStr) {
+    const ds  = toDateStr(cursor);
+    const day = modal._calendarDays[ds];
+    if (day && day.status !== 'available') {
+      setError(errEl, 'Your range includes unavailable nights. Please choose a different check-out.');
+      return;
+    }
+    cursor = addDays(cursor, 1);
+  }
+
+  modal._checkOut  = dateStr;
+  modal._selecting = 'in';
+  updateDateDisplay(modal);
+  renderCalendar(modal);
+
+  modal.querySelector('#nf-btn-quote').disabled = false;
+  modal.querySelector('#nf-btn-quote').textContent = 'Get Quote →';
+}
+
+function updateDateDisplay(modal) {
+  const ciDisplay = modal.querySelector('#nf-display-checkin');
+  const coDisplay = modal.querySelector('#nf-display-checkout');
+  const ciBox     = modal.querySelector('#nf-box-checkin');
+  const coBox     = modal.querySelector('#nf-box-checkout');
+
+  if (modal._checkIn) {
+    ciDisplay.textContent = formatDate(modal._checkIn);
+    ciDisplay.classList.remove('nf-placeholder');
+  } else {
+    ciDisplay.textContent = 'Select date';
+    ciDisplay.classList.add('nf-placeholder');
+  }
+
+  if (modal._checkOut) {
+    coDisplay.textContent = formatDate(modal._checkOut);
+    coDisplay.classList.remove('nf-placeholder');
+  } else {
+    coDisplay.textContent = 'Select date';
+    coDisplay.classList.add('nf-placeholder');
+  }
+
+  ciBox.classList.toggle('nf-date-active', modal._selecting === 'in');
+  coBox.classList.toggle('nf-date-active', modal._selecting === 'out');
+}
+
+
 async function handleQuoteStep(modal, propertySlug) {
-  const checkIn  = modal.querySelector('#nf-checkin').value;
-  const checkOut = modal.querySelector('#nf-checkout').value;
+  const checkIn  = modal._checkIn;
+  const checkOut = modal._checkOut;
   const guests   = parseInt(modal.querySelector('#nf-guests').value, 10);
   const errEl    = modal.querySelector('#nf-dates-error');
 
@@ -439,12 +708,13 @@ async function handleQuoteStep(modal, propertySlug) {
   showLoading(modal, true);
 
   try {
-    const quote = await getQuote(propertySlug, checkIn, checkOut, guests);
+    const coupon = (modal.querySelector('#nf-coupon')?.value || '').trim().toUpperCase() || null;
+    const quote = await getQuote(propertySlug, checkIn, checkOut, guests, coupon);
+    modal._coupon = coupon;
 
     // Store for reservation step
     modal._quote    = quote;
-    modal._checkIn  = checkIn;
-    modal._checkOut = checkOut;
+    // _checkIn and _checkOut already set by calendar
     modal._guests   = guests;
 
     // Build quote display
@@ -471,9 +741,20 @@ async function handleQuoteStep(modal, propertySlug) {
   } catch (err) {
     showLoading(modal, false);
     modal.querySelector('#nf-btn-quote').disabled = false;
-    setError(errEl, err.message.includes('unavailable')
-      ? 'Those dates aren\'t available. Please try different dates.'
-      : 'Unable to get a quote right now. Please try again or check availability on Airbnb.');
+
+    let msg = 'Unable to get a quote right now. Please try again or <a href="https://bookreserveraton.guestybookings.com" target="_blank" style="color:#C4724A;">check availability on Airbnb</a>.';
+
+    if (err.message.includes('LISTING_IS_NOT_AVAILABLE') || err.message.includes('not applicable')) {
+      msg = 'Those dates aren't available due to booking restrictions. Try different dates or a longer stay.';
+    } else if (err.message.includes('minNights') || err.message.includes('minimum')) {
+      msg = `A minimum stay applies for those dates. Please try a longer stay.`;
+    } else if (err.message.includes('advanceNotice') || err.message.includes('advance')) {
+      msg = 'Those dates require more advance notice. Please book further out.';
+    } else if (err.message.includes('unavailable') || err.message.includes('blocked')) {
+      msg = 'Those dates aren't available. Please choose different dates.';
+    }
+
+    setError(errEl, msg);
   }
 }
 
