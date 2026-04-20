@@ -1,44 +1,45 @@
 /**
  * netlify/functions/guesty.js
- * Guesty Booking Engine API proxy
- * ─────────────────────────────────────────────────────────────
- * Token is stored in a Netlify environment variable (GUESTY_TOKEN_CACHE)
- * so it persists across function instances and won't hit the 3/day limit.
- *
- * SETUP — Netlify environment variables:
- *   GUESTY_CLIENT_ID     → your Guesty BE-API client ID
- *   GUESTY_CLIENT_SECRET → your Guesty BE-API client secret
- *   GUESTY_TOKEN_CACHE   → leave blank, managed automatically
+ * Guesty Booking Engine API proxy with persistent token via Netlify Blobs
  */
 
 const TOKEN_URL = 'https://booking.guesty.com/oauth2/token';
 const API_BASE  = 'https://booking.guesty.com/api';
 
-// In-memory cache for the lifetime of this function instance
+// In-memory cache for warm instances
 let _token = null;
 let _tokenExpiry = 0;
 
+async function getBlobs() {
+  try {
+    const { getStore } = require('@netlify/blobs');
+    return getStore('guesty-cache');
+  } catch(e) {
+    return null;
+  }
+}
+
 async function getToken() {
-  // 1. Check in-memory cache first (fastest)
+  // 1. In-memory (warm instance)
   if (_token && Date.now() < _tokenExpiry) return _token;
 
-  // 2. Check env variable cache (survives function restarts)
-  const cached = process.env.GUESTY_TOKEN_CACHE;
-  if (cached) {
+  // 2. Netlify Blobs (persists across cold starts)
+  const store = await getBlobs();
+  if (store) {
     try {
-      const parsed = JSON.parse(cached);
-      if (parsed.token && parsed.expiry && Date.now() < parsed.expiry) {
-        _token       = parsed.token;
-        _tokenExpiry = parsed.expiry;
-        console.log('Token loaded from env cache');
+      const cached = await store.get('token', { type: 'json' });
+      if (cached && cached.token && cached.expiry && Date.now() < cached.expiry) {
+        _token       = cached.token;
+        _tokenExpiry = cached.expiry;
+        console.log('Token loaded from blob cache');
         return _token;
       }
-    } catch (e) {
-      // Invalid cache, will fetch fresh
+    } catch(e) {
+      console.log('Blob read failed:', e.message);
     }
   }
 
-  // 3. Fetch a new token from Guesty
+  // 3. Fetch fresh token
   console.log('Fetching fresh Guesty token');
   const params = new URLSearchParams();
   params.append('grant_type',    'client_credentials');
@@ -64,22 +65,16 @@ async function getToken() {
 
   const data   = await res.json();
   _token       = data.access_token;
-  _tokenExpiry = Date.now() + (data.expires_in - 300) * 1000; // 5min buffer
+  _tokenExpiry = Date.now() + (data.expires_in - 300) * 1000;
 
-  // 4. Save to Netlify env variable via Netlify API so it persists
-  const siteId = process.env.NETLIFY_SITE_ID || process.env.SITE_ID;
-  const apiKey = process.env.NETLIFY_API_KEY;
-
-  if (siteId && apiKey) {
-    const cacheVal = JSON.stringify({ token: _token, expiry: _tokenExpiry });
-    fetch('https://api.netlify.com/api/v1/sites/' + siteId + '/env/GUESTY_TOKEN_CACHE', {
-      method: 'PUT',
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': 'Bearer ' + apiKey,
-      },
-      body: JSON.stringify({ key: 'GUESTY_TOKEN_CACHE', values: [{ value: cacheVal, context: 'all' }] }),
-    }).catch(e => console.log('Token cache save failed (non-fatal):', e.message));
+  // Save to blob store
+  if (store) {
+    try {
+      await store.setJSON('token', { token: _token, expiry: _tokenExpiry });
+      console.log('Token saved to blob cache');
+    } catch(e) {
+      console.log('Blob write failed (non-fatal):', e.message);
+    }
   }
 
   return _token;
