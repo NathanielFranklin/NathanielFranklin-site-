@@ -12,7 +12,7 @@
  */
 
 const TOKEN_URL = 'https://booking.guesty.com/oauth2/token';
-const API_BASE  = 'https://booking.guesty.com/api';
+const API_BASE  = 'https://booking-api.guesty.com/v1';
 
 // In-memory token cache (persists for the life of the function instance)
 let _token = null;
