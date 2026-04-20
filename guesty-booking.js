@@ -537,6 +537,7 @@ function initDateStep(modal, propertySlug) {
     days.forEach(d => { modal._calendarDays[d.date] = d; });
     const mns = days.filter(d => d.minNights > 1).map(d => d.minNights);
     if (mns.length) modal._minNights = Math.min(...mns);
+    console.log('minNights set to:', modal._minNights, '| Apr 24 data:', modal._calendarDays['2026-04-24']);
     renderCalendar(modal);
   }).catch(() => {
     renderCalendar(modal);
