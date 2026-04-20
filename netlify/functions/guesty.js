@@ -1,45 +1,56 @@
 /**
  * netlify/functions/guesty.js
- * Guesty Booking Engine API proxy with persistent token via Netlify Blobs
+ * Guesty Booking Engine API proxy
+ * Token cached in-memory. On cold start, reads GUESTY_TOKEN_CACHE env var.
+ * After fetch, saves token back via Netlify API so next cold start skips auth.
  */
 
 const TOKEN_URL = 'https://booking.guesty.com/oauth2/token';
 const API_BASE  = 'https://booking.guesty.com/api';
 
-// In-memory cache for warm instances
 let _token = null;
 let _tokenExpiry = 0;
 
-async function getBlobs() {
+async function saveTokenToEnv(token, expiry) {
+  const siteId = process.env.NETLIFY_SITE_ID;
+  const apiKey = process.env.NETLIFY_API_KEY;
+  if (!siteId || !apiKey) return;
+
+  const val = JSON.stringify({ token, expiry });
   try {
-    const { getStore } = require('@netlify/blobs');
-    return getStore('guesty-cache');
+    await fetch('https://api.netlify.com/api/v1/sites/' + siteId + '/env/GUESTY_TOKEN_CACHE', {
+      method: 'PATCH',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ' + apiKey,
+      },
+      body: JSON.stringify({ values: [{ context: 'production', value: val }] }),
+    });
+    console.log('Token saved to env cache');
   } catch(e) {
-    return null;
+    console.log('Token env save failed (non-fatal):', e.message);
   }
 }
 
 async function getToken() {
-  // 1. In-memory (warm instance)
+  // 1. Warm instance cache
   if (_token && Date.now() < _tokenExpiry) return _token;
 
-  // 2. Netlify Blobs (persists across cold starts)
-  const store = await getBlobs();
-  if (store) {
+  // 2. Env variable cache (set by previous cold start)
+  const cached = process.env.GUESTY_TOKEN_CACHE;
+  if (cached) {
     try {
-      const cached = await store.get('token', { type: 'json' });
-      if (cached && cached.token && cached.expiry && Date.now() < cached.expiry) {
-        _token       = cached.token;
-        _tokenExpiry = cached.expiry;
-        console.log('Token loaded from blob cache');
+      const p = JSON.parse(cached);
+      if (p.token && p.expiry && Date.now() < p.expiry) {
+        _token = p.token;
+        _tokenExpiry = p.expiry;
+        console.log('Token from env cache, expires in', Math.round((p.expiry - Date.now()) / 60000), 'min');
         return _token;
       }
-    } catch(e) {
-      console.log('Blob read failed:', e.message);
-    }
+    } catch(e) {}
   }
 
-  // 3. Fetch fresh token
+  // 3. Fetch fresh
   console.log('Fetching fresh Guesty token');
   const params = new URLSearchParams();
   params.append('grant_type',    'client_credentials');
@@ -51,7 +62,7 @@ async function getToken() {
     method: 'POST',
     headers: {
       'Content-Type': 'application/x-www-form-urlencoded',
-      'accept':        'application/json',
+      'accept': 'application/json',
       'cache-control': 'no-cache,no-cache',
     },
     body: params,
@@ -63,26 +74,19 @@ async function getToken() {
     throw new Error('Guesty auth failed ' + res.status + ': ' + text);
   }
 
-  const data   = await res.json();
-  _token       = data.access_token;
+  const data = await res.json();
+  _token = data.access_token;
   _tokenExpiry = Date.now() + (data.expires_in - 300) * 1000;
 
-  // Save to blob store
-  if (store) {
-    try {
-      await store.setJSON('token', { token: _token, expiry: _tokenExpiry });
-      console.log('Token saved to blob cache');
-    } catch(e) {
-      console.log('Blob write failed (non-fatal):', e.message);
-    }
-  }
+  // Save to env variable for next cold start (fire and forget)
+  saveTokenToEnv(_token, _tokenExpiry);
 
   return _token;
 }
 
 exports.handler = async function(event) {
   const cors = {
-    'Access-Control-Allow-Origin':  '*',
+    'Access-Control-Allow-Origin': '*',
     'Access-Control-Allow-Headers': 'Content-Type',
     'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
   };
@@ -93,8 +97,8 @@ exports.handler = async function(event) {
 
   try {
     const token = await getToken();
-    const qs    = event.queryStringParameters || {};
-    const path  = qs.path;
+    const qs = event.queryStringParameters || {};
+    const path = qs.path;
 
     if (!path) {
       return {
@@ -113,11 +117,11 @@ exports.handler = async function(event) {
     console.log('Proxying ' + (isPost ? 'POST' : 'GET') + ' ' + url.toString());
 
     const guestyRes = await fetch(url.toString(), {
-      method:  isPost ? 'POST' : 'GET',
+      method: isPost ? 'POST' : 'GET',
       headers: {
-        Authorization:  'Bearer ' + token,
+        Authorization: 'Bearer ' + token,
         'Content-Type': 'application/json',
-        'accept':        'application/json; charset=utf-8',
+        'accept': 'application/json; charset=utf-8',
       },
       body: isPost && event.body ? event.body : undefined,
     });
