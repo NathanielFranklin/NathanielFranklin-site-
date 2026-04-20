@@ -5,6 +5,11 @@
  * Keeps credentials server-side. The browser never sees the
  * client secret — it only talks to /.netlify/functions/guesty.
  *
+ * Endpoints proxied:
+ *   GET  /listings/{id}/calendar        → availability
+ *   POST /reservations/quotes           → create quote
+ *   POST /reservations/quotes/{id}/instant → instant book
+ *
  * SETUP:
  *   In Netlify dashboard → Site → Environment variables, add:
  *     GUESTY_CLIENT_ID     → your Guesty BE-API client ID
@@ -12,9 +17,9 @@
  */
 
 const TOKEN_URL = 'https://booking.guesty.com/oauth2/token';
-const API_BASE  = 'https://booking-api.guesty.com/v1';
+const API_BASE  = 'https://booking.guesty.com/api';
 
-// In-memory token cache (persists for the life of the function instance)
+// In-memory token cache
 let _token = null;
 let _tokenExpiry = 0;
 
@@ -39,10 +44,8 @@ async function getToken() {
 
   if (!res.ok) {
     const text = await res.text();
-    console.error("Guesty auth failed:", res.status, text);
-    console.error("client_id present:", !!process.env.GUESTY_CLIENT_ID);
-    console.error("client_secret present:", !!process.env.GUESTY_CLIENT_SECRET);
-    throw new Error(`Guesty auth failed ${res.status}: ${text}`);
+    console.error('Guesty auth failed:', res.status, text);
+    throw new Error('Guesty auth failed ' + res.status + ': ' + text);
   }
 
   const data = await res.json();
@@ -52,26 +55,20 @@ async function getToken() {
 }
 
 exports.handler = async function(event) {
-  // CORS headers so the browser can call this function
   const cors = {
     'Access-Control-Allow-Origin':  '*',
     'Access-Control-Allow-Headers': 'Content-Type',
     'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
   };
 
-  // Preflight
   if (event.httpMethod === 'OPTIONS') {
     return { statusCode: 204, headers: cors, body: '' };
   }
 
   try {
     const token = await getToken();
-
-    // Parse request from browser
-    // Expected query params: path (required), plus any additional params
-    // For POST requests, body contains the JSON payload
-    const qs     = event.queryStringParameters || {};
-    const path   = qs.path;
+    const qs    = event.queryStringParameters || {};
+    const path  = qs.path;
 
     if (!path) {
       return {
@@ -81,37 +78,40 @@ exports.handler = async function(event) {
       };
     }
 
-    // Build Guesty URL, forwarding any extra query params
     const url = new URL(API_BASE + path);
-    Object.entries(qs).forEach(([k, v]) => {
-      if (k !== 'path') url.searchParams.set(k, v);
+    Object.entries(qs).forEach(function(entry) {
+      if (entry[0] !== 'path') url.searchParams.set(entry[0], entry[1]);
     });
 
     const isPost = event.httpMethod === 'POST';
 
+    console.log('Proxying ' + (isPost ? 'POST' : 'GET') + ' ' + url.toString());
+
     const guestyRes = await fetch(url.toString(), {
       method:  isPost ? 'POST' : 'GET',
       headers: {
-        Authorization:  `Bearer ${token}`,
+        Authorization:  'Bearer ' + token,
         'Content-Type': 'application/json',
-        'accept':        'application/json',
+        'accept':        'application/json; charset=utf-8',
       },
-      ...(isPost && event.body ? { body: event.body } : {}),
+      body: isPost && event.body ? event.body : undefined,
     });
 
-    const data = await guestyRes.json();
+    const responseText = await guestyRes.text();
+    console.log('Guesty response ' + guestyRes.status + ':', responseText.slice(0, 300));
 
     return {
       statusCode: guestyRes.status,
       headers: { ...cors, 'Content-Type': 'application/json' },
-      body: JSON.stringify(data),
+      body: responseText,
     };
 
   } catch (err) {
+    console.error('Proxy error:', err.message);
     return {
       statusCode: 500,
       headers: { ...cors, 'Content-Type': 'application/json' },
       body: JSON.stringify({ error: err.message }),
     };
   }
-}
+};

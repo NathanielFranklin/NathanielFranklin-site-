@@ -89,20 +89,29 @@ export async function getQuote(propertySlug, checkIn, checkOut, guests = 2) {
   const propertyId = PROPERTIES[propertySlug];
   if (!propertyId) throw new Error(`Unknown property: ${propertySlug}`);
 
-  const data = await apiGet(`/listings/${propertyId}/quote`, {
-    checkIn,
-    checkOut,
-    guests: String(guests),
+  // Guesty BE-API: POST /reservations/quotes
+  const data = await apiPost('/reservations/quotes', {
+    listingId:            propertyId,
+    checkInDateLocalized:  checkIn,
+    checkOutDateLocalized: checkOut,
+    guestsCount:           guests,
   });
 
+  // Extract pricing from the first rate plan returned
+  const ratePlan = data.rates?.ratePlans?.[0];
+  const money    = ratePlan?.money ?? {};
+  const days     = ratePlan?.days  ?? [];
+  const nights   = days.length;
+  const nightlyRate = nights > 0 ? (money.fareAccommodation ?? 0) / nights : 0;
+
   return {
-    nightlyRate: data.prices?.nightlyRate  ?? data.nightlyRate,
-    nights:      data.nights               ?? data.numberOfNights,
-    fees:        data.prices?.fees         ?? data.totalFees       ?? 0,
-    taxes:       data.prices?.taxes        ?? data.totalTaxes      ?? 0,
-    total:       data.prices?.total        ?? data.totalPrice,
-    currency:    data.currency             ?? 'USD',
-    raw:         data,  // keep full response for reservation creation
+    nightlyRate,
+    nights,
+    fees:     money.totalFees    ?? 0,
+    taxes:    money.totalTaxes   ?? 0,
+    total:    money.subTotalPrice ?? money.fareAccommodation ?? 0,
+    currency: days[0]?.currency  ?? 'USD',
+    raw:      data,
   };
 }
 
@@ -115,33 +124,20 @@ export async function getQuote(propertySlug, checkIn, checkOut, guests = 2) {
 // paymentToken: Stripe PaymentMethod ID (from Stripe.js confirmCardPayment)
 
 export async function createReservation(propertySlug, checkIn, checkOut, guests, guestInfo, quoteData, paymentToken) {
-  const propertyId = PROPERTIES[propertySlug];
-  if (!propertyId) throw new Error(`Unknown property: ${propertySlug}`);
+  // Use quoteId from the quote response
+  const quoteId = quoteData.raw?._id;
+  if (!quoteId) throw new Error('No quote ID available — cannot create reservation');
 
-  // Step 1 — create or find guest in Guesty
-  const guestRes = await apiPost('/guests', {
-    firstName: guestInfo.firstName,
-    lastName:  guestInfo.lastName,
-    email:     guestInfo.email,
-    phone:     guestInfo.phone || '',
-  });
-  const guestId = guestRes._id ?? guestRes.id;
-
-  // Step 2 — create reservation
-  const reservationRes = await apiPost('/reservations', {
-    listingId:  propertyId,
-    checkIn,
-    checkOut,
-    guestsCount: guests,
-    guestId,
-    source:      'direct',
-    payment: {
-      provider:     'stripe',
-      paymentToken,   // Stripe PaymentMethod ID
-      amount:         quoteData.raw?.prices?.total ?? quoteData.total,
-      currency:       quoteData.currency,
+  // Guesty BE-API: POST /reservations/quotes/{quoteId}/instant
+  // paymentToken is a Stripe PaymentMethod ID (pm_...)
+  const reservationRes = await apiPost(`/reservations/quotes/${quoteId}/instant`, {
+    paymentMethodId: paymentToken,
+    guest: {
+      firstName: guestInfo.firstName,
+      lastName:  guestInfo.lastName,
+      email:     guestInfo.email,
+      phone:     guestInfo.phone || '',
     },
-    quoteId: quoteData.raw?._id ?? quoteData.raw?.quoteId,
   });
 
   return {
