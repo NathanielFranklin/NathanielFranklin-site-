@@ -132,10 +132,10 @@ export async function createReservation(propertySlug, checkIn, checkOut, guests,
   const quoteId = quoteData.raw?._id;
   if (!quoteId) throw new Error('No quote ID available — cannot create reservation');
 
-  // Guesty BE-API: POST /reservations/quotes/{quoteId}/instant
-  // paymentToken is a Stripe PaymentMethod ID (pm_...)
-  const reservationRes = await apiPost(`/reservations/quotes/${quoteId}/instant`, {
-    paymentMethodId: paymentToken,
+  // Guesty BE-API: POST /reservations/quotes/{quoteId}/instant-charge
+  // paymentToken is a Stripe ConfirmationToken ID (ctoken_...)
+  const reservationRes = await apiPost(`/reservations/quotes/${quoteId}/instant-charge`, {
+    confirmationTokenId: paymentToken,
     guest: {
       firstName: guestInfo.firstName,
       lastName:  guestInfo.lastName,
@@ -439,8 +439,8 @@ function buildModalHTML() {
       <input class="nf-input" type="email" id="nf-email" placeholder="you@example.com" />
     </div>
     <div class="nf-field">
-      <label class="nf-label" for="nf-phone">Phone </label>
-      <input class="nf-input" type="tel" id="nf-phone" placeholder="+1 (505) 000-0000" />
+      <label class="nf-label" for="nf-phone">Phone</label>
+      <input class="nf-input" type="tel" id="nf-phone" placeholder="+1 (505) 000-0000" required />
     </div>
 
     <div class="nf-field">
@@ -778,23 +778,23 @@ function initGuestStep(modal, propertySlug) {
 
 function mountStripe(modal, propertySlug, pk) {
   const stripe   = Stripe(pk);
-  const elements = stripe.elements({ appearance: stripeAppearance() });
-  const card     = elements.create('card', { hidePostalCode: false });
+  const elements = stripe.elements({ appearance: stripeAppearance(), mode: 'payment', amount: Math.round((modal._quote?.total || 100) * 100), currency: 'usd' });
+  const payment  = elements.create('payment', { layout: 'tabs' });
 
-  card.mount('#nf-card-element');
-  card.on('change', e => {
+  payment.mount('#nf-card-element');
+  payment.on('change', e => {
     modal.querySelector('#nf-btn-book').disabled = !e.complete;
   });
 
-  modal._stripe = stripe;
-  modal._card   = card;
+  modal._stripe   = stripe;
+  modal._elements = elements;
 
   modal.querySelector('#nf-btn-book').addEventListener('click', () =>
-    handleBookStep(modal, propertySlug, stripe, card)
+    handleBookStep(modal, propertySlug, stripe, elements)
   );
 }
 
-async function handleBookStep(modal, propertySlug, stripe, card) {
+async function handleBookStep(modal, propertySlug, stripe, elements) {
   const first = modal.querySelector('#nf-first').value.trim();
   const last  = modal.querySelector('#nf-last').value.trim();
   const email = modal.querySelector('#nf-email').value.trim();
@@ -805,16 +805,20 @@ async function handleBookStep(modal, propertySlug, stripe, card) {
 
   if (!first || !last)          return setError(errEl, 'Please enter your full name.');
   if (!email || !email.includes('@')) return setError(errEl, 'Please enter a valid email address.');
+  if (!phone)                        return setError(errEl, 'Please enter a phone number.');
 
   modal.querySelector('#nf-btn-book').disabled = true;
   modal.querySelector('#nf-btn-book').textContent = 'Processing…';
 
   try {
-    // Tokenize card with Stripe
-    const { paymentMethod, error } = await stripe.createPaymentMethod({
-      type: 'card',
-      card,
-      billing_details: { name: `${first} ${last}`, email },
+    // Create Stripe ConfirmationToken (required by Guesty instant-charge endpoint)
+    const { confirmationToken, error } = await stripe.createConfirmationToken({
+      elements,
+      params: {
+        payment_method_data: {
+          billing_details: { name: first + ' ' + last, email },
+        },
+      },
     });
 
     if (error) throw new Error(error.message);
@@ -826,7 +830,7 @@ async function handleBookStep(modal, propertySlug, stripe, card) {
       modal._guests,
       { firstName: first, lastName: last, email, phone },
       modal._quote,
-      paymentMethod.id
+      confirmationToken.id
     );
 
     modal.querySelector('#nf-confirm-code').textContent = confirmation.confirmationCode;
