@@ -15,13 +15,10 @@
  */
 
 // ─── CONFIG ────────────────────────────────────────────────────────────────
+// All Guesty API calls go through the Netlify proxy function.
+// Credentials live in Netlify environment variables — never in this file.
 
-const GUESTY_CONFIG = {
-  clientId:     '0oau3haeqhfhLB1315d7',
-  clientSecret: 'V-2HKQdPbeuPXKmyLGfmMwCB52cQNuDwlVlln8AxuK0wtv_R9wSJqXftfqKojuIr',
-  apiBase:      'https://booking.guesty.com/api',   // BE-API base
-  tokenUrl:     'https://booking.guesty.com/oauth2/token',
-};
+const PROXY_BASE = '/.netlify/functions/guesty';
 
 // Property map — IDs confirmed correct
 const PROPERTIES = {
@@ -39,60 +36,27 @@ const PROPERTY_NAMES = {
 };
 
 // ─── TOKEN MANAGEMENT ──────────────────────────────────────────────────────
-// BE-API uses OAuth2 client_credentials flow.
-// Token is cached in memory for the session (expires in ~1hr).
-
-let _token = null;
-let _tokenExpiry = 0;
-
-async function getToken() {
-  if (_token && Date.now() < _tokenExpiry) return _token;
-
- const params = new URLSearchParams();
-params.append('grant_type', 'client_credentials');
-params.append('client_id', GUESTY_CONFIG.clientId);
-params.append('client_secret', GUESTY_CONFIG.clientSecret);
-params.append('scope', 'booking_engine:api');
-
-const res = await fetch('https://booking.guesty.com/oauth2/token', {
-  method: 'POST',
-  headers: {
-    'Content-Type': 'application/x-www-form-urlencoded',
-    'accept': 'application/json',
-    'cache-control': 'no-cache,no-cache',
-    'client_id': GUESTY_CONFIG.clientId,
-    'client_secret': GUESTY_CONFIG.clientSecret,
-  },
-  body: params,
-});
-  if (!res.ok) throw new Error('Guesty auth failed — check credentials');
-  const data = await res.json();
-  _token = data.access_token;
-  _tokenExpiry = Date.now() + (data.expires_in - 60) * 1000; // 1min buffer
-  return _token;
-}
+// Auth is handled server-side in netlify/functions/guesty.js
+// No credentials in this file.
 
 async function apiGet(path, params = {}) {
-  const token = await getToken();
-  const url = new URL(GUESTY_CONFIG.apiBase + path);
+  const url = new URL(PROXY_BASE, window.location.origin);
+  url.searchParams.set('path', path);
   Object.entries(params).forEach(([k, v]) => url.searchParams.set(k, v));
 
-  const res = await fetch(url.toString(), {
-    headers: { Authorization: `Bearer ${token}` },
-  });
+  const res = await fetch(url.toString());
   if (!res.ok) throw new Error(`API error ${res.status}: ${path}`);
   return res.json();
 }
 
 async function apiPost(path, body) {
-  const token = await getToken();
-  const res = await fetch(GUESTY_CONFIG.apiBase + path, {
+  const url = new URL(PROXY_BASE, window.location.origin);
+  url.searchParams.set('path', path);
+
+  const res = await fetch(url.toString(), {
     method:  'POST',
-    headers: {
-      Authorization:  `Bearer ${token}`,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify(body),
+    headers: { 'Content-Type': 'application/json' },
+    body:    JSON.stringify(body),
   });
   if (!res.ok) {
     const err = await res.json().catch(() => ({}));
