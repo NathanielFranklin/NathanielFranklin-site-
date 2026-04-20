@@ -98,19 +98,20 @@ export async function getQuote(propertySlug, checkIn, checkOut, guests = 2) {
   });
 
   // Extract pricing from the first rate plan returned
-  const ratePlan = data.rates?.ratePlans?.[0];
-  const money    = ratePlan?.money ?? {};
-  const days     = ratePlan?.days  ?? [];
-  const nights   = days.length;
+  // Structure: data.rates.ratePlans[0].ratePlan.money
+  const ratePlanObj = data.rates?.ratePlans?.[0];
+  const money       = ratePlanObj?.ratePlan?.money ?? ratePlanObj?.money ?? {};
+  const days        = ratePlanObj?.ratePlan?.days  ?? ratePlanObj?.days  ?? [];
+  const nights      = days.length;
   const nightlyRate = nights > 0 ? (money.fareAccommodation ?? 0) / nights : 0;
 
   return {
     nightlyRate,
     nights,
-    fees:     money.totalFees    ?? 0,
-    taxes:    money.totalTaxes   ?? 0,
+    fees:     money.totalFees     ?? 0,
+    taxes:    money.totalTaxes    ?? 0,
     total:    money.subTotalPrice ?? money.fareAccommodation ?? 0,
-    currency: days[0]?.currency  ?? 'USD',
+    currency: money.currency      ?? days[0]?.currency ?? 'USD',
     raw:      data,
   };
 }
