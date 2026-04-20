@@ -39,6 +39,9 @@ async function getToken() {
 
   if (!res.ok) {
     const text = await res.text();
+    console.error("Guesty auth failed:", res.status, text);
+    console.error("client_id present:", !!process.env.GUESTY_CLIENT_ID);
+    console.error("client_secret present:", !!process.env.GUESTY_CLIENT_SECRET);
     throw new Error(`Guesty auth failed ${res.status}: ${text}`);
   }
 
