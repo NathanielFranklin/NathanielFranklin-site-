@@ -222,15 +222,16 @@ function buildModalHTML() {
   background: #1C1714; border: 1px solid rgba(212,202,184,.12);
   padding: 2.5rem; max-height: 92vh; overflow-y: auto;
 }
-@media (max-width: 600px) { #nf-booking-inner { width: 100vw; max-height: 100vh; border: none; } }
+@media (max-width: 600px) { #nf-booking-inner { width: 100vw; max-height: 100vh; border: none; padding-top: 4rem; } }
 #nf-modal-close {
   position: absolute; top: 1rem; right: 1.25rem;
   background: none; border: 1px solid rgba(212,202,184,.2);
   color: #A89880; font-size: .85rem; cursor: pointer;
   padding: .3rem .65rem; font-family: 'Source Serif 4', serif;
-  letter-spacing: .1em; transition: all .2s;
+  letter-spacing: .1em; transition: all .2s; z-index: 10;
 }
 #nf-modal-close:hover { color: #F2EDE4; border-color: #F2EDE4; }
+@media (max-width: 600px) { #nf-modal-close { position: fixed; top: 1rem; right: 1rem; background: #1C1714; } }
 .nf-modal-eyebrow {
   font-family: 'Bebas Neue', sans-serif; font-size: .68rem;
   letter-spacing: .28em; color: #C4724A; margin-bottom: .5rem;
