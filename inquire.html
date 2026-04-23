@@ -559,10 +559,16 @@
       }
     }
 
-    if (params.get('success') === 'true') {
+    if (params.get('success') === 'true' || sessionStorage.getItem('inquirySubmitted')) {
+      sessionStorage.removeItem('inquirySubmitted');
       document.getElementById('inquiryForm').style.display = 'none';
       document.getElementById('successMsg').style.display = 'block';
     }
+
+    // Set flag before form submits
+    document.getElementById('inquiryForm').addEventListener('submit', function() {
+      sessionStorage.setItem('inquirySubmitted', 'true');
+    });
   </script>
 
 </body>
