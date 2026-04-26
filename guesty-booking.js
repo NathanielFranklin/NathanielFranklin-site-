@@ -911,3 +911,4 @@ function formatDate(str) {
     month: 'short', day: 'numeric', year: 'numeric'
   });
 }
+  
