@@ -11,39 +11,41 @@ const API_BASE  = 'https://booking.guesty.com/api';
 let _token = null;
 let _tokenExpiry = 0;
 
-// Availability cache — keyed by listing ID + date range, TTL 20 minutes.
-// Prevents repeated Guesty calendar API calls when multiple guests browse simultaneously.
-const _availCache = {};
-const AVAIL_TTL = 20 * 60 * 1000;
-
-function getCachedAvail(key) {
-  const entry = _availCache[key];
-  if (entry && Date.now() < entry.expiry) return entry.data;
-  return null;
-}
-
-function setCachedAvail(key, data) {
-  _availCache[key] = { data, expiry: Date.now() + AVAIL_TTL };
-}
-
 async function saveTokenToEnv(token, expiry) {
   const siteId = process.env.NETLIFY_SITE_ID;
   const apiKey = process.env.NETLIFY_API_KEY;
   if (!siteId || !apiKey) return;
 
   const val = JSON.stringify({ token, expiry });
+  const base = 'https://api.netlify.com/api/v1/sites/' + siteId + '/env/GUESTY_TOKEN_CACHE';
+  const headers = {
+    'Content-Type': 'application/json',
+    'Authorization': 'Bearer ' + apiKey,
+  };
+
   try {
-    await fetch('https://api.netlify.com/api/v1/sites/' + siteId + '/env/GUESTY_TOKEN_CACHE', {
+    // Try PATCH first (update existing), fall back to POST (create new)
+    let res = await fetch(base, {
       method: 'PATCH',
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': 'Bearer ' + apiKey,
-      },
+      headers,
       body: JSON.stringify({ values: [{ context: 'production', value: val }] }),
     });
-    console.log('Token saved to env cache');
+    if (res.status === 404) {
+      // Var doesn't exist yet — create it
+      res = await fetch('https://api.netlify.com/api/v1/sites/' + siteId + '/env', {
+        method: 'POST',
+        headers,
+        body: JSON.stringify([{ key: 'GUESTY_TOKEN_CACHE', values: [{ context: 'production', value: val }] }]),
+      });
+    }
+    if (res.ok) {
+      console.log('Token saved to env cache');
+    } else {
+      const txt = await res.text();
+      console.log('Token env save failed:', res.status, txt.slice(0, 200));
+    }
   } catch(e) {
-    console.log('Token env save failed (non-fatal):', e.message);
+    console.log('Token env save error (non-fatal):', e.message);
   }
 }
 
@@ -99,6 +101,17 @@ async function getToken() {
   return _token;
 }
 
+async function fetchWithBackoff(url, options, maxRetries = 3) {
+  for (let attempt = 0; attempt < maxRetries; attempt++) {
+    const res = await fetch(url, options);
+    if (res.status !== 429) return res;
+    const retryAfter = parseInt(res.headers.get('Retry-After') || '0') * 1000 || Math.pow(2, attempt) * 1000;
+    console.log('429 received, retrying in', retryAfter, 'ms (attempt', attempt + 1, ')');
+    await new Promise(r => setTimeout(r, retryAfter));
+  }
+  return fetch(url, options); // final attempt
+}
+
 exports.handler = async function(event) {
   const cors = {
     'Access-Control-Allow-Origin': '*',
@@ -131,22 +144,7 @@ exports.handler = async function(event) {
     const isPost = event.httpMethod === 'POST';
     console.log('Proxying ' + (isPost ? 'POST' : 'GET') + ' ' + url.toString());
 
-    // Cache availability (calendar) GET responses for 20 minutes
-    const isCalendar = !isPost && path.includes('/calendar');
-    if (isCalendar) {
-      const cacheKey = url.toString();
-      const cached = getCachedAvail(cacheKey);
-      if (cached) {
-        console.log('Availability served from cache:', cacheKey.slice(-60));
-        return {
-          statusCode: 200,
-          headers: { ...cors, 'Content-Type': 'application/json' },
-          body: JSON.stringify(cached),
-        };
-      }
-    }
-
-    const guestyRes = await fetch(url.toString(), {
+    const guestyRes = await fetchWithBackoff(url.toString(), {
       method: isPost ? 'POST' : 'GET',
       headers: {
         Authorization: 'Bearer ' + token,
@@ -158,11 +156,6 @@ exports.handler = async function(event) {
 
     const responseText = await guestyRes.text();
     console.log('Guesty response ' + guestyRes.status + ':', responseText.slice(0, 200));
-
-    // Store successful calendar responses in cache
-    if (isCalendar && guestyRes.status === 200) {
-      try { setCachedAvail(url.toString(), JSON.parse(responseText)); } catch(e) {}
-    }
 
     return {
       statusCode: guestyRes.status,
