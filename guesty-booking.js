@@ -113,11 +113,12 @@ export async function getQuote(propertySlug, checkIn, checkOut, guests = 2, coup
   return {
     nightlyRate,
     nights,
-    fees:     money.totalFees     ?? 0,
-    taxes:    money.totalTaxes    ?? 0,
-    total:    money.subTotalPrice ?? money.fareAccommodation ?? 0,
-    currency: money.currency      ?? days[0]?.currency ?? 'USD',
-    raw:      data,
+    fees:         money.totalFees     ?? 0,
+    taxes:        money.totalTaxes    ?? 0,
+    total:        money.subTotalPrice ?? money.fareAccommodation ?? 0,
+    currency:     money.currency      ?? days[0]?.currency ?? 'USD',
+    ratePlanName: ratePlanObj?.ratePlan?.name ?? ratePlanObj?.name ?? '',
+    raw:          data,
   };
 }
 
@@ -750,11 +751,33 @@ async function handleQuoteStep(modal, propertySlug) {
     modal.querySelector('#nf-quote-title').textContent =
       `${formatDate(checkIn)} – ${formatDate(checkOut)} · ${nights} night${nights !== 1 ? 's' : ''}`;
 
+    // Map rate plan name to discount percentage
+    const planDiscounts = {
+      'direct book standard': 5,
+      'direct book 8-14':     10,
+      'direct book 8-14 da':  10,
+      'direct book 15-21':    12,
+      'direct book 15-21 d':  12,
+      'direct book 22-29':    15,
+      'direct book 22-29 d':  15,
+    };
+    const planKey     = (quote.ratePlanName || '').toLowerCase().substring(0, 20);
+    const discountPct = Object.entries(planDiscounts).find(([k]) => planKey.startsWith(k))?.[1] ?? 0;
+
+    // Estimate Airbnb equivalent: reverse direct discount to get base rate,
+    // then add Airbnb ~14% guest service fee. Show savings vs direct total.
+    const accommodation  = quote.nightlyRate * nights;
+    const airbnbBase     = accommodation / 0.90;
+    const airbnbTotal    = airbnbBase * 1.14 + (quote.fees || 0) + (quote.taxes || 0);
+    const savings        = Math.round(airbnbTotal - quote.total);
+
     modal.querySelector('#nf-quote-block').innerHTML = `
       <div class="nf-quote-line"><span>${nightRate} × ${nights} night${nights !== 1 ? 's' : ''}</span><span>${formatCurrency(quote.nightlyRate * nights, quote.currency)}</span></div>
+      ${discountPct > 0 ? `<div class="nf-quote-line" style="color:#C4724A;"><span>${discountPct}% direct booking discount</span><span>−${formatCurrency(Math.round(accommodation * discountPct / (100 - discountPct)), quote.currency)}</span></div>` : ''}
       ${quote.fees  ? `<div class="nf-quote-line"><span>Fees</span><span>${fees}</span></div>` : ''}
       ${quote.taxes ? `<div class="nf-quote-line"><span>Taxes</span><span>${taxes}</span></div>` : ''}
       <div class="nf-quote-line"><span style="color:#F2EDE4; font-weight:400;">Total</span><span class="nf-quote-total">${total}</span></div>
+      ${savings > 0 ? `<div style="margin-top:1rem;padding:.75rem 1rem;background:rgba(139,58,26,.15);border:1px solid rgba(139,58,26,.35);font-family:'Source Serif 4',serif;font-size:.8rem;color:#C4724A;letter-spacing:.04em;">You're saving approximately ${formatCurrency(savings, quote.currency)} vs booking on Airbnb.</div>` : ''}
     `;
 
     showLoading(modal, false);
