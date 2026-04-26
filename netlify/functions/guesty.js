@@ -1,7 +1,7 @@
 /**
  * netlify/functions/guesty.js
  * Guesty Booking Engine API proxy
- * Token cached in Netlify Blobs — persists across all cold starts and instances.
+ * Token cached in Netlify Blobs — persists across all cold starts.
  * Falls back to in-memory cache for warm instances.
  */
 
@@ -10,13 +10,20 @@ const { getStore } = require('@netlify/blobs');
 const TOKEN_URL = 'https://booking.guesty.com/oauth2/token';
 const API_BASE  = 'https://booking.guesty.com/api';
 
-// In-memory cache for warm instances
 let _token = null;
 let _tokenExpiry = 0;
 
+function getBlobStore() {
+  return getStore({
+    name: 'guesty-cache',
+    siteID: process.env.NETLIFY_SITE_ID,
+    token: process.env.NETLIFY_API_KEY,
+  });
+}
+
 async function saveTokenToBlob(token, expiry) {
   try {
-    const store = getStore('guesty-cache');
+    const store = getBlobStore();
     await store.setJSON('token', { token, expiry });
     console.log('Token saved to Netlify Blobs');
   } catch(e) {
@@ -26,7 +33,7 @@ async function saveTokenToBlob(token, expiry) {
 
 async function getTokenFromBlob() {
   try {
-    const store = getStore('guesty-cache');
+    const store = getBlobStore();
     const cached = await store.get('token', { type: 'json' });
     if (cached && cached.token && cached.expiry && Date.now() < cached.expiry) {
       console.log('Token from Blob cache, expires in', Math.round((cached.expiry - Date.now()) / 60000), 'min');
