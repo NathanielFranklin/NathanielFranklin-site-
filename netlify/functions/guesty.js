@@ -17,35 +17,34 @@ async function saveTokenToEnv(token, expiry) {
   if (!siteId || !apiKey) return;
 
   const val = JSON.stringify({ token, expiry });
-  const base = 'https://api.netlify.com/api/v1/sites/' + siteId + '/env/GUESTY_TOKEN_CACHE';
   const headers = {
     'Content-Type': 'application/json',
     'Authorization': 'Bearer ' + apiKey,
   };
 
   try {
-    // Try PATCH first (update existing), fall back to POST (create new)
-    let res = await fetch(base, {
+    // PATCH updates existing var, POST creates new one
+    let res = await fetch('https://api.netlify.com/api/v1/sites/' + siteId + '/env/GUESTY_TOKEN_CACHE', {
       method: 'PATCH',
       headers,
-      body: JSON.stringify({ values: [{ context: 'production', value: val }] }),
+      body: JSON.stringify({ values: [{ context: 'all', value: val }] }),
     });
-    if (res.status === 404) {
-      // Var doesn't exist yet — create it
+    if (!res.ok) {
+      // Try creating it
       res = await fetch('https://api.netlify.com/api/v1/sites/' + siteId + '/env', {
         method: 'POST',
         headers,
-        body: JSON.stringify([{ key: 'GUESTY_TOKEN_CACHE', values: [{ context: 'production', value: val }] }]),
+        body: JSON.stringify([{ key: 'GUESTY_TOKEN_CACHE', values: [{ context: 'all', value: val }] }]),
       });
     }
+    const txt = await res.text();
     if (res.ok) {
       console.log('Token saved to env cache');
     } else {
-      const txt = await res.text();
       console.log('Token env save failed:', res.status, txt.slice(0, 200));
     }
   } catch(e) {
-    console.log('Token env save error (non-fatal):', e.message);
+    console.log('Token env save error:', e.message);
   }
 }
 
@@ -101,17 +100,6 @@ async function getToken() {
   return _token;
 }
 
-async function fetchWithBackoff(url, options, maxRetries = 3) {
-  for (let attempt = 0; attempt < maxRetries; attempt++) {
-    const res = await fetch(url, options);
-    if (res.status !== 429) return res;
-    const retryAfter = parseInt(res.headers.get('Retry-After') || '0') * 1000 || Math.pow(2, attempt) * 1000;
-    console.log('429 received, retrying in', retryAfter, 'ms (attempt', attempt + 1, ')');
-    await new Promise(r => setTimeout(r, retryAfter));
-  }
-  return fetch(url, options); // final attempt
-}
-
 exports.handler = async function(event) {
   const cors = {
     'Access-Control-Allow-Origin': '*',
@@ -144,7 +132,7 @@ exports.handler = async function(event) {
     const isPost = event.httpMethod === 'POST';
     console.log('Proxying ' + (isPost ? 'POST' : 'GET') + ' ' + url.toString());
 
-    const guestyRes = await fetchWithBackoff(url.toString(), {
+    const guestyRes = await fetch(url.toString(), {
       method: isPost ? 'POST' : 'GET',
       headers: {
         Authorization: 'Bearer ' + token,
