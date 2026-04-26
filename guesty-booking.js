@@ -564,8 +564,13 @@ function renderCalendar(modal) {
   for (let d = 1; d <= daysInMonth; d++) {
     const dateStr = year + '-' + String(month+1).padStart(2,'0') + '-' + String(d).padStart(2,'0');
     const calDay  = modal._calendarDays[dateStr];
-    const isPast  = dateStr < today;
-    const isUnavail = calDay && calDay.status !== 'available';
+    const isPast    = dateStr < today;
+    const isBooked  = calDay && calDay.status === 'booked';
+    const isUnavail = calDay && calDay.status === 'unavailable';
+    // Booked dates are selectable as checkout (turnover day) but not as check-in.
+    // Unavailable (manually blocked) dates are never selectable.
+    const selectingOut = modal._selecting === 'out';
+    const isDisabled = isPast || isUnavail || (!selectingOut && isBooked);
     const isCI    = modal._checkIn  === dateStr;
     const isCO    = modal._checkOut === dateStr;
     const inRange = modal._checkIn && modal._checkOut &&
@@ -573,14 +578,15 @@ function renderCalendar(modal) {
     const isToday = dateStr === today;
 
     let cls = 'nf-cal-day';
-    if (isPast)      cls += ' nf-cal-past';
-    else if (isUnavail) cls += ' nf-cal-unavailable';
+    if (isPast)                      cls += ' nf-cal-past';
+    else if (isUnavail)              cls += ' nf-cal-unavailable';
+    else if (isBooked && !selectingOut) cls += ' nf-cal-unavailable';
     if (isCI)        cls += ' nf-cal-checkin';
     else if (isCO)   cls += ' nf-cal-checkout';
     else if (inRange) cls += ' nf-cal-in-range';
     if (isToday)     cls += ' nf-cal-today';
 
-    const dis = (isPast || isUnavail) ? 'disabled' : '';
+    const dis = isDisabled ? 'disabled' : '';
     cells += '<td><button class="' + cls + '" data-date="' + dateStr + '" ' + dis + '>' + d + '</button></td>';
 
     if ((firstDay + d) % 7 === 0 && d < daysInMonth) cells += '</tr><tr>';
@@ -630,9 +636,9 @@ function handleDayClick(modal, dateStr) {
     modal._checkIn   = dateStr;
     modal._checkOut  = null;
     modal._selecting = 'out';
-    // minNights enforcement removed — Guesty quote API handles invalid stay lengths.
-    // Blocking checkout dates here causes valid available nights to appear unavailable.
-    modal._minNights = 1;
+    // Set minNights from the selected check-in date specifically
+    const ciDay = modal._calendarDays[dateStr];
+    modal._minNights = (ciDay && ciDay.minNights > 0) ? ciDay.minNights : 1;
     updateDateDisplay(modal);
     renderCalendar(modal);
     return;
@@ -649,7 +655,8 @@ function handleDayClick(modal, dateStr) {
     return;
   }
 
-  // Check for blocked nights in range
+  // Check for blocked nights strictly between check-in and checkout.
+  // The checkout date itself may be booked (next guest check-in) — that is valid.
   let cursor = addDays(new Date(modal._checkIn + 'T00:00:00'), 1);
   while (toDateStr(cursor) < dateStr) {
     const ds  = toDateStr(cursor);
