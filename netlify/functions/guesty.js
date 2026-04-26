@@ -11,6 +11,21 @@ const API_BASE  = 'https://booking.guesty.com/api';
 let _token = null;
 let _tokenExpiry = 0;
 
+// Availability cache — keyed by listing ID + date range, TTL 20 minutes.
+// Prevents repeated Guesty calendar API calls when multiple guests browse simultaneously.
+const _availCache = {};
+const AVAIL_TTL = 20 * 60 * 1000;
+
+function getCachedAvail(key) {
+  const entry = _availCache[key];
+  if (entry && Date.now() < entry.expiry) return entry.data;
+  return null;
+}
+
+function setCachedAvail(key, data) {
+  _availCache[key] = { data, expiry: Date.now() + AVAIL_TTL };
+}
+
 async function saveTokenToEnv(token, expiry) {
   const siteId = process.env.NETLIFY_SITE_ID;
   const apiKey = process.env.NETLIFY_API_KEY;
@@ -116,6 +131,21 @@ exports.handler = async function(event) {
     const isPost = event.httpMethod === 'POST';
     console.log('Proxying ' + (isPost ? 'POST' : 'GET') + ' ' + url.toString());
 
+    // Cache availability (calendar) GET responses for 20 minutes
+    const isCalendar = !isPost && path.includes('/calendar');
+    if (isCalendar) {
+      const cacheKey = url.toString();
+      const cached = getCachedAvail(cacheKey);
+      if (cached) {
+        console.log('Availability served from cache:', cacheKey.slice(-60));
+        return {
+          statusCode: 200,
+          headers: { ...cors, 'Content-Type': 'application/json' },
+          body: JSON.stringify(cached),
+        };
+      }
+    }
+
     const guestyRes = await fetch(url.toString(), {
       method: isPost ? 'POST' : 'GET',
       headers: {
@@ -128,6 +158,11 @@ exports.handler = async function(event) {
 
     const responseText = await guestyRes.text();
     console.log('Guesty response ' + guestyRes.status + ':', responseText.slice(0, 200));
+
+    // Store successful calendar responses in cache
+    if (isCalendar && guestyRes.status === 200) {
+      try { setCachedAvail(url.toString(), JSON.parse(responseText)); } catch(e) {}
+    }
 
     return {
       statusCode: guestyRes.status,
