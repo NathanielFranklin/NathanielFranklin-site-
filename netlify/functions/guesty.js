@@ -1,72 +1,56 @@
 /**
  * netlify/functions/guesty.js
  * Guesty Booking Engine API proxy
- * Token cached in-memory. On cold start, reads GUESTY_TOKEN_CACHE env var.
- * After fetch, saves token back via Netlify API so next cold start skips auth.
+ * Token cached in Netlify Blobs — persists across all cold starts and instances.
+ * Falls back to in-memory cache for warm instances.
  */
+
+const { getStore } = require('@netlify/blobs');
 
 const TOKEN_URL = 'https://booking.guesty.com/oauth2/token';
 const API_BASE  = 'https://booking.guesty.com/api';
 
+// In-memory cache for warm instances
 let _token = null;
 let _tokenExpiry = 0;
 
-async function saveTokenToEnv(token, expiry) {
-  const siteId = process.env.NETLIFY_SITE_ID;
-  const apiKey = process.env.NETLIFY_API_KEY;
-  if (!siteId || !apiKey) return;
-
-  const val = JSON.stringify({ token, expiry });
-  const headers = {
-    'Content-Type': 'application/json',
-    'Authorization': 'Bearer ' + apiKey,
-  };
-
+async function saveTokenToBlob(token, expiry) {
   try {
-    // PATCH updates existing var, POST creates new one
-    let res = await fetch('https://api.netlify.com/api/v1/sites/' + siteId + '/env/GUESTY_TOKEN_CACHE', {
-      method: 'PATCH',
-      headers,
-      body: JSON.stringify({ values: [{ context: 'all', value: val }] }),
-    });
-    if (!res.ok) {
-      // Try creating it
-      res = await fetch('https://api.netlify.com/api/v1/sites/' + siteId + '/env', {
-        method: 'POST',
-        headers,
-        body: JSON.stringify([{ key: 'GUESTY_TOKEN_CACHE', values: [{ context: 'all', value: val }] }]),
-      });
-    }
-    const txt = await res.text();
-    if (res.ok) {
-      console.log('Token saved to env cache');
-    } else {
-      console.log('Token env save failed:', res.status, txt.slice(0, 200));
+    const store = getStore('guesty-cache');
+    await store.setJSON('token', { token, expiry });
+    console.log('Token saved to Netlify Blobs');
+  } catch(e) {
+    console.log('Blob save failed (non-fatal):', e.message);
+  }
+}
+
+async function getTokenFromBlob() {
+  try {
+    const store = getStore('guesty-cache');
+    const cached = await store.get('token', { type: 'json' });
+    if (cached && cached.token && cached.expiry && Date.now() < cached.expiry) {
+      console.log('Token from Blob cache, expires in', Math.round((cached.expiry - Date.now()) / 60000), 'min');
+      return { token: cached.token, expiry: cached.expiry };
     }
   } catch(e) {
-    console.log('Token env save error:', e.message);
+    console.log('Blob read failed (non-fatal):', e.message);
   }
+  return null;
 }
 
 async function getToken() {
   // 1. Warm instance cache
   if (_token && Date.now() < _tokenExpiry) return _token;
 
-  // 2. Env variable cache (set by previous cold start)
-  const cached = process.env.GUESTY_TOKEN_CACHE;
-  if (cached) {
-    try {
-      const p = JSON.parse(cached);
-      if (p.token && p.expiry && Date.now() < p.expiry) {
-        _token = p.token;
-        _tokenExpiry = p.expiry;
-        console.log('Token from env cache, expires in', Math.round((p.expiry - Date.now()) / 60000), 'min');
-        return _token;
-      }
-    } catch(e) {}
+  // 2. Netlify Blobs cache — persists across cold starts
+  const blobCached = await getTokenFromBlob();
+  if (blobCached) {
+    _token = blobCached.token;
+    _tokenExpiry = blobCached.expiry;
+    return _token;
   }
 
-  // 3. Fetch fresh
+  // 3. Fetch fresh from Guesty
   console.log('Fetching fresh Guesty token');
   const params = new URLSearchParams();
   params.append('grant_type',    'client_credentials');
@@ -94,10 +78,24 @@ async function getToken() {
   _token = data.access_token;
   _tokenExpiry = Date.now() + (data.expires_in - 300) * 1000;
 
-  // Save to env variable for next cold start (fire and forget)
-  saveTokenToEnv(_token, _tokenExpiry);
+  // Save to Blobs for next cold start (fire and forget)
+  saveTokenToBlob(_token, _tokenExpiry);
 
   return _token;
+}
+
+// Availability cache — in-memory, 20 min TTL
+const _availCache = {};
+const AVAIL_TTL = 20 * 60 * 1000;
+
+function getCachedAvail(key) {
+  const entry = _availCache[key];
+  if (entry && Date.now() < entry.expiry) return entry.data;
+  return null;
+}
+
+function setCachedAvail(key, data) {
+  _availCache[key] = { data, expiry: Date.now() + AVAIL_TTL };
 }
 
 exports.handler = async function(event) {
@@ -130,6 +128,21 @@ exports.handler = async function(event) {
     });
 
     const isPost = event.httpMethod === 'POST';
+    const isCalendar = !isPost && path.includes('/calendar');
+
+    // Serve availability from in-memory cache if available
+    if (isCalendar) {
+      const cached = getCachedAvail(url.toString());
+      if (cached) {
+        console.log('Availability served from cache');
+        return {
+          statusCode: 200,
+          headers: { ...cors, 'Content-Type': 'application/json' },
+          body: JSON.stringify(cached),
+        };
+      }
+    }
+
     console.log('Proxying ' + (isPost ? 'POST' : 'GET') + ' ' + url.toString());
 
     const guestyRes = await fetch(url.toString(), {
@@ -144,6 +157,11 @@ exports.handler = async function(event) {
 
     const responseText = await guestyRes.text();
     console.log('Guesty response ' + guestyRes.status + ':', responseText.slice(0, 200));
+
+    // Cache successful availability responses
+    if (isCalendar && guestyRes.status === 200) {
+      try { setCachedAvail(url.toString(), JSON.parse(responseText)); } catch(e) {}
+    }
 
     return {
       statusCode: guestyRes.status,
@@ -160,4 +178,3 @@ exports.handler = async function(event) {
     };
   }
 };
-  
