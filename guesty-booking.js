@@ -568,9 +568,20 @@ function renderCalendar(modal) {
     const isBooked  = calDay && calDay.status === 'booked';
     const isUnavail = calDay && calDay.status === 'unavailable';
     const selectingOut = modal._selecting === 'out';
-    // Booked dates are selectable as checkout only (turnover day = next guest check-in).
-    // Only the first booked date immediately after check-in qualifies — no gaps allowed.
-    const isValidCheckout = selectingOut && modal._checkIn && isBooked && dateStr > modal._checkIn;
+    // A booked date is only a valid checkout if every night between check-in and
+    // that date is available — no blocked nights in the range allowed.
+    let isValidCheckout = false;
+    if (selectingOut && modal._checkIn && isBooked && dateStr > modal._checkIn) {
+      let allClear = true;
+      let cur = new Date(modal._checkIn + 'T00:00:00');
+      cur.setDate(cur.getDate() + 1);
+      while (toDateStr(cur) < dateStr) {
+        const d2 = modal._calendarDays[toDateStr(cur)];
+        if (d2 && d2.status !== 'available') { allClear = false; break; }
+        cur.setDate(cur.getDate() + 1);
+      }
+      isValidCheckout = allClear;
+    }
     const isDisabled = isPast || isUnavail || (isBooked && !isValidCheckout);
     const isCI    = modal._checkIn  === dateStr;
     const isCO    = modal._checkOut === dateStr;
