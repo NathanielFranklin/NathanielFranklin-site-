@@ -567,10 +567,11 @@ function renderCalendar(modal) {
     const isPast    = dateStr < today;
     const isBooked  = calDay && calDay.status === 'booked';
     const isUnavail = calDay && calDay.status === 'unavailable';
-    // Booked dates are selectable as checkout (turnover day) but not as check-in.
-    // Unavailable (manually blocked) dates are never selectable.
     const selectingOut = modal._selecting === 'out';
-    const isDisabled = isPast || isUnavail || (!selectingOut && isBooked);
+    // Booked dates are selectable as checkout only (turnover day = next guest check-in).
+    // Only the first booked date immediately after check-in qualifies — no gaps allowed.
+    const isValidCheckout = selectingOut && modal._checkIn && isBooked && dateStr > modal._checkIn;
+    const isDisabled = isPast || isUnavail || (isBooked && !isValidCheckout);
     const isCI    = modal._checkIn  === dateStr;
     const isCO    = modal._checkOut === dateStr;
     const inRange = modal._checkIn && modal._checkOut &&
@@ -578,9 +579,9 @@ function renderCalendar(modal) {
     const isToday = dateStr === today;
 
     let cls = 'nf-cal-day';
-    if (isPast)                      cls += ' nf-cal-past';
-    else if (isUnavail)              cls += ' nf-cal-unavailable';
-    else if (isBooked && !selectingOut) cls += ' nf-cal-unavailable';
+    if (isPast)                            cls += ' nf-cal-past';
+    else if (isUnavail)                    cls += ' nf-cal-unavailable';
+    else if (isBooked && !isValidCheckout) cls += ' nf-cal-unavailable';
     if (isCI)        cls += ' nf-cal-checkin';
     else if (isCO)   cls += ' nf-cal-checkout';
     else if (inRange) cls += ' nf-cal-in-range';
@@ -636,9 +637,8 @@ function handleDayClick(modal, dateStr) {
     modal._checkIn   = dateStr;
     modal._checkOut  = null;
     modal._selecting = 'out';
-    // Set minNights from the selected check-in date specifically
-    const ciDay = modal._calendarDays[dateStr];
-    modal._minNights = (ciDay && ciDay.minNights > 0) ? ciDay.minNights : 1;
+    // minNights enforcement removed — Guesty quote API handles invalid stay lengths.
+    modal._minNights = 1;
     updateDateDisplay(modal);
     renderCalendar(modal);
     return;
