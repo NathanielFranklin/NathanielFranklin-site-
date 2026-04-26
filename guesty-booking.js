@@ -630,9 +630,9 @@ function handleDayClick(modal, dateStr) {
     modal._checkIn   = dateStr;
     modal._checkOut  = null;
     modal._selecting = 'out';
-    // Set minNights from the selected check-in date specifically
-    const ciDay = modal._calendarDays[dateStr];
-    modal._minNights = (ciDay && ciDay.minNights > 0) ? ciDay.minNights : 1;
+    // minNights enforcement removed — Guesty quote API handles invalid stay lengths.
+    // Blocking checkout dates here causes valid available nights to appear unavailable.
+    modal._minNights = 1;
     updateDateDisplay(modal);
     renderCalendar(modal);
     return;
