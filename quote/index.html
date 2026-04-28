@@ -3,9 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Quote Builder · Nathaniel Franklin</title>
+<title>Your Quote · Nathaniel Franklin</title>
+<meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
 <style>
   :root {
     --bone:     #F2EDE4;
@@ -27,171 +28,278 @@
     color: var(--bone);
     font-family: 'Source Serif 4', serif;
     min-height: 100vh;
-    display: flex;
-    flex-direction: column;
   }
 
-  /* ── LOCK SCREEN ── */
-  #lock-screen {
-    position: fixed;
-    inset: 0;
-    background: var(--darker);
+  /* ── LOADING / ERROR STATES ── */
+  #state-loading, #state-error {
+    min-height: 100vh;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    z-index: 999;
-    gap: 2rem;
+    gap: 1.5rem;
+    padding: 2rem;
+    text-align: center;
   }
 
-  #lock-screen h1 {
+  #state-error { display: none; }
+
+  .state-brand {
     font-family: 'Bebas Neue', sans-serif;
-    font-size: clamp(2rem, 5vw, 3.5rem);
-    letter-spacing: .12em;
+    font-size: 1.6rem;
+    letter-spacing: .14em;
     color: var(--bone);
   }
 
-  #lock-screen p {
+  .state-msg {
     font-family: 'Cormorant Garamond', serif;
     font-style: italic;
     color: var(--dust);
     font-size: 1.1rem;
-    letter-spacing: .06em;
+    max-width: 360px;
+    line-height: 1.7;
   }
 
-  .lock-form {
-    display: flex;
-    flex-direction: column;
-    gap: .75rem;
-    width: 280px;
-  }
-
-  .lock-form input {
-    background: rgba(242,237,228,.05);
+  .spinner {
+    width: 22px;
+    height: 22px;
     border: 1px solid rgba(212,202,184,.2);
-    color: var(--bone);
-    font-family: 'Source Serif 4', serif;
-    font-size: 1rem;
-    padding: .75rem 1rem;
-    letter-spacing: .08em;
-    outline: none;
-    text-align: center;
-    transition: border-color .2s;
+    border-top-color: var(--rust-pale);
+    border-radius: 50%;
+    animation: spin .8s linear infinite;
   }
 
-  .lock-form input:focus { border-color: var(--rust); }
-  .lock-form input::placeholder { color: rgba(242,237,228,.25); letter-spacing: .1em; }
-
-  .lock-form button {
-    background: var(--rust);
-    border: none;
-    color: var(--bone);
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 1.1rem;
-    letter-spacing: .15em;
-    padding: .8rem;
-    cursor: pointer;
-    transition: background .2s;
-  }
-
-  .lock-form button:hover { background: var(--rust-lt); }
-
-  #lock-error {
-    color: var(--rust-pale);
-    font-size: .85rem;
-    letter-spacing: .06em;
-    min-height: 1.2em;
-    text-align: center;
-  }
+  @keyframes spin { to { transform: rotate(360deg); } }
 
   /* ── MAIN LAYOUT ── */
-  #app {
+  #quote-page {
     display: none;
-    flex-direction: column;
     min-height: 100vh;
+    flex-direction: column;
   }
 
-  header {
-    border-bottom: 1px solid rgba(212,202,184,.12);
-    padding: 1.5rem 2.5rem;
+  /* ── HEADER ── */
+  .site-header {
+    padding: 1.75rem 2rem 1.5rem;
+    border-bottom: 1px solid rgba(212,202,184,.1);
     display: flex;
     align-items: center;
     justify-content: space-between;
   }
 
-  header .brand {
+  .site-header .brand {
     font-family: 'Bebas Neue', sans-serif;
-    font-size: 1.5rem;
+    font-size: 1.4rem;
     letter-spacing: .14em;
+    color: var(--bone);
+    text-decoration: none;
+  }
+
+  .site-header .tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--dust);
+    font-size: .9rem;
+    letter-spacing: .06em;
+  }
+
+  /* ── CONTENT ── */
+  .page-content {
+    flex: 1;
+    max-width: 780px;
+    margin: 0 auto;
+    width: 100%;
+    padding: 3.5rem 2rem 5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+
+  /* ── INTRO ── */
+  .quote-intro {
+    display: flex;
+    flex-direction: column;
+    gap: .6rem;
+  }
+
+  .quote-eyebrow {
+    font-size: .72rem;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--rust-pale);
+  }
+
+  .quote-headline {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    letter-spacing: .08em;
+    line-height: 1;
     color: var(--bone);
   }
 
-  header .brand span {
-    color: var(--rust-pale);
-    font-size: 1rem;
-    letter-spacing: .1em;
-    margin-left: 1rem;
-    font-family: 'Source Serif 4', serif;
+  .quote-sub {
+    font-family: 'Cormorant Garamond', serif;
     font-style: italic;
-    font-weight: 300;
-  }
-
-  header a.back {
     color: var(--dust);
+    font-size: 1.1rem;
+    letter-spacing: .04em;
+    line-height: 1.6;
+    margin-top: .3rem;
+  }
+
+  /* ── PERSONAL NOTE ── */
+  .personal-note {
+    border-left: 2px solid var(--rust);
+    padding: 1rem 1.25rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--bone);
+    line-height: 1.7;
+    letter-spacing: .03em;
+    background: rgba(139,58,26,.08);
+  }
+
+  .personal-note cite {
+    display: block;
+    margin-top: .6rem;
     font-size: .8rem;
-    letter-spacing: .1em;
+    letter-spacing: .12em;
     text-transform: uppercase;
-    text-decoration: none;
-    transition: color .2s;
+    font-style: normal;
+    color: var(--rust-pale);
+    font-family: 'Source Serif 4', serif;
   }
 
-  header a.back:hover { color: var(--bone); }
+  /* ── DIVIDER ── */
+  .divider {
+    border: none;
+    border-top: 1px solid rgba(212,202,184,.1);
+  }
 
-  main {
-    flex: 1;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+  /* ── QUOTE BREAKDOWN ── */
+  .quote-breakdown {
+    display: flex;
+    flex-direction: column;
     gap: 0;
-    max-width: 1100px;
-    margin: 0 auto;
-    width: 100%;
-    padding: 3rem 2rem;
-    gap: 4rem;
-    align-items: start;
   }
 
-  /* ── FORM PANEL ── */
-  .panel-label {
+  .breakdown-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 1.5rem;
+  }
+
+  .breakdown-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.2rem;
+    letter-spacing: .15em;
+    color: var(--dust);
+  }
+
+  .breakdown-dates {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--mid);
+    font-size: .92rem;
+    letter-spacing: .04em;
+  }
+
+  .breakdown-lines {
+    display: flex;
+    flex-direction: column;
+    gap: .7rem;
+  }
+
+  .bk-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: .95rem;
+    color: rgba(242,237,228,.65);
+    letter-spacing: .03em;
+    padding-bottom: .7rem;
+    border-bottom: 1px solid rgba(212,202,184,.07);
+  }
+
+  .bk-line:last-child { border-bottom: none; }
+
+  .bk-line.discount {
+    color: var(--rust-pale);
+  }
+
+  .bk-line.total-row {
+    color: var(--bone);
+    font-size: 1.05rem;
+    font-weight: 600;
+    border-top: 1px solid rgba(212,202,184,.18);
+    border-bottom: none;
+    padding-top: 1rem;
+    padding-bottom: 0;
+    margin-top: .5rem;
+  }
+
+  .total-amount {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: .06em;
+    color: var(--bone);
+  }
+
+  /* ── SAVINGS CALLOUT ── */
+  .savings-callout {
+    background: rgba(139,58,26,.18);
+    border: 1px solid rgba(139,58,26,.38);
+    padding: 1.1rem 1.3rem;
+    font-size: .9rem;
+    color: var(--bone);
+    line-height: 1.65;
+    letter-spacing: .03em;
+  }
+
+  .savings-callout strong {
+    font-size: 1.05rem;
+  }
+
+  /* ── BOOKING FORM ── */
+  .booking-section {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+  }
+
+  .section-title {
     font-family: 'Bebas Neue', sans-serif;
     font-size: 1.1rem;
     letter-spacing: .2em;
     color: var(--dust);
-    margin-bottom: 2rem;
-    padding-bottom: .75rem;
-    border-bottom: 1px solid rgba(212,202,184,.12);
+    padding-bottom: .85rem;
+    border-bottom: 1px solid rgba(212,202,184,.1);
   }
 
-  .field-group {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-    margin-bottom: 1.5rem;
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem 1.25rem;
   }
+
+  .form-grid .full-width { grid-column: 1 / -1; }
 
   .field {
     display: flex;
     flex-direction: column;
-    gap: .45rem;
+    gap: .4rem;
   }
 
   label {
-    font-size: .72rem;
+    font-size: .7rem;
     letter-spacing: .14em;
     text-transform: uppercase;
     color: var(--dust);
   }
 
-  input, select, textarea {
+  input[type="text"], input[type="email"], input[type="tel"] {
     background: rgba(242,237,228,.04);
     border: 1px solid rgba(212,202,184,.18);
     color: var(--bone);
@@ -201,397 +309,277 @@
     outline: none;
     transition: border-color .2s;
     width: 100%;
-    appearance: none;
   }
 
-  input:focus, select:focus, textarea:focus { border-color: var(--rust); }
-  input::placeholder, textarea::placeholder { color: rgba(242,237,228,.2); }
+  input:focus { border-color: var(--rust); }
+  input::placeholder { color: rgba(242,237,228,.2); }
 
-  select {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23A89880' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right .9rem center;
-    padding-right: 2.5rem;
-    cursor: pointer;
+  #nf-card-element {
+    padding: .6rem .9rem;
+    border: 1px solid rgba(212,202,184,.18);
+    transition: border-color .2s;
+    min-height: 46px;
   }
 
-  select option {
-    background: var(--dark);
-    color: var(--bone);
+  #nf-card-element.StripeElement--focus { border-color: var(--rust); }
+
+  .field-error {
+    color: var(--rust-pale);
+    font-size: .8rem;
+    letter-spacing: .04em;
+    min-height: 1em;
   }
 
-  textarea {
-    resize: vertical;
-    min-height: 80px;
-    font-size: .9rem;
-    line-height: 1.6;
+  /* ── CTA ── */
+  .book-cta {
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
   }
 
-  .date-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1rem;
-  }
-
-  /* Date inputs */
-  input[type="date"]::-webkit-calendar-picker-indicator {
-    filter: invert(.6) sepia(.2);
-    cursor: pointer;
-  }
-
-  /* ── BUTTONS ── */
-  .btn-primary {
+  #btn-complete {
     background: var(--rust);
     border: none;
     color: var(--bone);
     font-family: 'Bebas Neue', sans-serif;
-    font-size: 1.05rem;
-    letter-spacing: .15em;
-    padding: .9rem 1.5rem;
+    font-size: 1.2rem;
+    letter-spacing: .18em;
+    padding: 1.1rem 1.5rem;
     cursor: pointer;
     transition: background .2s;
     width: 100%;
-    margin-top: .5rem;
   }
 
-  .btn-primary:hover:not(:disabled) { background: var(--rust-lt); }
-  .btn-primary:disabled { opacity: .45; cursor: not-allowed; }
+  #btn-complete:hover:not(:disabled) { background: var(--rust-lt); }
+  #btn-complete:disabled { opacity: .45; cursor: not-allowed; }
 
-  .btn-secondary {
-    background: transparent;
-    border: 1px solid rgba(212,202,184,.25);
-    color: var(--dust);
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: .95rem;
-    letter-spacing: .15em;
-    padding: .75rem 1.5rem;
-    cursor: pointer;
-    transition: all .2s;
-    width: 100%;
-  }
-
-  .btn-secondary:hover { border-color: var(--dust); color: var(--bone); }
-
-  /* ── PREVIEW PANEL ── */
-  #preview-panel {
-    position: sticky;
-    top: 2rem;
-  }
-
-  .quote-card {
-    border: 1px solid rgba(212,202,184,.14);
-    padding: 2rem;
-    background: rgba(242,237,228,.03);
-    min-height: 200px;
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
-  }
-
-  .quote-empty {
+  .cta-note {
+    font-size: .78rem;
     color: var(--mid);
-    font-family: 'Cormorant Garamond', serif;
-    font-style: italic;
-    font-size: 1.1rem;
-    letter-spacing: .04em;
-    flex: 1;
+    letter-spacing: .06em;
+    text-align: center;
+    line-height: 1.5;
+  }
+
+  /* ── CONFIRMATION ── */
+  #confirm-view {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    text-align: center;
+    padding: 4rem 2rem;
+    min-height: 70vh;
+    justify-content: center;
+  }
+
+  .confirm-icon {
+    width: 56px;
+    height: 56px;
+    border: 1px solid rgba(139,58,26,.5);
     display: flex;
     align-items: center;
     justify-content: center;
-    text-align: center;
-    line-height: 1.7;
+    font-size: 1.5rem;
   }
 
-  .quote-property {
+  .confirm-headline {
     font-family: 'Bebas Neue', sans-serif;
-    font-size: 1.6rem;
+    font-size: clamp(2rem, 6vw, 3.5rem);
     letter-spacing: .1em;
     color: var(--bone);
-    border-bottom: 1px solid rgba(212,202,184,.12);
-    padding-bottom: 1rem;
+    line-height: 1;
   }
 
-  .quote-dates {
+  .confirm-sub {
     font-family: 'Cormorant Garamond', serif;
     font-style: italic;
     color: var(--dust);
-    font-size: 1rem;
-    letter-spacing: .05em;
+    font-size: 1.15rem;
+    max-width: 420px;
+    line-height: 1.7;
+    letter-spacing: .04em;
   }
 
-  .quote-line {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    font-size: .92rem;
-    color: rgba(242,237,228,.7);
-    letter-spacing: .03em;
-  }
-
-  .quote-line.discount { color: var(--rust-pale); }
-  .quote-line.total-line {
-    border-top: 1px solid rgba(212,202,184,.15);
-    padding-top: .85rem;
-    margin-top: .35rem;
-    font-weight: 600;
-    color: var(--bone);
-    font-size: 1rem;
-  }
-
-  .quote-total-amount {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 1.5rem;
-    letter-spacing: .06em;
-    color: var(--bone);
-  }
-
-  .quote-savings {
-    background: rgba(139,58,26,.2);
-    border: 1px solid rgba(139,58,26,.4);
-    padding: .75rem 1rem;
-    font-size: .85rem;
-    color: var(--bone);
-    line-height: 1.6;
-    letter-spacing: .03em;
-  }
-
-  .quote-note {
-    border-top: 1px solid rgba(212,202,184,.1);
-    padding-top: 1rem;
-    font-size: .87rem;
-    color: var(--dust);
-    font-style: italic;
-    font-family: 'Cormorant Garamond', serif;
-    line-height: 1.65;
-    letter-spacing: .03em;
-  }
-
-  /* ── URL OUTPUT ── */
-  .url-block {
-    margin-top: 1.5rem;
+  .confirm-code-wrap {
     display: flex;
     flex-direction: column;
-    gap: .75rem;
-  }
-
-  .url-display {
-    background: rgba(242,237,228,.04);
-    border: 1px solid rgba(212,202,184,.15);
-    padding: .75rem 1rem;
-    font-size: .78rem;
-    color: var(--dust);
-    letter-spacing: .03em;
-    word-break: break-all;
-    line-height: 1.5;
-    font-family: monospace;
-    min-height: 3rem;
-  }
-
-  .copy-btn {
-    background: transparent;
-    border: 1px solid rgba(139,58,26,.5);
-    color: var(--rust-pale);
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: .95rem;
-    letter-spacing: .15em;
-    padding: .65rem 1rem;
-    cursor: pointer;
-    transition: all .2s;
-    text-align: center;
-  }
-
-  .copy-btn:hover { background: rgba(139,58,26,.15); border-color: var(--rust-lt); color: var(--bone); }
-  .copy-btn.copied { border-color: #4a9b4a; color: #7bc47b; }
-
-  .mailto-btn {
-    display: block;
-    background: transparent;
-    border: 1px solid rgba(212,202,184,.18);
-    color: var(--dust);
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: .9rem;
-    letter-spacing: .15em;
-    padding: .65rem 1rem;
-    cursor: pointer;
-    transition: all .2s;
-    text-align: center;
-    text-decoration: none;
-  }
-
-  .mailto-btn:hover { border-color: var(--dust); color: var(--bone); }
-
-  /* ── LOADING STATE ── */
-  .quote-loading {
-    display: flex;
+    gap: .4rem;
     align-items: center;
-    gap: .75rem;
-    color: var(--dust);
-    font-style: italic;
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1rem;
   }
 
-  .spinner {
-    width: 18px;
-    height: 18px;
-    border: 1px solid rgba(212,202,184,.2);
-    border-top-color: var(--rust-pale);
-    border-radius: 50%;
-    animation: spin .8s linear infinite;
-    flex-shrink: 0;
-  }
-
-  @keyframes spin { to { transform: rotate(360deg); } }
-
-  /* ── EXPIRY NOTE ── */
-  .expiry-note {
-    font-size: .75rem;
-    color: var(--mid);
-    letter-spacing: .06em;
+  .confirm-code-label {
+    font-size: .7rem;
+    letter-spacing: .18em;
     text-transform: uppercase;
+    color: var(--dust);
+  }
+
+  .confirm-code {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: .18em;
+    color: var(--rust-pale);
+    background: rgba(139,58,26,.12);
+    border: 1px solid rgba(139,58,26,.3);
+    padding: .6rem 1.5rem;
+  }
+
+  .confirm-back {
+    color: var(--dust);
+    font-size: .82rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(212,202,184,.2);
+    padding-bottom: .1rem;
+    transition: color .2s, border-color .2s;
+  }
+
+  .confirm-back:hover { color: var(--bone); border-color: var(--bone); }
+
+  /* ── FOOTER ── */
+  .site-footer {
+    border-top: 1px solid rgba(212,202,184,.08);
+    padding: 1.75rem 2rem;
     text-align: center;
-    padding-top: .25rem;
+    font-size: .75rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--mid);
   }
 
   /* ── RESPONSIVE ── */
-  @media (max-width: 780px) {
-    main {
-      grid-template-columns: 1fr;
-      gap: 2.5rem;
-      padding: 2rem 1.25rem;
-    }
-    #preview-panel { position: static; }
-    header { padding: 1.2rem 1.25rem; }
+  @media (max-width: 600px) {
+    .page-content { padding: 2.5rem 1.25rem 4rem; }
+    .form-grid { grid-template-columns: 1fr; }
+    .form-grid .full-width { grid-column: 1; }
+    .site-header { padding: 1.25rem; }
+    .breakdown-header { flex-direction: column; gap: .3rem; }
   }
 </style>
 </head>
 <body>
 
-<!-- ── LOCK SCREEN ── -->
-<div id="lock-screen">
-  <div>
-    <h1>Nathaniel Franklin</h1>
-    <p style="text-align:center; margin-top:.5rem;">Quote Builder · Internal</p>
-  </div>
-  <div class="lock-form">
-    <input type="password" id="lock-input" placeholder="PASSWORD" autocomplete="current-password">
-    <button onclick="checkPassword()">Enter</button>
-    <div id="lock-error"></div>
-  </div>
+<!-- LOADING -->
+<div id="state-loading">
+  <div class="state-brand">Nathaniel Franklin</div>
+  <div class="spinner"></div>
+  <div class="state-msg">Pulling up your quote…</div>
 </div>
 
-<!-- ── APP ── -->
-<div id="app">
-  <header>
-    <div class="brand">Nathaniel Franklin <span>Quote Builder</span></div>
-    <a href="/" class="back">← Back to Site</a>
+<!-- ERROR -->
+<div id="state-error">
+  <div class="state-brand">Nathaniel Franklin</div>
+  <div class="state-msg" id="error-msg">Something went wrong loading this quote.</div>
+  <a href="/" style="color:var(--rust-pale); font-size:.85rem; letter-spacing:.08em;">Return to Site →</a>
+</div>
+
+<!-- QUOTE PAGE -->
+<div id="quote-page">
+  <header class="site-header">
+    <a href="/" class="brand">Nathaniel Franklin</a>
+    <span class="tagline">Stay in the West</span>
   </header>
 
-  <main>
-    <!-- LEFT: Form -->
-    <div id="form-panel">
-      <div class="panel-label">Build Quote</div>
+  <!-- BOOKING FORM VIEW -->
+  <div id="booking-view">
+    <div class="page-content">
 
-      <div class="field-group">
-        <div class="field">
-          <label for="prop-select">Property</label>
-          <select id="prop-select">
-            <option value="">— Select Property —</option>
-            <option value="gallery-house">Gallery House</option>
-            <option value="carriage-house">Carriage House</option>
-            <option value="casita">The Casita</option>
-            <option value="bunkhouse">Capulin Volcano View</option>
-          </select>
+      <!-- Intro -->
+      <div class="quote-intro">
+        <div class="quote-eyebrow">Your Personal Quote</div>
+        <div class="quote-headline" id="prop-headline">Gallery House</div>
+        <div class="quote-sub" id="prop-sub">Northeastern New Mexico</div>
+      </div>
+
+      <!-- Personal note if present -->
+      <div class="personal-note" id="personal-note-block" style="display:none;">
+        <span id="personal-note-text"></span>
+        <cite>— Nathaniel Franklin</cite>
+      </div>
+
+      <hr class="divider">
+
+      <!-- Quote breakdown -->
+      <div class="quote-breakdown">
+        <div class="breakdown-header">
+          <div class="breakdown-title">Quote Breakdown</div>
+          <div class="breakdown-dates" id="quote-dates-label"></div>
         </div>
+        <div class="breakdown-lines" id="breakdown-lines">
+          <!-- populated by JS -->
+        </div>
+      </div>
 
-        <div class="date-row">
+      <!-- Savings callout -->
+      <div class="savings-callout" id="savings-callout" style="display:none;"></div>
+
+      <hr class="divider">
+
+      <!-- Guest Info + Payment -->
+      <div class="booking-section">
+        <div class="section-title">Complete Your Booking</div>
+
+        <div class="form-grid">
           <div class="field">
-            <label for="checkin">Check-in</label>
-            <input type="date" id="checkin">
+            <label for="nf-first">First Name</label>
+            <input type="text" id="nf-first" placeholder="First">
           </div>
           <div class="field">
-            <label for="checkout">Check-out</label>
-            <input type="date" id="checkout">
+            <label for="nf-last">Last Name</label>
+            <input type="text" id="nf-last" placeholder="Last">
+          </div>
+          <div class="field full-width">
+            <label for="nf-email">Email</label>
+            <input type="email" id="nf-email" placeholder="you@email.com">
+          </div>
+          <div class="field full-width">
+            <label for="nf-phone">Phone</label>
+            <input type="tel" id="nf-phone" placeholder="+1 555 000 0000">
+          </div>
+          <div class="field full-width">
+            <label>Card Details</label>
+            <div id="nf-card-element"></div>
           </div>
         </div>
 
-        <div class="field">
-          <label for="guests">Guests</label>
-          <select id="guests">
-            <option value="1">1 Guest</option>
-            <option value="2" selected>2 Guests</option>
-            <option value="3">3 Guests</option>
-            <option value="4">4 Guests</option>
-            <option value="5">5 Guests</option>
-            <option value="6">6 Guests</option>
-          </select>
-        </div>
+        <div class="field-error" id="form-error"></div>
 
-        <div class="field">
-          <label for="custom-note">Custom Note <span style="opacity:.5; font-size:.7rem;">(optional)</span></label>
-          <textarea id="custom-note" placeholder="e.g. Congrats on your anniversary — the Casita is all yours. Let us know if you need anything."></textarea>
+        <div class="book-cta">
+          <button id="btn-complete" disabled>Complete Reservation →</button>
+          <div class="cta-note">
+            You'll be charged the full amount now. Booking goes directly into our calendar — no Airbnb fees.
+          </div>
         </div>
       </div>
 
-      <button class="btn-primary" id="btn-get-quote" onclick="fetchQuote()">Get Quote</button>
     </div>
+  </div>
 
-    <!-- RIGHT: Preview -->
-    <div id="preview-panel">
-      <div class="panel-label">Quote Preview</div>
-
-      <div class="quote-card" id="quote-card">
-        <div class="quote-empty" id="quote-empty">
-          Select a property and dates<br>to generate a quote.
-        </div>
-      </div>
-
-      <div class="url-block" id="url-block" style="display:none;">
-        <div class="url-display" id="url-display"></div>
-        <button class="copy-btn" id="copy-btn" onclick="copyUrl()">Copy Quote Link</button>
-        <a class="mailto-btn" id="mailto-btn" href="#" target="_blank">Open in Mail App →</a>
-        <div class="expiry-note">Quote links do not expire — pricing may change</div>
-      </div>
+  <!-- CONFIRMATION VIEW -->
+  <div id="confirm-view">
+    <div class="confirm-icon">✓</div>
+    <div class="confirm-headline">You're Booked.</div>
+    <div class="confirm-sub">
+      A confirmation email is on its way. We're looking forward to having you at <span id="confirm-prop-name"></span>.
     </div>
-  </main>
+    <div class="confirm-code-wrap">
+      <div class="confirm-code-label">Confirmation Code</div>
+      <div class="confirm-code" id="confirm-code"></div>
+    </div>
+    <a href="/" class="confirm-back">← Back to Nathaniel Franklin</a>
+  </div>
+
+  <footer class="site-footer">
+    © 2026 Nathaniel Franklin · Northeastern New Mexico
+  </footer>
 </div>
 
 <script>
-// ── PASSWORD ──────────────────────────────────────────────────────────────────
-// Change QUOTE_PASS to whatever password you want.
-// For stronger security, move this check to a Netlify Edge Function.
-const QUOTE_PASS = 'ranchtime2026';
-
-function checkPassword() {
-  const val = document.getElementById('lock-input').value;
-  if (val === QUOTE_PASS) {
-    document.getElementById('lock-screen').style.display = 'none';
-    document.getElementById('app').style.display = 'flex';
-    document.getElementById('app').style.flexDirection = 'column';
-    // Set default checkin to tomorrow
-    const tomorrow = new Date();
-    tomorrow.setDate(tomorrow.getDate() + 1);
-    const dayAfter = new Date(tomorrow);
-    dayAfter.setDate(dayAfter.getDate() + 3);
-    document.getElementById('checkin').value = toDateStr(tomorrow);
-    document.getElementById('checkout').value = toDateStr(dayAfter);
-  } else {
-    const err = document.getElementById('lock-error');
-    err.textContent = 'Incorrect password.';
-    document.getElementById('lock-input').value = '';
-    document.getElementById('lock-input').focus();
-  }
-}
-
-document.getElementById('lock-input').addEventListener('keydown', e => {
-  if (e.key === 'Enter') checkPassword();
-});
-
-// ── QUOTE STATE ───────────────────────────────────────────────────────────────
-let currentQuote = null;
-let currentParams = null;
-
+// ── CONFIG ────────────────────────────────────────────────────────────────────
 const PROXY_BASE = '/.netlify/functions/guesty';
+const STRIPE_PK  = 'pk_live_51QNJjTLWkIrYPcBlR0Jq16lRdBiSRn3TjcCpIBLopzuVTpTdKatbhLxOi1C9ms9hkG5Qy6FMxrmW6UqJEuZGiKDj00U6OCkndt';
 
 const PROPERTIES = {
   'gallery-house':  '673b92cd084d66001239b814',
@@ -607,40 +595,36 @@ const PROPERTY_NAMES = {
   'bunkhouse':      'Capulin Volcano View',
 };
 
-async function apiPost(path, body) {
-  const url = new URL(PROXY_BASE, window.location.origin);
-  url.searchParams.set('path', path);
-  const res = await fetch(url.toString(), {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(body),
-  });
-  if (!res.ok) {
-    const err = await res.json().catch(() => ({}));
-    const msg = err.error?.message || err.message || 'API error ' + res.status;
-    throw new Error(msg);
+const PROPERTY_SUBS = {
+  'gallery-house':  '1890s Victorian · Raton, NM · Sleeps 6',
+  'carriage-house': '1800s Brick Carriage House · Raton, NM · Sleeps 4',
+  'casita':         'Mid-Century · Raton, NM · Sleeps 4 · Pet-Friendly',
+  'bunkhouse':      'Des Moines, NM · Sleeps 6 · Capulin Volcano · Dark Skies',
+};
+
+// ── STATE ─────────────────────────────────────────────────────────────────────
+let _quote = null;
+let _params = null;
+let _stripe = null;
+let _elements = null;
+
+// ── INIT ──────────────────────────────────────────────────────────────────────
+window.addEventListener('DOMContentLoaded', async () => {
+  const sp = new URLSearchParams(window.location.search);
+  const prop     = sp.get('property');
+  const checkin  = sp.get('checkin');
+  const checkout = sp.get('checkout');
+  const guests   = parseInt(sp.get('guests') || '2');
+  const note     = sp.get('note') || '';
+
+  if (!prop || !checkin || !checkout || !PROPERTIES[prop]) {
+    return showError('This quote link is missing required information. Please contact Nathaniel for a new link.');
   }
-  return res.json();
-}
 
-async function fetchQuote() {
-  const prop     = document.getElementById('prop-select').value;
-  const checkin  = document.getElementById('checkin').value;
-  const checkout = document.getElementById('checkout').value;
-  const guests   = parseInt(document.getElementById('guests').value);
-  const note     = document.getElementById('custom-note').value.trim();
-
-  if (!prop)    return showError('Please select a property.');
-  if (!checkin) return showError('Please select a check-in date.');
-  if (!checkout || checkout <= checkin) return showError('Check-out must be after check-in.');
-
-  const btn = document.getElementById('btn-get-quote');
-  btn.disabled = true;
-  btn.textContent = 'Fetching…';
-
-  showLoading();
+  _params = { prop, checkin, checkout, guests, note };
 
   try {
+    // Fetch quote
     const propertyId = PROPERTIES[prop];
     const data = await apiPost('/reservations/quotes', {
       listingId:            propertyId,
@@ -655,7 +639,7 @@ async function fetchQuote() {
     const nights      = days.length;
     const nightlyRate = nights > 0 ? (money.fareAccommodation ?? 0) / nights : 0;
 
-    currentQuote = {
+    _quote = {
       nightlyRate,
       nights,
       fees:         money.totalFees     ?? 0,
@@ -663,25 +647,42 @@ async function fetchQuote() {
       total:        money.subTotalPrice ?? money.fareAccommodation ?? 0,
       currency:     money.currency      ?? 'USD',
       ratePlanName: ratePlanObj?.ratePlan?.name ?? ratePlanObj?.name ?? '',
-      raw: data,
+      raw:          data,
     };
 
-    currentParams = { prop, checkin, checkout, guests, note };
-    renderQuotePreview(currentQuote, prop, checkin, checkout, guests, note);
-    renderUrl(prop, checkin, checkout, guests, note);
+    renderPage(_quote, _params);
+    initStripe(_quote);
 
-  } catch (err) {
-    showError(err.message || 'Could not fetch quote. Check dates and try again.');
-  } finally {
-    btn.disabled = false;
-    btn.textContent = 'Get Quote';
+  } catch(err) {
+    let msg = 'Unable to load this quote. The dates may no longer be available.';
+    if (err.message.includes('not available') || err.message.includes('LISTING_IS_NOT_AVAILABLE')) {
+      msg = 'These dates are no longer available. Please contact Nathaniel for updated availability.';
+    }
+    showError(msg);
   }
-}
+});
 
-// ── RENDER ───────────────────────────────────────────────────────────────────
+// ── RENDER PAGE ───────────────────────────────────────────────────────────────
+function renderPage(quote, params) {
+  const { prop, checkin, checkout, guests, note } = params;
 
-function renderQuotePreview(quote, prop, checkin, checkout, guests, note) {
-  const nights      = quote.nights;
+  // Headline
+  document.getElementById('prop-headline').textContent = PROPERTY_NAMES[prop];
+  document.getElementById('prop-sub').textContent = PROPERTY_SUBS[prop];
+  document.title = `Your Quote · ${PROPERTY_NAMES[prop]} · Nathaniel Franklin`;
+
+  // Personal note
+  if (note) {
+    document.getElementById('personal-note-text').textContent = note;
+    document.getElementById('personal-note-block').style.display = 'block';
+  }
+
+  // Dates label
+  document.getElementById('quote-dates-label').textContent =
+    `${fmtDate(checkin)} – ${fmtDate(checkout)}`;
+
+  // Breakdown
+  const nights = quote.nights;
   const accommodation = quote.nightlyRate * nights;
 
   const planDiscounts = {
@@ -695,100 +696,175 @@ function renderQuotePreview(quote, prop, checkin, checkout, guests, note) {
   };
   const planKey     = (quote.ratePlanName || '').toLowerCase().substring(0, 20);
   const discountPct = Object.entries(planDiscounts).find(([k]) => planKey.startsWith(k))?.[1] ?? 0;
-  const discountAmount  = discountPct > 0 ? Math.round(accommodation * discountPct / (100 - discountPct)) : 0;
-  const airbnbServiceFee = Math.round(accommodation * 0.14);
-  const totalSavings    = discountAmount + airbnbServiceFee;
+  const discountAmt = discountPct > 0 ? Math.round(accommodation * discountPct / (100 - discountPct)) : 0;
+  const airbnbFee   = Math.round(accommodation * 0.14);
+  const totalSavings = discountAmt + airbnbFee;
 
-  const fmt = (n) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 0, maximumFractionDigits: 0 }).format(n);
-  const fmtDate = (s) => new Date(s + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-
-  document.getElementById('quote-card').innerHTML = `
-    <div class="quote-property">${PROPERTY_NAMES[prop]}</div>
-    <div class="quote-dates">${fmtDate(checkin)} – ${fmtDate(checkout)} · ${nights} night${nights !== 1 ? 's' : ''} · ${guests} guest${guests !== 1 ? 's' : ''}</div>
-    <div style="display:flex; flex-direction:column; gap:.5rem;">
-      <div class="quote-line"><span>${fmt(quote.nightlyRate)} × ${nights} night${nights !== 1 ? 's' : ''}</span><span>${fmt(accommodation)}</span></div>
-      ${discountPct > 0 ? `<div class="quote-line discount"><span>${discountPct}% direct booking discount</span><span>−${fmt(discountAmount)}</span></div>` : ''}
-      ${quote.fees  ? `<div class="quote-line"><span>Fees</span><span>${fmt(quote.fees)}</span></div>` : ''}
-      ${quote.taxes ? `<div class="quote-line"><span>Taxes</span><span>${fmt(quote.taxes)}</span></div>` : ''}
-      <div class="quote-line total-line"><span>Total</span><span class="quote-total-amount">${fmt(quote.total)}</span></div>
+  const lines = document.getElementById('breakdown-lines');
+  lines.innerHTML = `
+    <div class="bk-line">
+      <span>${fmt(quote.nightlyRate)} × ${nights} night${nights !== 1 ? 's' : ''}</span>
+      <span>${fmt(accommodation)}</span>
     </div>
-    ${totalSavings > 0 ? `<div class="quote-savings">Saving approximately <strong>${fmt(totalSavings)}</strong> vs. Airbnb — ${discountPct}% direct discount plus no service fees.</div>` : ''}
-    ${note ? `<div class="quote-note">"${note}"</div>` : ''}
+    ${discountPct > 0 ? `<div class="bk-line discount"><span>${discountPct}% direct booking discount</span><span>−${fmt(discountAmt)}</span></div>` : ''}
+    ${quote.fees  ? `<div class="bk-line"><span>Fees</span><span>${fmt(quote.fees)}</span></div>` : ''}
+    ${quote.taxes ? `<div class="bk-line"><span>Taxes</span><span>${fmt(quote.taxes)}</span></div>` : ''}
+    <div class="bk-line total-row">
+      <span>Total</span>
+      <span class="total-amount">${fmt(quote.total)}</span>
+    </div>
   `;
+
+  // Savings callout
+  if (totalSavings > 0) {
+    const sc = document.getElementById('savings-callout');
+    sc.style.display = 'block';
+    sc.innerHTML = `You're saving approximately <strong>${fmt(totalSavings)}</strong> by booking directly — that's your ${discountPct}% direct discount plus no Airbnb service fees.`;
+  }
+
+  // Show page
+  document.getElementById('state-loading').style.display = 'none';
+  document.getElementById('quote-page').style.display = 'flex';
+  document.getElementById('quote-page').style.flexDirection = 'column';
 }
 
-function renderUrl(prop, checkin, checkout, guests, note) {
-  const base = window.location.origin + '/quote';
-  const params = new URLSearchParams({
-    property: prop,
-    checkin,
-    checkout,
-    guests,
+// ── STRIPE ────────────────────────────────────────────────────────────────────
+function initStripe(quote) {
+  const script = document.createElement('script');
+  script.src = 'https://js.stripe.com/v3/';
+  script.onload = () => mountStripe(quote);
+  document.head.appendChild(script);
+}
+
+function mountStripe(quote) {
+  _stripe = Stripe(STRIPE_PK);
+  _elements = _stripe.elements({
+    appearance: stripeAppearance(),
+    mode: 'payment',
+    amount: Math.round(quote.total * 100),
+    currency: 'usd',
   });
-  if (note) params.set('note', note);
-  const fullUrl = base + '?' + params.toString();
 
-  document.getElementById('url-display').textContent = fullUrl;
-  document.getElementById('url-block').style.display = 'flex';
-  document.getElementById('url-block').style.flexDirection = 'column';
+  const payment = _elements.create('payment', { layout: 'tabs' });
+  payment.mount('#nf-card-element');
+  payment.on('change', e => {
+    document.getElementById('btn-complete').disabled = !e.complete;
+  });
 
-  // Build mailto
-  const propName = PROPERTY_NAMES[prop];
-  const fmtDate = (s) => new Date(s + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-  const subject = encodeURIComponent(`Your Stay at ${propName}`);
-  const body = encodeURIComponent(
-    `Hi,\n\nHere's your personalized quote for ${propName}:\n\n${fullUrl}\n\nClick the link to review your dates and complete your booking.\n\nLet me know if you have any questions.\n\nNathaniel Franklin\nnathanielfranklin.com`
-  );
-  document.getElementById('mailto-btn').href = `mailto:?subject=${subject}&body=${body}`;
+  document.getElementById('btn-complete').addEventListener('click', handleBook);
 }
 
-function showLoading() {
-  document.getElementById('url-block').style.display = 'none';
-  document.getElementById('quote-card').innerHTML = `
-    <div class="quote-loading">
-      <div class="spinner"></div>
-      <span>Fetching live quote…</span>
-    </div>
-  `;
+async function handleBook() {
+  const first = document.getElementById('nf-first').value.trim();
+  const last  = document.getElementById('nf-last').value.trim();
+  const email = document.getElementById('nf-email').value.trim();
+  const phone = document.getElementById('nf-phone').value.trim();
+  const errEl = document.getElementById('form-error');
+
+  errEl.textContent = '';
+
+  if (!first || !last)             return errEl.textContent = 'Please enter your full name.';
+  if (!email || !email.includes('@')) return errEl.textContent = 'Please enter a valid email address.';
+  if (!phone)                         return errEl.textContent = 'Please enter a phone number.';
+
+  const btn = document.getElementById('btn-complete');
+  btn.disabled = true;
+  btn.textContent = 'Processing…';
+
+  try {
+    const { confirmationToken, error } = await _stripe.createConfirmationToken({
+      elements: _elements,
+      params: {
+        payment_method_data: {
+          billing_details: { name: first + ' ' + last, email },
+        },
+      },
+    });
+
+    if (error) throw new Error(error.message);
+
+    const quoteId = _quote.raw?._id;
+    if (!quoteId) throw new Error('Quote ID missing — please reload the page and try again.');
+
+    const reservationRes = await apiPost(`/reservations/quotes/${quoteId}/instant-charge`, {
+      confirmationTokenId: confirmationToken.id,
+      guest: {
+        firstName: first,
+        lastName:  last,
+        email,
+        phone,
+      },
+    });
+
+    // Show confirmation
+    document.getElementById('confirm-prop-name').textContent = PROPERTY_NAMES[_params.prop];
+    document.getElementById('confirm-code').textContent = reservationRes.confirmationCode;
+    document.getElementById('booking-view').style.display = 'none';
+    document.getElementById('confirm-view').style.display = 'flex';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  } catch(err) {
+    btn.disabled = false;
+    btn.textContent = 'Complete Reservation →';
+    errEl.textContent = err.message || 'Something went wrong. Please try again.';
+  }
+}
+
+// ── STRIPE APPEARANCE ─────────────────────────────────────────────────────────
+function stripeAppearance() {
+  return {
+    theme: 'night',
+    variables: {
+      colorPrimary:         '#8B3A1A',
+      colorBackground:      'rgba(242,237,228,0.04)',
+      colorText:            '#F2EDE4',
+      colorDanger:          '#C4724A',
+      fontFamily:           "'Source Serif 4', serif",
+      borderRadius:         '0px',
+      colorTextPlaceholder: 'rgba(242,237,228,0.25)',
+    },
+    rules: {
+      '.Input': { border: '1px solid rgba(212,202,184,0.18)', boxShadow: 'none', padding: '0.65rem 0.85rem' },
+      '.Input:focus': { border: '1px solid #8B3A1A' },
+    },
+  };
+}
+
+// ── HELPERS ───────────────────────────────────────────────────────────────────
+async function apiPost(path, body) {
+  const url = new URL(PROXY_BASE, window.location.origin);
+  url.searchParams.set('path', path);
+  const res = await fetch(url.toString(), {
+    method:  'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body:    JSON.stringify(body),
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}));
+    const msg = err.error?.message || err.message || 'API error ' + res.status;
+    throw new Error(msg);
+  }
+  return res.json();
+}
+
+function fmt(n) {
+  return new Intl.NumberFormat('en-US', {
+    style: 'currency', currency: 'USD',
+    minimumFractionDigits: 0, maximumFractionDigits: 0
+  }).format(n);
+}
+
+function fmtDate(s) {
+  return new Date(s + 'T00:00:00').toLocaleDateString('en-US', {
+    month: 'long', day: 'numeric', year: 'numeric'
+  });
 }
 
 function showError(msg) {
-  document.getElementById('url-block').style.display = 'none';
-  document.getElementById('quote-card').innerHTML = `
-    <div style="color:var(--rust-pale); font-size:.9rem; letter-spacing:.04em; line-height:1.6;">${msg}</div>
-  `;
+  document.getElementById('state-loading').style.display = 'none';
+  document.getElementById('error-msg').textContent = msg;
+  document.getElementById('state-error').style.display = 'flex';
 }
-
-// ── COPY ─────────────────────────────────────────────────────────────────────
-function copyUrl() {
-  const url = document.getElementById('url-display').textContent;
-  navigator.clipboard.writeText(url).then(() => {
-    const btn = document.getElementById('copy-btn');
-    btn.textContent = '✓ Copied';
-    btn.classList.add('copied');
-    setTimeout(() => {
-      btn.textContent = 'Copy Quote Link';
-      btn.classList.remove('copied');
-    }, 2500);
-  });
-}
-
-// ── UTILS ─────────────────────────────────────────────────────────────────────
-function toDateStr(date) {
-  return date.toISOString().split('T')[0];
-}
-
-// Auto-fetch on field changes
-['prop-select','checkin','checkout','guests'].forEach(id => {
-  document.getElementById(id).addEventListener('change', () => {
-    if (currentQuote) {
-      // Reset preview when inputs change
-      document.getElementById('url-block').style.display = 'none';
-      document.getElementById('quote-card').innerHTML = `<div class="quote-empty">Press Get Quote to refresh.</div>`;
-      currentQuote = null;
-    }
-  });
-});
 </script>
 </body>
 </html>
