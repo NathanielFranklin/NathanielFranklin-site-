@@ -19,447 +19,106 @@
     --dust:     #A89880;
     --line:     #D4CAB8;
   }
-
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--darker); color: var(--bone); font-family: 'Source Serif 4', serif; min-height: 100vh; display: flex; flex-direction: column; }
 
-  body {
-    background: var(--darker);
-    color: var(--bone);
-    font-family: 'Source Serif 4', serif;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-  }
-
-  /* ── LOCK SCREEN ── */
-  #lock-screen {
-    position: fixed;
-    inset: 0;
-    background: var(--darker);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    z-index: 999;
-    gap: 2rem;
-  }
-
-  #lock-screen h1 {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: clamp(2rem, 5vw, 3.5rem);
-    letter-spacing: .12em;
-    color: var(--bone);
-  }
-
-  #lock-screen p {
-    font-family: 'Cormorant Garamond', serif;
-    font-style: italic;
-    color: var(--dust);
-    font-size: 1.1rem;
-    letter-spacing: .06em;
-  }
-
-  .lock-form {
-    display: flex;
-    flex-direction: column;
-    gap: .75rem;
-    width: 280px;
-  }
-
-  .lock-form input {
-    background: rgba(242,237,228,.05);
-    border: 1px solid rgba(212,202,184,.2);
-    color: var(--bone);
-    font-family: 'Source Serif 4', serif;
-    font-size: 1rem;
-    padding: .75rem 1rem;
-    letter-spacing: .08em;
-    outline: none;
-    text-align: center;
-    transition: border-color .2s;
-  }
-
+  /* LOCK */
+  #lock-screen { position: fixed; inset: 0; background: var(--darker); display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 999; gap: 2rem; }
+  #lock-screen h1 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(2rem,5vw,3.5rem); letter-spacing: .12em; color: var(--bone); }
+  #lock-screen p { font-family: 'Cormorant Garamond', serif; font-style: italic; color: var(--dust); font-size: 1.1rem; letter-spacing: .06em; }
+  .lock-form { display: flex; flex-direction: column; gap: .75rem; width: 280px; }
+  .lock-form input { background: rgba(242,237,228,.05); border: 1px solid rgba(212,202,184,.2); color: var(--bone); font-family: 'Source Serif 4', serif; font-size: 1rem; padding: .75rem 1rem; letter-spacing: .08em; outline: none; text-align: center; transition: border-color .2s; }
   .lock-form input:focus { border-color: var(--rust); }
   .lock-form input::placeholder { color: rgba(242,237,228,.25); letter-spacing: .1em; }
-
-  .lock-form button {
-    background: var(--rust);
-    border: none;
-    color: var(--bone);
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 1.1rem;
-    letter-spacing: .15em;
-    padding: .8rem;
-    cursor: pointer;
-    transition: background .2s;
-  }
-
+  .lock-form button { background: var(--rust); border: none; color: var(--bone); font-family: 'Bebas Neue', sans-serif; font-size: 1.1rem; letter-spacing: .15em; padding: .8rem; cursor: pointer; transition: background .2s; }
   .lock-form button:hover { background: var(--rust-lt); }
+  #lock-error { color: var(--rust-pale); font-size: .85rem; letter-spacing: .06em; min-height: 1.2em; text-align: center; }
 
-  #lock-error {
-    color: var(--rust-pale);
-    font-size: .85rem;
-    letter-spacing: .06em;
-    min-height: 1.2em;
-    text-align: center;
-  }
-
-  /* ── MAIN LAYOUT ── */
-  #app {
-    display: none;
-    flex-direction: column;
-    min-height: 100vh;
-  }
-
-  header {
-    border-bottom: 1px solid rgba(212,202,184,.12);
-    padding: 1.5rem 2.5rem;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  header .brand {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 1.5rem;
-    letter-spacing: .14em;
-    color: var(--bone);
-  }
-
-  header .brand span {
-    color: var(--rust-pale);
-    font-size: 1rem;
-    letter-spacing: .1em;
-    margin-left: 1rem;
-    font-family: 'Source Serif 4', serif;
-    font-style: italic;
-    font-weight: 300;
-  }
-
-  header a.back {
-    color: var(--dust);
-    font-size: .8rem;
-    letter-spacing: .1em;
-    text-transform: uppercase;
-    text-decoration: none;
-    transition: color .2s;
-  }
-
+  /* APP */
+  #app { display: none; flex-direction: column; min-height: 100vh; }
+  header { border-bottom: 1px solid rgba(212,202,184,.12); padding: 1.5rem 2.5rem; display: flex; align-items: center; justify-content: space-between; }
+  header .brand { font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; letter-spacing: .14em; color: var(--bone); }
+  header .brand span { color: var(--rust-pale); font-size: 1rem; letter-spacing: .1em; margin-left: 1rem; font-family: 'Source Serif 4', serif; font-style: italic; font-weight: 300; }
+  header a.back { color: var(--dust); font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; transition: color .2s; }
   header a.back:hover { color: var(--bone); }
+  main { flex: 1; display: grid; grid-template-columns: 1fr 1fr; max-width: 1160px; margin: 0 auto; width: 100%; padding: 3rem 2rem; gap: 4rem; align-items: start; }
 
-  main {
-    flex: 1;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0;
-    max-width: 1100px;
-    margin: 0 auto;
-    width: 100%;
-    padding: 3rem 2rem;
-    gap: 4rem;
-    align-items: start;
-  }
+  /* LABELS + FIELDS */
+  .panel-label { font-family: 'Bebas Neue', sans-serif; font-size: 1.1rem; letter-spacing: .2em; color: var(--dust); margin-bottom: 2rem; padding-bottom: .75rem; border-bottom: 1px solid rgba(212,202,184,.12); }
+  .field { display: flex; flex-direction: column; gap: .45rem; margin-bottom: 1.25rem; }
+  label { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--dust); }
+  select, textarea { background: rgba(242,237,228,.04); border: 1px solid rgba(212,202,184,.18); color: var(--bone); font-family: 'Source Serif 4', serif; font-size: .95rem; padding: .7rem .9rem; outline: none; transition: border-color .2s; width: 100%; appearance: none; }
+  select:focus, textarea:focus { border-color: var(--rust); }
+  select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23A89880' stroke-width='1.5' fill='none'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right .9rem center; padding-right: 2.5rem; cursor: pointer; }
+  select option { background: var(--dark); color: var(--bone); }
+  textarea { resize: vertical; min-height: 80px; font-size: .9rem; line-height: 1.6; }
+  textarea::placeholder { color: rgba(242,237,228,.2); }
 
-  /* ── FORM PANEL ── */
-  .panel-label {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 1.1rem;
-    letter-spacing: .2em;
-    color: var(--dust);
-    margin-bottom: 2rem;
-    padding-bottom: .75rem;
-    border-bottom: 1px solid rgba(212,202,184,.12);
-  }
+  /* CALENDAR */
+  .nf-date-display { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .nf-date-box { border: 1px solid rgba(212,202,184,.2); padding: .6rem .85rem; cursor: pointer; transition: border .2s; }
+  .nf-date-box.nf-date-active { border-color: var(--rust); }
+  .nf-date-box-label { font-family: 'Source Serif 4', serif; font-size: .62rem; letter-spacing: .18em; text-transform: uppercase; color: var(--mid); display: block; margin-bottom: .2rem; }
+  .nf-date-box-value { font-family: 'Cormorant Garamond', serif; font-size: 1rem; color: var(--bone); }
+  .nf-date-box-value.nf-placeholder { color: rgba(242,237,228,.3); font-style: italic; }
+  .nf-cal-legend { display: flex; gap: 1rem; margin-bottom: .75rem; font-family: 'Source Serif 4', serif; font-size: .68rem; color: var(--mid); }
+  .nf-cal-legend span { display: flex; align-items: center; gap: .35rem; }
+  .nf-cal-legend-dot { width: 10px; height: 10px; border-radius: 1px; display: inline-block; }
+  .nf-cal-loading { text-align: center; padding: 2rem 0; font-family: 'Cormorant Garamond', serif; font-style: italic; color: var(--mid); }
+  .nf-cal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+  .nf-cal-nav { background: none; border: 1px solid rgba(212,202,184,.2); color: var(--dust); width: 2rem; height: 2rem; cursor: pointer; font-size: 1rem; display: flex; align-items: center; justify-content: center; transition: all .2s; }
+  .nf-cal-nav:hover { border-color: var(--rust); color: var(--bone); }
+  .nf-cal-month { font-family: 'Cormorant Garamond', serif; font-size: 1rem; color: var(--bone); font-weight: 400; letter-spacing: .05em; }
+  .nf-cal-grid { width: 100%; border-collapse: collapse; }
+  .nf-cal-grid th { font-family: 'Source Serif 4', serif; font-size: .62rem; letter-spacing: .18em; text-transform: uppercase; color: var(--mid); padding: .3rem 0; text-align: center; }
+  .nf-cal-grid td { padding: 2px; text-align: center; }
+  .nf-cal-day { width: 100%; aspect-ratio: 1; border: none; background: none; color: var(--bone); font-family: 'Source Serif 4', serif; font-size: .82rem; cursor: pointer; border-radius: 0; transition: background .15s; position: relative; }
+  .nf-cal-day:hover:not(:disabled) { background: rgba(139,58,26,.3); }
+  .nf-cal-day.nf-cal-unavailable { color: rgba(242,237,228,.2); cursor: not-allowed; text-decoration: line-through; }
+  .nf-cal-day.nf-cal-past { color: rgba(242,237,228,.15); cursor: not-allowed; }
+  .nf-cal-day.nf-cal-checkin { background: var(--rust); color: var(--bone); border-radius: 2px 0 0 2px; }
+  .nf-cal-day.nf-cal-checkout { background: var(--rust); color: var(--bone); border-radius: 0 2px 2px 0; }
+  .nf-cal-day.nf-cal-in-range { background: rgba(139,58,26,.25); color: var(--bone); }
+  .nf-cal-day.nf-cal-today { outline: 1px solid rgba(212,202,184,.3); }
+  .cal-error { background: rgba(139,58,26,.2); border: 1px solid rgba(139,58,26,.4); color: var(--rust-pale); font-size: .82rem; padding: .65rem .85rem; margin-top: .5rem; }
 
-  .field-group {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-    margin-bottom: 1.5rem;
-  }
-
-  .field {
-    display: flex;
-    flex-direction: column;
-    gap: .45rem;
-  }
-
-  label {
-    font-size: .72rem;
-    letter-spacing: .14em;
-    text-transform: uppercase;
-    color: var(--dust);
-  }
-
-  input, select, textarea {
-    background: rgba(242,237,228,.04);
-    border: 1px solid rgba(212,202,184,.18);
-    color: var(--bone);
-    font-family: 'Source Serif 4', serif;
-    font-size: .95rem;
-    padding: .7rem .9rem;
-    outline: none;
-    transition: border-color .2s;
-    width: 100%;
-    appearance: none;
-  }
-
-  input:focus, select:focus, textarea:focus { border-color: var(--rust); }
-  input::placeholder, textarea::placeholder { color: rgba(242,237,228,.2); }
-
-  select {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23A89880' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right .9rem center;
-    padding-right: 2.5rem;
-    cursor: pointer;
-  }
-
-  select option {
-    background: var(--dark);
-    color: var(--bone);
-  }
-
-  textarea {
-    resize: vertical;
-    min-height: 80px;
-    font-size: .9rem;
-    line-height: 1.6;
-  }
-
-  .date-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1rem;
-  }
-
-  /* Date inputs */
-  input[type="date"]::-webkit-calendar-picker-indicator {
-    filter: invert(.6) sepia(.2);
-    cursor: pointer;
-  }
-
-  /* ── BUTTONS ── */
-  .btn-primary {
-    background: var(--rust);
-    border: none;
-    color: var(--bone);
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 1.05rem;
-    letter-spacing: .15em;
-    padding: .9rem 1.5rem;
-    cursor: pointer;
-    transition: background .2s;
-    width: 100%;
-    margin-top: .5rem;
-  }
-
+  /* BUTTONS */
+  .btn-primary { background: var(--rust); border: none; color: var(--bone); font-family: 'Bebas Neue', sans-serif; font-size: 1.05rem; letter-spacing: .15em; padding: .9rem 1.5rem; cursor: pointer; transition: background .2s; width: 100%; margin-top: .5rem; }
   .btn-primary:hover:not(:disabled) { background: var(--rust-lt); }
   .btn-primary:disabled { opacity: .45; cursor: not-allowed; }
 
-  .btn-secondary {
-    background: transparent;
-    border: 1px solid rgba(212,202,184,.25);
-    color: var(--dust);
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: .95rem;
-    letter-spacing: .15em;
-    padding: .75rem 1.5rem;
-    cursor: pointer;
-    transition: all .2s;
-    width: 100%;
-  }
-
-  .btn-secondary:hover { border-color: var(--dust); color: var(--bone); }
-
-  /* ── PREVIEW PANEL ── */
-  #preview-panel {
-    position: sticky;
-    top: 2rem;
-  }
-
-  .quote-card {
-    border: 1px solid rgba(212,202,184,.14);
-    padding: 2rem;
-    background: rgba(242,237,228,.03);
-    min-height: 200px;
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
-  }
-
-  .quote-empty {
-    color: var(--mid);
-    font-family: 'Cormorant Garamond', serif;
-    font-style: italic;
-    font-size: 1.1rem;
-    letter-spacing: .04em;
-    flex: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    line-height: 1.7;
-  }
-
-  .quote-property {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 1.6rem;
-    letter-spacing: .1em;
-    color: var(--bone);
-    border-bottom: 1px solid rgba(212,202,184,.12);
-    padding-bottom: 1rem;
-  }
-
-  .quote-dates {
-    font-family: 'Cormorant Garamond', serif;
-    font-style: italic;
-    color: var(--dust);
-    font-size: 1rem;
-    letter-spacing: .05em;
-  }
-
-  .quote-line {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    font-size: .92rem;
-    color: rgba(242,237,228,.7);
-    letter-spacing: .03em;
-  }
-
+  /* PREVIEW */
+  #preview-panel { position: sticky; top: 2rem; }
+  .quote-card { border: 1px solid rgba(212,202,184,.14); padding: 2rem; background: rgba(242,237,228,.03); min-height: 200px; display: flex; flex-direction: column; gap: 1.25rem; }
+  .quote-empty { color: var(--mid); font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.1rem; letter-spacing: .04em; flex: 1; display: flex; align-items: center; justify-content: center; text-align: center; line-height: 1.7; }
+  .quote-property { font-family: 'Bebas Neue', sans-serif; font-size: 1.6rem; letter-spacing: .1em; color: var(--bone); border-bottom: 1px solid rgba(212,202,184,.12); padding-bottom: 1rem; }
+  .quote-dates { font-family: 'Cormorant Garamond', serif; font-style: italic; color: var(--dust); font-size: 1rem; letter-spacing: .05em; }
+  .quote-line { display: flex; justify-content: space-between; align-items: baseline; font-size: .92rem; color: rgba(242,237,228,.7); letter-spacing: .03em; }
   .quote-line.discount { color: var(--rust-pale); }
-  .quote-line.total-line {
-    border-top: 1px solid rgba(212,202,184,.15);
-    padding-top: .85rem;
-    margin-top: .35rem;
-    font-weight: 600;
-    color: var(--bone);
-    font-size: 1rem;
-  }
-
-  .quote-total-amount {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 1.5rem;
-    letter-spacing: .06em;
-    color: var(--bone);
-  }
-
-  .quote-savings {
-    background: rgba(139,58,26,.2);
-    border: 1px solid rgba(139,58,26,.4);
-    padding: .75rem 1rem;
-    font-size: .85rem;
-    color: var(--bone);
-    line-height: 1.6;
-    letter-spacing: .03em;
-  }
-
-  .quote-note {
-    border-top: 1px solid rgba(212,202,184,.1);
-    padding-top: 1rem;
-    font-size: .87rem;
-    color: var(--dust);
-    font-style: italic;
-    font-family: 'Cormorant Garamond', serif;
-    line-height: 1.65;
-    letter-spacing: .03em;
-  }
-
-  /* ── URL OUTPUT ── */
-  .url-block {
-    margin-top: 1.5rem;
-    display: flex;
-    flex-direction: column;
-    gap: .75rem;
-  }
-
-  .url-display {
-    background: rgba(242,237,228,.04);
-    border: 1px solid rgba(212,202,184,.15);
-    padding: .75rem 1rem;
-    font-size: .78rem;
-    color: var(--dust);
-    letter-spacing: .03em;
-    word-break: break-all;
-    line-height: 1.5;
-    font-family: monospace;
-    min-height: 3rem;
-  }
-
-  .copy-btn {
-    background: transparent;
-    border: 1px solid rgba(139,58,26,.5);
-    color: var(--rust-pale);
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: .95rem;
-    letter-spacing: .15em;
-    padding: .65rem 1rem;
-    cursor: pointer;
-    transition: all .2s;
-    text-align: center;
-  }
-
-  .copy-btn:hover { background: rgba(139,58,26,.15); border-color: var(--rust-lt); color: var(--bone); }
-  .copy-btn.copied { border-color: #4a9b4a; color: #7bc47b; }
-
-  .mailto-btn {
-    display: block;
-    background: transparent;
-    border: 1px solid rgba(212,202,184,.18);
-    color: var(--dust);
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: .9rem;
-    letter-spacing: .15em;
-    padding: .65rem 1rem;
-    cursor: pointer;
-    transition: all .2s;
-    text-align: center;
-    text-decoration: none;
-  }
-
-  .mailto-btn:hover { border-color: var(--dust); color: var(--bone); }
-
-  /* ── LOADING STATE ── */
-  .quote-loading {
-    display: flex;
-    align-items: center;
-    gap: .75rem;
-    color: var(--dust);
-    font-style: italic;
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1rem;
-  }
-
-  .spinner {
-    width: 18px;
-    height: 18px;
-    border: 1px solid rgba(212,202,184,.2);
-    border-top-color: var(--rust-pale);
-    border-radius: 50%;
-    animation: spin .8s linear infinite;
-    flex-shrink: 0;
-  }
-
+  .quote-line.total-line { border-top: 1px solid rgba(212,202,184,.15); padding-top: .85rem; margin-top: .35rem; font-weight: 600; color: var(--bone); font-size: 1rem; }
+  .quote-total-amount { font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; letter-spacing: .06em; color: var(--bone); }
+  .quote-savings { background: rgba(139,58,26,.2); border: 1px solid rgba(139,58,26,.4); padding: .75rem 1rem; font-size: .85rem; color: var(--bone); line-height: 1.6; letter-spacing: .03em; }
+  .quote-note { border-top: 1px solid rgba(212,202,184,.1); padding-top: 1rem; font-size: .87rem; color: var(--dust); font-style: italic; font-family: 'Cormorant Garamond', serif; line-height: 1.65; letter-spacing: .03em; }
+  .quote-loading { display: flex; align-items: center; gap: .75rem; color: var(--dust); font-style: italic; font-family: 'Cormorant Garamond', serif; font-size: 1rem; }
+  .spinner { width: 18px; height: 18px; border: 1px solid rgba(212,202,184,.2); border-top-color: var(--rust-pale); border-radius: 50%; animation: spin .8s linear infinite; flex-shrink: 0; }
   @keyframes spin { to { transform: rotate(360deg); } }
 
-  /* ── EXPIRY NOTE ── */
-  .expiry-note {
-    font-size: .75rem;
-    color: var(--mid);
-    letter-spacing: .06em;
-    text-transform: uppercase;
-    text-align: center;
-    padding-top: .25rem;
-  }
+  /* URL BLOCK */
+  .url-block { margin-top: 1.5rem; display: flex; flex-direction: column; gap: .75rem; }
+  #url-display { display: none; }
+  .quote-link-preview { background: rgba(242,237,228,.04); border: 1px solid rgba(212,202,184,.15); padding: .85rem 1rem; display: flex; align-items: center; gap: .75rem; }
+  .link-icon { color: var(--rust-pale); font-size: 1.2rem; flex-shrink: 0; }
+  .link-label { font-size: .88rem; color: var(--bone); letter-spacing: .04em; }
+  .link-sub { font-size: .75rem; color: var(--dust); letter-spacing: .03em; margin-top: .2rem; font-style: italic; font-family: 'Cormorant Garamond', serif; }
+  .copy-btn { background: transparent; border: 1px solid rgba(139,58,26,.5); color: var(--rust-pale); font-family: 'Bebas Neue', sans-serif; font-size: .95rem; letter-spacing: .15em; padding: .65rem 1rem; cursor: pointer; transition: all .2s; text-align: center; }
+  .copy-btn:hover { background: rgba(139,58,26,.15); border-color: var(--rust-lt); color: var(--bone); }
+  .copy-btn.copied { border-color: #4a9b4a; color: #7bc47b; }
+  .mailto-btn { display: block; background: transparent; border: 1px solid rgba(212,202,184,.18); color: var(--dust); font-family: 'Bebas Neue', sans-serif; font-size: .9rem; letter-spacing: .15em; padding: .65rem 1rem; cursor: pointer; transition: all .2s; text-align: center; text-decoration: none; }
+  .mailto-btn:hover { border-color: var(--dust); color: var(--bone); }
+  .expiry-note { font-size: .75rem; color: var(--mid); letter-spacing: .06em; text-transform: uppercase; text-align: center; padding-top: .25rem; }
 
-  /* ── RESPONSIVE ── */
-  @media (max-width: 780px) {
-    main {
-      grid-template-columns: 1fr;
-      gap: 2.5rem;
-      padding: 2rem 1.25rem;
-    }
+  @media (max-width: 820px) {
+    main { grid-template-columns: 1fr; gap: 2.5rem; padding: 2rem 1.25rem; }
     #preview-panel { position: static; }
     header { padding: 1.2rem 1.25rem; }
   }
@@ -467,11 +126,11 @@
 </head>
 <body>
 
-<!-- ── LOCK SCREEN ── -->
+<!-- LOCK -->
 <div id="lock-screen">
   <div>
     <h1>Nathaniel Franklin</h1>
-    <p style="text-align:center; margin-top:.5rem;">Quote Builder · Internal</p>
+    <p style="text-align:center;margin-top:.5rem;">Quote Builder · Internal</p>
   </div>
   <div class="lock-form">
     <input type="password" id="lock-input" placeholder="PASSWORD" autocomplete="current-password">
@@ -480,7 +139,7 @@
   </div>
 </div>
 
-<!-- ── APP ── -->
+<!-- APP -->
 <div id="app">
   <header>
     <div class="brand">Nathaniel Franklin <span>Quote Builder</span></div>
@@ -488,33 +147,50 @@
   </header>
 
   <main>
-    <!-- LEFT: Form -->
+    <!-- FORM -->
     <div id="form-panel">
       <div class="panel-label">Build Quote</div>
 
-      <div class="field-group">
-        <div class="field">
-          <label for="prop-select">Property</label>
-          <select id="prop-select">
-            <option value="">— Select Property —</option>
-            <option value="gallery-house">Gallery House</option>
-            <option value="carriage-house">Carriage House</option>
-            <option value="casita">The Casita</option>
-            <option value="bunkhouse">Capulin Volcano View</option>
-          </select>
+      <div class="field">
+        <label for="prop-select">Property</label>
+        <select id="prop-select">
+          <option value="">— Select Property —</option>
+          <option value="gallery-house">Gallery House</option>
+          <option value="carriage-house">Carriage House</option>
+          <option value="casita">The Casita</option>
+          <option value="bunkhouse">Capulin Volcano View</option>
+        </select>
+      </div>
+
+      <!-- Calendar — shown after property selected -->
+      <div id="cal-section" style="display:none; margin-top:1.25rem;">
+        <label style="display:block; margin-bottom:.75rem;">Dates</label>
+
+        <div class="nf-date-display">
+          <div class="nf-date-box nf-date-active" id="box-checkin">
+            <span class="nf-date-box-label">Check In</span>
+            <span class="nf-date-box-value nf-placeholder" id="display-checkin">Select date</span>
+          </div>
+          <div class="nf-date-box" id="box-checkout">
+            <span class="nf-date-box-label">Check Out</span>
+            <span class="nf-date-box-value nf-placeholder" id="display-checkout">Select date</span>
+          </div>
         </div>
 
-        <div class="date-row">
-          <div class="field">
-            <label for="checkin">Check-in</label>
-            <input type="date" id="checkin">
-          </div>
-          <div class="field">
-            <label for="checkout">Check-out</label>
-            <input type="date" id="checkout">
-          </div>
+        <div class="nf-cal-legend">
+          <span><span class="nf-cal-legend-dot" style="background:#8B3A1A;"></span>Selected</span>
+          <span><span class="nf-cal-legend-dot" style="background:rgba(139,58,26,.25);"></span>Your stay</span>
+          <span><span class="nf-cal-legend-dot" style="background:rgba(212,202,184,.12);"></span>Unavailable</span>
         </div>
 
+        <div id="cal-container">
+          <div class="nf-cal-loading">Loading availability…</div>
+        </div>
+        <div id="cal-error"></div>
+      </div>
+
+      <!-- Guests + note — shown after property selected -->
+      <div id="bottom-section" style="display:none; margin-top:1.5rem;">
         <div class="field">
           <label for="guests">Guests</label>
           <select id="guests">
@@ -526,28 +202,29 @@
             <option value="6">6 Guests</option>
           </select>
         </div>
-
         <div class="field">
-          <label for="custom-note">Custom Note <span style="opacity:.5; font-size:.7rem;">(optional)</span></label>
-          <textarea id="custom-note" placeholder="e.g. Congrats on your anniversary — the Casita is all yours. Let us know if you need anything."></textarea>
+          <label for="custom-note">Custom Note <span style="opacity:.5;font-size:.7rem;">(optional)</span></label>
+          <textarea id="custom-note" placeholder="e.g. Congrats on your anniversary — the Casita is all yours."></textarea>
         </div>
+        <button class="btn-primary" id="btn-get-quote" disabled onclick="fetchQuote()">Select dates to continue →</button>
       </div>
-
-      <button class="btn-primary" id="btn-get-quote" onclick="fetchQuote()">Get Quote</button>
     </div>
 
-    <!-- RIGHT: Preview -->
+    <!-- PREVIEW -->
     <div id="preview-panel">
       <div class="panel-label">Quote Preview</div>
-
       <div class="quote-card" id="quote-card">
-        <div class="quote-empty" id="quote-empty">
-          Select a property and dates<br>to generate a quote.
-        </div>
+        <div class="quote-empty">Select a property and dates<br>to generate a quote.</div>
       </div>
-
       <div class="url-block" id="url-block" style="display:none;">
-        <div class="url-display" id="url-display"></div>
+        <div id="url-display"></div>
+        <div class="quote-link-preview">
+          <span class="link-icon">⤷</span>
+          <div>
+            <div class="link-label">Quote link ready to send</div>
+            <div class="link-sub">Guest lands on a branded page — no Airbnb, no Guesty</div>
+          </div>
+        </div>
         <button class="copy-btn" id="copy-btn" onclick="copyUrl()">Copy Quote Link</button>
         <a class="mailto-btn" id="mailto-btn" href="#" target="_blank">Open in Mail App →</a>
         <div class="expiry-note">Quote links do not expire — pricing may change</div>
@@ -558,48 +235,28 @@
 
 <script>
 // ── PASSWORD ──────────────────────────────────────────────────────────────────
-// Change QUOTE_PASS to whatever password you want.
-// For stronger security, move this check to a Netlify Edge Function.
 const QUOTE_PASS = 'ranchtime2026';
-
 function checkPassword() {
-  const val = document.getElementById('lock-input').value;
-  if (val === QUOTE_PASS) {
+  if (document.getElementById('lock-input').value === QUOTE_PASS) {
     document.getElementById('lock-screen').style.display = 'none';
-    document.getElementById('app').style.display = 'flex';
-    document.getElementById('app').style.flexDirection = 'column';
-    // Set default checkin to tomorrow
-    const tomorrow = new Date();
-    tomorrow.setDate(tomorrow.getDate() + 1);
-    const dayAfter = new Date(tomorrow);
-    dayAfter.setDate(dayAfter.getDate() + 3);
-    document.getElementById('checkin').value = toDateStr(tomorrow);
-    document.getElementById('checkout').value = toDateStr(dayAfter);
+    const app = document.getElementById('app');
+    app.style.display = 'flex'; app.style.flexDirection = 'column';
   } else {
-    const err = document.getElementById('lock-error');
-    err.textContent = 'Incorrect password.';
+    document.getElementById('lock-error').textContent = 'Incorrect password.';
     document.getElementById('lock-input').value = '';
     document.getElementById('lock-input').focus();
   }
 }
+document.getElementById('lock-input').addEventListener('keydown', e => { if (e.key === 'Enter') checkPassword(); });
 
-document.getElementById('lock-input').addEventListener('keydown', e => {
-  if (e.key === 'Enter') checkPassword();
-});
-
-// ── QUOTE STATE ───────────────────────────────────────────────────────────────
-let currentQuote = null;
-let currentParams = null;
-
+// ── CONFIG ────────────────────────────────────────────────────────────────────
 const PROXY_BASE = '/.netlify/functions/guesty';
-
 const PROPERTIES = {
   'gallery-house':  '673b92cd084d66001239b814',
   'carriage-house': '673b92b8aec484008278efff',
   'casita':         '673b92adc70ccf00135d0146',
   'bunkhouse':      '673b92c36c25ee001148e649',
 };
-
 const PROPERTY_NAMES = {
   'gallery-house':  'Gallery House',
   'carriage-house': 'Carriage House',
@@ -607,188 +264,274 @@ const PROPERTY_NAMES = {
   'bunkhouse':      'Capulin Volcano View',
 };
 
-async function apiPost(path, body) {
-  const url = new URL(PROXY_BASE, window.location.origin);
-  url.searchParams.set('path', path);
-  const res = await fetch(url.toString(), {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(body),
-  });
-  if (!res.ok) {
-    const err = await res.json().catch(() => ({}));
-    const msg = err.error?.message || err.message || 'API error ' + res.status;
-    throw new Error(msg);
+// ── CALENDAR STATE ────────────────────────────────────────────────────────────
+const cal = {
+  checkIn: null, checkOut: null, calendarDays: {},
+  selecting: 'in', viewYear: new Date().getFullYear(), viewMonth: new Date().getMonth(),
+};
+
+// ── PROPERTY SELECT ───────────────────────────────────────────────────────────
+document.getElementById('prop-select').addEventListener('change', function() {
+  const prop = this.value;
+  cal.checkIn = null; cal.checkOut = null; cal.calendarDays = {};
+  cal.selecting = 'in'; cal.viewYear = new Date().getFullYear(); cal.viewMonth = new Date().getMonth();
+  updateDateDisplay(); resetQuotePreview();
+  setBtn(false, 'Select dates to continue →');
+
+  if (!prop) {
+    document.getElementById('cal-section').style.display = 'none';
+    document.getElementById('bottom-section').style.display = 'none';
+    return;
   }
-  return res.json();
+  document.getElementById('cal-section').style.display = 'block';
+  document.getElementById('bottom-section').style.display = 'block';
+  document.getElementById('cal-container').innerHTML = '<div class="nf-cal-loading">Loading availability…</div>';
+  fetchAvailability(prop);
+});
+
+async function fetchAvailability(prop) {
+  try {
+    const url = new URL(PROXY_BASE, window.location.origin);
+    url.searchParams.set('path', `/listings/${PROPERTIES[prop]}/calendar`);
+    url.searchParams.set('from', toDateStr(new Date()));
+    url.searchParams.set('to',   toDateStr(addMonths(new Date(), 5)));
+    const res  = await fetch(url.toString());
+    if (!res.ok) throw new Error('failed');
+    const data = await res.json();
+    const days = data.days ?? data;
+    cal.calendarDays = {};
+    days.forEach(d => { cal.calendarDays[d.date] = d; });
+  } catch(e) { console.warn('Availability fetch failed (non-fatal):', e.message); }
+  renderCalendar();
 }
 
+// ── CALENDAR ──────────────────────────────────────────────────────────────────
+function renderCalendar() {
+  const container  = document.getElementById('cal-container');
+  const { viewYear: year, viewMonth: month } = cal;
+  const today      = toDateStr(new Date());
+  const MONTHS     = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const firstDay   = new Date(year, month, 1).getDay();
+  const daysInMonth= new Date(year, month + 1, 0).getDate();
+
+  let cells = '';
+  for (let i = 0; i < firstDay; i++) cells += '<td></td>';
+
+  for (let d = 1; d <= daysInMonth; d++) {
+    const ds      = year + '-' + String(month+1).padStart(2,'0') + '-' + String(d).padStart(2,'0');
+    const calDay  = cal.calendarDays[ds];
+    const isPast  = ds < today;
+    const isBooked= calDay && calDay.status === 'booked';
+    const isUnavl = calDay && calDay.status === 'unavailable';
+
+    let isValidCO = false;
+    if (cal.selecting === 'out' && cal.checkIn && isBooked && ds > cal.checkIn) {
+      let ok = true, cur = new Date(cal.checkIn + 'T00:00:00');
+      cur.setDate(cur.getDate() + 1);
+      while (toDateStr(cur) < ds) {
+        const d2 = cal.calendarDays[toDateStr(cur)];
+        if (d2 && d2.status !== 'available') { ok = false; break; }
+        cur.setDate(cur.getDate() + 1);
+      }
+      isValidCO = ok;
+    }
+
+    const disabled = isPast || isUnavl || (isBooked && !isValidCO);
+    const isCI = cal.checkIn === ds, isCO = cal.checkOut === ds;
+    const inRange = cal.checkIn && cal.checkOut && ds > cal.checkIn && ds < cal.checkOut;
+
+    let cls = 'nf-cal-day';
+    if (isPast || (isUnavl || (isBooked && !isValidCO))) cls += isPast ? ' nf-cal-past' : ' nf-cal-unavailable';
+    if (isCI) cls += ' nf-cal-checkin';
+    else if (isCO) cls += ' nf-cal-checkout';
+    else if (inRange) cls += ' nf-cal-in-range';
+    if (ds === today) cls += ' nf-cal-today';
+
+    cells += '<td><button class="' + cls + '" data-date="' + ds + '"' + (disabled ? ' disabled' : '') + '>' + d + '</button></td>';
+    if ((firstDay + d) % 7 === 0 && d < daysInMonth) cells += '</tr><tr>';
+  }
+
+  const now = new Date();
+  const canPrev  = year > now.getFullYear() || (year === now.getFullYear() && month > now.getMonth());
+  const prevY = month === 0 ? year-1 : year, prevM = month === 0 ? 11 : month-1;
+  const nextY = month === 11 ? year+1 : year, nextM = month === 11 ? 0 : month+1;
+  const lbl = cal.selecting === 'in' ? 'Select check-in date' : 'Select check-out date';
+
+  container.innerHTML =
+    '<p style="font-family:\'Source Serif 4\',serif;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:#7A6E62;margin-bottom:.75rem;">' + lbl + '</p>' +
+    '<div class="nf-cal-header">' +
+      '<button class="nf-cal-nav" id="cal-prev"' + (canPrev?'':' disabled style="opacity:.3;cursor:not-allowed;"') + '>‹</button>' +
+      '<span class="nf-cal-month">' + MONTHS[month] + ' ' + year + '</span>' +
+      '<button class="nf-cal-nav" id="cal-next">›</button>' +
+    '</div>' +
+    '<table class="nf-cal-grid"><thead><tr><th>Su</th><th>Mo</th><th>Tu</th><th>We</th><th>Th</th><th>Fr</th><th>Sa</th></tr></thead><tbody><tr>' + cells + '</tr></tbody></table>';
+
+  document.getElementById('cal-prev').addEventListener('click', () => { cal.viewYear=prevY; cal.viewMonth=prevM; renderCalendar(); });
+  document.getElementById('cal-next').addEventListener('click', () => { cal.viewYear=nextY; cal.viewMonth=nextM; renderCalendar(); });
+  container.querySelectorAll('.nf-cal-day:not([disabled])').forEach(btn => {
+    btn.addEventListener('click', () => handleDayClick(btn.dataset.date));
+  });
+}
+
+function handleDayClick(ds) {
+  const errEl = document.getElementById('cal-error');
+  errEl.innerHTML = '';
+
+  if (cal.selecting === 'in') {
+    cal.checkIn = ds; cal.checkOut = null; cal.selecting = 'out';
+    updateDateDisplay(); renderCalendar();
+    setBtn(false, 'Select check-out date →');
+    resetQuotePreview(); return;
+  }
+
+  if (ds <= cal.checkIn) { errEl.innerHTML = '<div class="cal-error">Check-out must be after check-in.</div>'; return; }
+
+  let cursor = new Date(cal.checkIn + 'T00:00:00');
+  cursor.setDate(cursor.getDate() + 1);
+  while (toDateStr(cursor) < ds) {
+    const d2 = cal.calendarDays[toDateStr(cursor)];
+    if (d2 && d2.status !== 'available') { errEl.innerHTML = '<div class="cal-error">Range includes unavailable nights. Choose a different check-out.</div>'; return; }
+    cursor.setDate(cursor.getDate() + 1);
+  }
+
+  cal.checkOut = ds; cal.selecting = 'in';
+  updateDateDisplay(); renderCalendar();
+  setBtn(true, 'Get Quote →');
+  resetQuotePreview();
+}
+
+function updateDateDisplay() {
+  const ci = document.getElementById('display-checkin');
+  const co = document.getElementById('display-checkout');
+  if (cal.checkIn)  { ci.textContent = fmtDate(cal.checkIn);  ci.classList.remove('nf-placeholder'); } else { ci.textContent = 'Select date'; ci.classList.add('nf-placeholder'); }
+  if (cal.checkOut) { co.textContent = fmtDate(cal.checkOut); co.classList.remove('nf-placeholder'); } else { co.textContent = 'Select date'; co.classList.add('nf-placeholder'); }
+  document.getElementById('box-checkin').classList.toggle('nf-date-active',  cal.selecting === 'in');
+  document.getElementById('box-checkout').classList.toggle('nf-date-active', cal.selecting === 'out');
+}
+
+document.getElementById('box-checkin').addEventListener('click', () => {
+  cal.selecting='in'; cal.checkIn=null; cal.checkOut=null;
+  updateDateDisplay(); renderCalendar();
+  document.getElementById('cal-error').innerHTML='';
+  setBtn(false,'Select dates to continue →'); resetQuotePreview();
+});
+document.getElementById('box-checkout').addEventListener('click', () => {
+  if (cal.checkIn) {
+    cal.selecting='out'; cal.checkOut=null;
+    updateDateDisplay(); renderCalendar();
+    document.getElementById('cal-error').innerHTML='';
+    setBtn(false,'Select check-out date →'); resetQuotePreview();
+  }
+});
+
+// ── FETCH QUOTE ───────────────────────────────────────────────────────────────
 async function fetchQuote() {
-  const prop     = document.getElementById('prop-select').value;
-  const checkin  = document.getElementById('checkin').value;
-  const checkout = document.getElementById('checkout').value;
-  const guests   = parseInt(document.getElementById('guests').value);
-  const note     = document.getElementById('custom-note').value.trim();
+  const prop    = document.getElementById('prop-select').value;
+  const checkin = cal.checkIn, checkout = cal.checkOut;
+  const guests  = parseInt(document.getElementById('guests').value);
+  const note    = document.getElementById('custom-note').value.trim();
+  if (!prop || !checkin || !checkout) return;
 
-  if (!prop)    return showError('Please select a property.');
-  if (!checkin) return showError('Please select a check-in date.');
-  if (!checkout || checkout <= checkin) return showError('Check-out must be after check-in.');
-
-  const btn = document.getElementById('btn-get-quote');
-  btn.disabled = true;
-  btn.textContent = 'Fetching…';
-
-  showLoading();
+  setBtn(false, 'Fetching…');
+  document.getElementById('url-block').style.display = 'none';
+  document.getElementById('quote-card').innerHTML = '<div class="quote-loading"><div class="spinner"></div><span>Fetching live quote…</span></div>';
 
   try {
-    const propertyId = PROPERTIES[prop];
     const data = await apiPost('/reservations/quotes', {
-      listingId:            propertyId,
-      checkInDateLocalized:  checkin,
-      checkOutDateLocalized: checkout,
-      guestsCount:           guests,
+      listingId: PROPERTIES[prop],
+      checkInDateLocalized: checkin, checkOutDateLocalized: checkout, guestsCount: guests,
     });
-
-    const ratePlanObj = data.rates?.ratePlans?.[0];
-    const money       = ratePlanObj?.ratePlan?.money ?? ratePlanObj?.money ?? {};
-    const days        = ratePlanObj?.ratePlan?.days  ?? ratePlanObj?.days  ?? [];
-    const nights      = days.length;
-    const nightlyRate = nights > 0 ? (money.fareAccommodation ?? 0) / nights : 0;
-
-    currentQuote = {
-      nightlyRate,
-      nights,
-      fees:         money.totalFees     ?? 0,
-      taxes:        money.totalTaxes    ?? 0,
-      total:        money.subTotalPrice ?? money.fareAccommodation ?? 0,
-      currency:     money.currency      ?? 'USD',
-      ratePlanName: ratePlanObj?.ratePlan?.name ?? ratePlanObj?.name ?? '',
-      raw: data,
+    const rp     = data.rates?.ratePlans?.[0];
+    const money  = rp?.ratePlan?.money ?? rp?.money ?? {};
+    const days   = rp?.ratePlan?.days  ?? rp?.days  ?? [];
+    const nights = days.length;
+    const quote  = {
+      nightlyRate:  nights > 0 ? (money.fareAccommodation ?? 0) / nights : 0,
+      nights, fees: money.totalFees ?? 0, taxes: money.totalTaxes ?? 0,
+      total: money.subTotalPrice ?? money.fareAccommodation ?? 0,
+      currency: money.currency ?? 'USD',
+      ratePlanName: rp?.ratePlan?.name ?? rp?.name ?? '', raw: data,
     };
-
-    currentParams = { prop, checkin, checkout, guests, note };
-    renderQuotePreview(currentQuote, prop, checkin, checkout, guests, note);
+    renderQuotePreview(quote, prop, checkin, checkout, guests, note);
     renderUrl(prop, checkin, checkout, guests, note);
-
-  } catch (err) {
-    showError(err.message || 'Could not fetch quote. Check dates and try again.');
+  } catch(err) {
+    let msg = err.message || 'Could not fetch quote.';
+    if (msg.includes('LISTING_IS_NOT_AVAILABLE')||msg.includes('not applicable')) msg = 'Dates not available due to booking restrictions. Try different dates.';
+    else if (msg.includes('minNights')||msg.includes('minimum')) msg = 'A minimum stay applies for those dates. Please try a longer stay.';
+    document.getElementById('quote-card').innerHTML = '<div style="color:var(--rust-pale);font-size:.9rem;line-height:1.6;">' + msg + '</div>';
   } finally {
-    btn.disabled = false;
-    btn.textContent = 'Get Quote';
+    setBtn(true, 'Get Quote →');
   }
 }
 
-// ── RENDER ───────────────────────────────────────────────────────────────────
-
 function renderQuotePreview(quote, prop, checkin, checkout, guests, note) {
-  const nights      = quote.nights;
-  const accommodation = quote.nightlyRate * nights;
-
-  const planDiscounts = {
-    'direct book standard': 5,
-    'direct book 8-14':     10,
-    'direct book 8-14 da':  10,
-    'direct book 15-21':    12,
-    'direct book 15-21 d':  12,
-    'direct book 22-29':    15,
-    'direct book 22-29 d':  15,
-  };
-  const planKey     = (quote.ratePlanName || '').toLowerCase().substring(0, 20);
-  const discountPct = Object.entries(planDiscounts).find(([k]) => planKey.startsWith(k))?.[1] ?? 0;
-  const discountAmount  = discountPct > 0 ? Math.round(accommodation * discountPct / (100 - discountPct)) : 0;
-  const airbnbServiceFee = Math.round(accommodation * 0.14);
-  const totalSavings    = discountAmount + airbnbServiceFee;
-
-  const fmt = (n) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 0, maximumFractionDigits: 0 }).format(n);
-  const fmtDate = (s) => new Date(s + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  const acc = quote.nightlyRate * quote.nights;
+  const PD  = { 'direct book standard':5,'direct book 8-14':10,'direct book 8-14 da':10,'direct book 15-21':12,'direct book 15-21 d':12,'direct book 22-29':15,'direct book 22-29 d':15 };
+  const pk  = (quote.ratePlanName||'').toLowerCase().substring(0,20);
+  const pct = Object.entries(PD).find(([k])=>pk.startsWith(k))?.[1] ?? 0;
+  const da  = pct > 0 ? Math.round(acc*pct/(100-pct)) : 0;
+  const sav = da + Math.round(acc*0.14);
 
   document.getElementById('quote-card').innerHTML = `
     <div class="quote-property">${PROPERTY_NAMES[prop]}</div>
-    <div class="quote-dates">${fmtDate(checkin)} – ${fmtDate(checkout)} · ${nights} night${nights !== 1 ? 's' : ''} · ${guests} guest${guests !== 1 ? 's' : ''}</div>
-    <div style="display:flex; flex-direction:column; gap:.5rem;">
-      <div class="quote-line"><span>${fmt(quote.nightlyRate)} × ${nights} night${nights !== 1 ? 's' : ''}</span><span>${fmt(accommodation)}</span></div>
-      ${discountPct > 0 ? `<div class="quote-line discount"><span>${discountPct}% direct booking discount</span><span>−${fmt(discountAmount)}</span></div>` : ''}
-      ${quote.fees  ? `<div class="quote-line"><span>Fees</span><span>${fmt(quote.fees)}</span></div>` : ''}
-      ${quote.taxes ? `<div class="quote-line"><span>Taxes</span><span>${fmt(quote.taxes)}</span></div>` : ''}
+    <div class="quote-dates">${fmtDate(checkin)} – ${fmtDate(checkout)} · ${quote.nights} night${quote.nights!==1?'s':''} · ${guests} guest${guests!==1?'s':''}</div>
+    <div style="display:flex;flex-direction:column;gap:.5rem;">
+      <div class="quote-line"><span>${fmt(quote.nightlyRate)} × ${quote.nights} night${quote.nights!==1?'s':''}</span><span>${fmt(acc)}</span></div>
+      ${pct>0?`<div class="quote-line discount"><span>${pct}% direct booking discount</span><span>−${fmt(da)}</span></div>`:''}
+      ${quote.fees ?`<div class="quote-line"><span>Fees</span><span>${fmt(quote.fees)}</span></div>`:''}
+      ${quote.taxes?`<div class="quote-line"><span>Taxes</span><span>${fmt(quote.taxes)}</span></div>`:''}
       <div class="quote-line total-line"><span>Total</span><span class="quote-total-amount">${fmt(quote.total)}</span></div>
     </div>
-    ${totalSavings > 0 ? `<div class="quote-savings">Saving approximately <strong>${fmt(totalSavings)}</strong> vs. Airbnb — ${discountPct}% direct discount plus no service fees.</div>` : ''}
-    ${note ? `<div class="quote-note">"${note}"</div>` : ''}
+    ${sav>0?`<div class="quote-savings">Saving approximately <strong>${fmt(sav)}</strong> vs. Airbnb — ${pct}% direct discount plus no service fees.</div>`:''}
+    ${note?`<div class="quote-note">"${note}"</div>`:''}
   `;
 }
 
 function renderUrl(prop, checkin, checkout, guests, note) {
-  const base = window.location.origin + '/quote';
-  const params = new URLSearchParams({
-    property: prop,
-    checkin,
-    checkout,
-    guests,
-  });
+  const params = new URLSearchParams({ property:prop, checkin, checkout, guests });
   if (note) params.set('note', note);
-  const fullUrl = base + '?' + params.toString();
-
+  const fullUrl = window.location.origin + '/quote?' + params.toString();
   document.getElementById('url-display').textContent = fullUrl;
-  document.getElementById('url-block').style.display = 'flex';
-  document.getElementById('url-block').style.flexDirection = 'column';
-
-  // Build mailto
-  const propName = PROPERTY_NAMES[prop];
-  const fmtDate = (s) => new Date(s + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-  const subject = encodeURIComponent(`Your Stay at ${propName}`);
-  const body = encodeURIComponent(
-    `Hi,\n\nHere's your personalized quote for ${propName}:\n\n${fullUrl}\n\nClick the link to review your dates and complete your booking.\n\nLet me know if you have any questions.\n\nNathaniel Franklin\nnathanielfranklin.com`
-  );
-  document.getElementById('mailto-btn').href = `mailto:?subject=${subject}&body=${body}`;
+  const ub = document.getElementById('url-block');
+  ub.style.display = 'flex'; ub.style.flexDirection = 'column';
+  const subj = encodeURIComponent('Your Stay at ' + PROPERTY_NAMES[prop]);
+  const body = encodeURIComponent('Hi,\n\nHere\'s your personalized quote for ' + PROPERTY_NAMES[prop] + ':\n\n' + fullUrl + '\n\nClick the link to review your dates and complete your booking.\n\nNathaniel Franklin\nnathanielfranklin.com');
+  document.getElementById('mailto-btn').href = 'mailto:?subject=' + subj + '&body=' + body;
 }
 
-function showLoading() {
+function resetQuotePreview() {
   document.getElementById('url-block').style.display = 'none';
-  document.getElementById('quote-card').innerHTML = `
-    <div class="quote-loading">
-      <div class="spinner"></div>
-      <span>Fetching live quote…</span>
-    </div>
-  `;
+  document.getElementById('quote-card').innerHTML = '<div class="quote-empty">Select a property and dates<br>to generate a quote.</div>';
 }
 
-function showError(msg) {
-  document.getElementById('url-block').style.display = 'none';
-  document.getElementById('quote-card').innerHTML = `
-    <div style="color:var(--rust-pale); font-size:.9rem; letter-spacing:.04em; line-height:1.6;">${msg}</div>
-  `;
-}
-
-// ── COPY ─────────────────────────────────────────────────────────────────────
 function copyUrl() {
   const url = document.getElementById('url-display').textContent;
   navigator.clipboard.writeText(url).then(() => {
     const btn = document.getElementById('copy-btn');
-    btn.textContent = '✓ Copied';
-    btn.classList.add('copied');
-    setTimeout(() => {
-      btn.textContent = 'Copy Quote Link';
-      btn.classList.remove('copied');
-    }, 2500);
+    btn.textContent = '✓ Copied'; btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = 'Copy Quote Link'; btn.classList.remove('copied'); }, 2500);
   });
+}
+
+function setBtn(enabled, text) {
+  const btn = document.getElementById('btn-get-quote');
+  btn.disabled = !enabled; btn.textContent = text;
+}
+
+// ── API ───────────────────────────────────────────────────────────────────────
+async function apiPost(path, body) {
+  const url = new URL(PROXY_BASE, window.location.origin);
+  url.searchParams.set('path', path);
+  const res = await fetch(url.toString(), { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body) });
+  if (!res.ok) { const e = await res.json().catch(()=>({})); throw new Error(e.error?.message||e.message||'API error '+res.status); }
+  return res.json();
 }
 
 // ── UTILS ─────────────────────────────────────────────────────────────────────
-function toDateStr(date) {
-  return date.toISOString().split('T')[0];
-}
-
-// Auto-fetch on field changes
-['prop-select','checkin','checkout','guests'].forEach(id => {
-  document.getElementById(id).addEventListener('change', () => {
-    if (currentQuote) {
-      // Reset preview when inputs change
-      document.getElementById('url-block').style.display = 'none';
-      document.getElementById('quote-card').innerHTML = `<div class="quote-empty">Press Get Quote to refresh.</div>`;
-      currentQuote = null;
-    }
-  });
-});
+function toDateStr(d) { return d.toISOString().split('T')[0]; }
+function addMonths(d, n) { const x = new Date(d); x.setMonth(x.getMonth()+n); return x; }
+function fmt(n) { return new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',minimumFractionDigits:0,maximumFractionDigits:0}).format(n); }
+function fmtDate(s) { return new Date(s+'T00:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}); }
 </script>
 </body>
 </html>
