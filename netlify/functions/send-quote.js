@@ -83,7 +83,7 @@ exports.handler = async function(event) {
 
         <!-- HEADER -->
         <tr>
-          <td style="padding-bottom:32px;border-bottom:1px solid rgba(212,202,184,.12);">
+          <td style="padding-bottom:32px;border-bottom:1px solid #2A2018;">
             <p style="margin:0;font-family:'Georgia',serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#8B3A1A;">Nathaniel Franklin</p>
             <p style="margin:4px 0 0;font-family:'Georgia',serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#7A6E62;">Stay in the West · Northeastern New Mexico</p>
           </td>
@@ -97,7 +97,7 @@ exports.handler = async function(event) {
             ${note ? `
             <table width="100%" cellpadding="0" cellspacing="0" style="margin-top:20px;">
               <tr>
-                <td style="border-left:2px solid #8B3A1A;padding:10px 16px;background:rgba(139,58,26,.08);">
+                <td style="border-left:2px solid #8B3A1A;padding:10px 16px;background:#1E1210;">
                   <p style="margin:0;font-family:'Georgia',serif;font-style:italic;font-size:15px;color:#F2EDE4;line-height:1.65;letter-spacing:.03em;">${note}</p>
                   <p style="margin:8px 0 0;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#C4724A;">— Nathaniel Franklin</p>
                 </td>
@@ -108,14 +108,14 @@ exports.handler = async function(event) {
 
         <!-- DATES -->
         <tr>
-          <td style="padding-bottom:24px;border-bottom:1px solid rgba(212,202,184,.08);">
+          <td style="padding-bottom:24px;border-bottom:1px solid #2A2018;">
             <table width="100%" cellpadding="0" cellspacing="0">
               <tr>
                 <td width="50%" style="padding-right:12px;">
                   <p style="margin:0 0 4px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#7A6E62;">Check In</p>
                   <p style="margin:0;font-family:'Georgia',serif;font-size:14px;color:#F2EDE4;">${fmtDate(checkin)}</p>
                 </td>
-                <td width="50%" style="padding-left:12px;border-left:1px solid rgba(212,202,184,.1);">
+                <td width="50%" style="padding-left:12px;border-left:1px solid #2A2018;">
                   <p style="margin:0 0 4px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#7A6E62;">Check Out</p>
                   <p style="margin:0;font-family:'Georgia',serif;font-size:14px;color:#F2EDE4;">${fmtDate(checkout)}</p>
                 </td>
@@ -132,23 +132,23 @@ exports.handler = async function(event) {
 
             <table width="100%" cellpadding="0" cellspacing="0">
               <tr>
-                <td style="padding:8px 0;border-bottom:1px solid rgba(212,202,184,.07);font-size:13px;color:rgba(242,237,228,.65);">${fmt(nightlyRate)} × ${nights} night${nights !== 1 ? 's' : ''}</td>
-                <td align="right" style="padding:8px 0;border-bottom:1px solid rgba(212,202,184,.07);font-size:13px;color:rgba(242,237,228,.65);">${fmt(accommodation)}</td>
+                <td style="padding:8px 0;border-bottom:1px solid #2A2018;font-size:13px;color:#B8AD9E;">${fmt(nightlyRate)} × ${nights} night${nights !== 1 ? 's' : ''}</td>
+                <td align="right" style="padding:8px 0;border-bottom:1px solid #2A2018;font-size:13px;color:#B8AD9E;">${fmt(accommodation)}</td>
               </tr>
               ${discountPct > 0 ? `
               <tr>
-                <td style="padding:8px 0;border-bottom:1px solid rgba(212,202,184,.07);font-size:13px;color:#C4724A;">${discountPct}% direct booking discount</td>
-                <td align="right" style="padding:8px 0;border-bottom:1px solid rgba(212,202,184,.07);font-size:13px;color:#C4724A;">−${fmt(discountAmt)}</td>
+                <td style="padding:8px 0;border-bottom:1px solid #2A2018;font-size:13px;color:#C4724A;">${discountPct}% direct booking discount</td>
+                <td align="right" style="padding:8px 0;border-bottom:1px solid #2A2018;font-size:13px;color:#C4724A;">−${fmt(discountAmt)}</td>
               </tr>` : ''}
               ${fees ? `
               <tr>
-                <td style="padding:8px 0;border-bottom:1px solid rgba(212,202,184,.07);font-size:13px;color:rgba(242,237,228,.65);">Fees</td>
-                <td align="right" style="padding:8px 0;border-bottom:1px solid rgba(212,202,184,.07);font-size:13px;color:rgba(242,237,228,.65);">${fmt(fees)}</td>
+                <td style="padding:8px 0;border-bottom:1px solid #2A2018;font-size:13px;color:#B8AD9E;">Fees</td>
+                <td align="right" style="padding:8px 0;border-bottom:1px solid #2A2018;font-size:13px;color:#B8AD9E;">${fmt(fees)}</td>
               </tr>` : ''}
               ${taxes ? `
               <tr>
-                <td style="padding:8px 0;border-bottom:1px solid rgba(212,202,184,.07);font-size:13px;color:rgba(242,237,228,.65);">Taxes</td>
-                <td align="right" style="padding:8px 0;border-bottom:1px solid rgba(212,202,184,.07);font-size:13px;color:rgba(242,237,228,.65);">${fmt(taxes)}</td>
+                <td style="padding:8px 0;border-bottom:1px solid #2A2018;font-size:13px;color:#B8AD9E;">Taxes</td>
+                <td align="right" style="padding:8px 0;border-bottom:1px solid #2A2018;font-size:13px;color:#B8AD9E;">${fmt(taxes)}</td>
               </tr>` : ''}
               <tr>
                 <td style="padding:16px 0 8px;font-size:15px;font-weight:600;color:#F2EDE4;">Total</td>
@@ -159,7 +159,7 @@ exports.handler = async function(event) {
             ${totalSavings > 0 ? `
             <table width="100%" cellpadding="0" cellspacing="0" style="margin-top:12px;">
               <tr>
-                <td style="background:rgba(139,58,26,.18);border:1px solid rgba(139,58,26,.35);padding:12px 14px;">
+                <td style="background:#2A1510;border:1px solid #5C2A12;padding:12px 14px;">
                   <p style="margin:0;font-size:12px;color:#F2EDE4;line-height:1.6;letter-spacing:.03em;">You're saving approximately <strong>${fmt(totalSavings)}</strong> by booking directly — ${discountPct}% direct discount plus no Airbnb service fees.</p>
                 </td>
               </tr>
@@ -183,7 +183,7 @@ exports.handler = async function(event) {
 
         <!-- FOOTER -->
         <tr>
-          <td style="border-top:1px solid rgba(212,202,184,.08);padding-top:24px;">
+          <td style="border-top:1px solid #2A2018;padding-top:24px;">
             <p style="margin:0;font-size:11px;color:#7A6E62;letter-spacing:.06em;line-height:1.7;">Questions before you book? Reply to this email or reach us at <a href="mailto:stays@nathanielfranklin.com" style="color:#C4724A;">stays@nathanielfranklin.com</a></p>
             <p style="margin:12px 0 0;font-size:10px;color:#4A3728;letter-spacing:.08em;text-transform:uppercase;">© 2026 Nathaniel Franklin · Northeastern New Mexico</p>
           </td>
