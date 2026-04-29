@@ -433,17 +433,14 @@ document.getElementById('box-checkout').addEventListener('click', () => {
     setBtn(false,'Select check-out date →'); resetQuotePreview();
   }
 });
-let currentQuote  = null;
-let currentParams = null;
+
 // ── FETCH QUOTE ───────────────────────────────────────────────────────────────
 async function fetchQuote() {
   const prop    = document.getElementById('prop-select').value;
   const checkin = cal.checkIn, checkout = cal.checkOut;
   const guests  = parseInt(document.getElementById('guests').value);
   const note    = document.getElementById('custom-note').value.trim();
-if (!prop || !checkin || !checkout) return;
-console.log('fetchQuote called:', prop, checkin, checkout, guests);
-
+  if (!prop || !checkin || !checkout) return;
 
   setBtn(false, 'Fetching…');
   document.getElementById('url-block').style.display = 'none';
@@ -465,10 +462,11 @@ console.log('fetchQuote called:', prop, checkin, checkout, guests);
       currency: money.currency ?? 'USD',
       ratePlanName: rp?.ratePlan?.name ?? rp?.name ?? '', raw: data,
     };
+    currentQuote  = quote;
+    currentParams = { prop, checkin, checkout, guests, note };
     renderQuotePreview(quote, prop, checkin, checkout, guests, note);
     renderUrl(prop, checkin, checkout, guests, note);
   } catch(err) {
-    console.error('fetchQuote error:', err);
     let msg = err.message || 'Could not fetch quote.';
     if (msg.includes('LISTING_IS_NOT_AVAILABLE')||msg.includes('not applicable')) msg = 'Dates not available due to booking restrictions. Try different dates.';
     else if (msg.includes('minNights')||msg.includes('minimum')) msg = 'A minimum stay applies for those dates. Please try a longer stay.';
