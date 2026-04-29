@@ -433,7 +433,8 @@ document.getElementById('box-checkout').addEventListener('click', () => {
     setBtn(false,'Select check-out date →'); resetQuotePreview();
   }
 });
-
+let currentQuote  = null;
+let currentParams = null;
 // ── FETCH QUOTE ───────────────────────────────────────────────────────────────
 async function fetchQuote() {
   const prop    = document.getElementById('prop-select').value;
