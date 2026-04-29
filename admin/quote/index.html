@@ -203,6 +203,14 @@
           </select>
         </div>
         <div class="field">
+          <label for="guest-name">Guest Name <span style="opacity:.5;font-size:.7rem;">(optional)</span></label>
+          <input type="text" id="guest-name" placeholder="e.g. Sarah" style="background:rgba(242,237,228,.04);border:1px solid rgba(212,202,184,.18);color:var(--bone);font-family:'Source Serif 4',serif;font-size:.95rem;padding:.7rem .9rem;outline:none;transition:border-color .2s;width:100%;">
+        </div>
+        <div class="field">
+          <label for="guest-email">Guest Email <span style="opacity:.5;font-size:.7rem;">(optional — for sending)</span></label>
+          <input type="email" id="guest-email" placeholder="guest@email.com" style="background:rgba(242,237,228,.04);border:1px solid rgba(212,202,184,.18);color:var(--bone);font-family:'Source Serif 4',serif;font-size:.95rem;padding:.7rem .9rem;outline:none;transition:border-color .2s;width:100%;">
+        </div>
+        <div class="field">
           <label for="custom-note">Custom Note <span style="opacity:.5;font-size:.7rem;">(optional)</span></label>
           <textarea id="custom-note" placeholder="e.g. Congrats on your anniversary — the Casita is all yours."></textarea>
         </div>
@@ -226,6 +234,8 @@
           </div>
         </div>
         <button class="copy-btn" id="copy-btn" onclick="copyUrl()">Copy Quote Link</button>
+        <button class="btn-primary" id="btn-send-email" onclick="sendQuoteEmail()" style="margin-top:0;">Send to Guest →</button>
+        <div id="send-status" style="font-size:.8rem;letter-spacing:.06em;text-align:center;min-height:1.2em;color:var(--dust);"></div>
         <a class="mailto-btn" id="mailto-btn" href="#" target="_blank">Open in Mail App →</a>
         <div class="expiry-note">Quote links do not expire — pricing may change</div>
       </div>
@@ -525,6 +535,84 @@ async function apiPost(path, body) {
   const res = await fetch(url.toString(), { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body) });
   if (!res.ok) { const e = await res.json().catch(()=>({})); throw new Error(e.error?.message||e.message||'API error '+res.status); }
   return res.json();
+}
+
+// ── SEND EMAIL ────────────────────────────────────────────────────────────────
+async function sendQuoteEmail() {
+  const guestEmail = document.getElementById('guest-email').value.trim();
+  const guestName  = document.getElementById('guest-name').value.trim();
+  const status     = document.getElementById('send-status');
+
+  if (!guestEmail || !guestEmail.includes('@')) {
+    status.style.color = 'var(--rust-pale)';
+    status.textContent = 'Enter a guest email address first.';
+    return;
+  }
+
+  if (!currentQuote || !currentParams) {
+    status.style.color = 'var(--rust-pale)';
+    status.textContent = 'Generate a quote first.';
+    return;
+  }
+
+  const btn = document.getElementById('btn-send-email');
+  btn.disabled = true;
+  btn.textContent = 'Sending…';
+  status.style.color = 'var(--dust)';
+  status.textContent = '';
+
+  const { prop, checkin, checkout, guests, note } = currentParams;
+  const quote = currentQuote;
+  const accommodation = quote.nightlyRate * quote.nights;
+
+  const PD = { 'direct book standard':5,'direct book 8-14':10,'direct book 8-14 da':10,'direct book 15-21':12,'direct book 15-21 d':12,'direct book 22-29':15,'direct book 22-29 d':15 };
+  const pk  = (quote.ratePlanName||'').toLowerCase().substring(0,20);
+  const discountPct = Object.entries(PD).find(([k])=>pk.startsWith(k))?.[1] ?? 0;
+  const discountAmt = discountPct > 0 ? Math.round(accommodation * discountPct / (100 - discountPct)) : 0;
+  const totalSavings = discountAmt + Math.round(accommodation * 0.14);
+
+  const quoteUrl = document.getElementById('url-display').textContent;
+
+  try {
+    const res = await fetch('/.netlify/functions/send-quote', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        guestEmail, guestName,
+        propertyName: PROPERTY_NAMES[prop],
+        checkin, checkout,
+        nights:      quote.nights,
+        guests,
+        nightlyRate: quote.nightlyRate,
+        fees:        quote.fees,
+        taxes:       quote.taxes,
+        total:       quote.total,
+        discountPct, discountAmt, totalSavings,
+        note, quoteUrl,
+      }),
+    });
+
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.error || 'Send failed');
+    }
+
+    btn.textContent = '✓ Sent';
+    btn.style.background = '#3a6b1a';
+    status.style.color = '#7bc47b';
+    status.textContent = `Quote sent to ${guestEmail}`;
+    setTimeout(() => {
+      btn.disabled = false;
+      btn.textContent = 'Send to Guest →';
+      btn.style.background = '';
+    }, 4000);
+
+  } catch(err) {
+    btn.disabled = false;
+    btn.textContent = 'Send to Guest →';
+    status.style.color = 'var(--rust-pale)';
+    status.textContent = err.message || 'Send failed. Check SendGrid and try again.';
+  }
 }
 
 // ── UTILS ─────────────────────────────────────────────────────────────────────
