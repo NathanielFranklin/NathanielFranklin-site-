@@ -772,6 +772,9 @@ async function handleBook() {
   btn.textContent = 'Processing…';
 
   try {
+    const { error: submitError } = await _elements.submit();
+    if (submitError) throw new Error(submitError.message);
+
     const { confirmationToken, error } = await _stripe.createConfirmationToken({
       elements: _elements,
       params: {
