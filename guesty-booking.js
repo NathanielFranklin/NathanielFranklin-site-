@@ -852,16 +852,25 @@ async function handleBookStep(modal, propertySlug, stripe, elements) {
   modal.querySelector('#nf-btn-book').disabled = true;
   modal.querySelector('#nf-btn-book').textContent = 'Processing…';
 
-  try {
-    // Create Stripe ConfirmationToken (required by Guesty instant-charge endpoint)
-    const { confirmationToken, error } = await stripe.createConfirmationToken({
-      elements,
-      params: {
-        payment_method_data: {
-          billing_details: { name: first + ' ' + last, email },
-        },
+try {
+  // Step 1: Submit elements first (required by Stripe before createConfirmationToken)
+  const { error: submitError } = await elements.submit();
+  if (submitError) {
+    setError(errEl, submitError.message);
+    modal.querySelector('#nf-btn-book').disabled = false;
+    modal.querySelector('#nf-btn-book').textContent = 'Complete Reservation →';
+    return;
+  }
+
+  // Step 2: Now safe to create ConfirmationToken
+  const { confirmationToken, error } = await stripe.createConfirmationToken({
+    elements,
+    params: {
+      payment_method_data: {
+        billing_details: { name: first + ' ' + last, email },
       },
-    });
+    },
+  });
 
     if (error) throw new Error(error.message);
 
