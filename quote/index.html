@@ -273,10 +273,8 @@ input::placeholder { color: rgba(242,237,228,.2); }
   border: 1px solid rgba(212,202,184,.18);
   padding: .8rem .9rem;
   transition: border-color .2s;
+  min-height: 44px;
 }
-
-#nf-card-element.StripeElement--focus { border-color: var(--rust); }
-#nf-card-element.StripeElement--invalid { border-color: var(--rust-pale); }
 
 .field-error {
   color: var(--rust-pale);
@@ -546,10 +544,11 @@ var PROPERTY_SUBS = {
   'bunkhouse':      'Des Moines, NM · Sleeps 6 · Capulin Volcano · Dark Skies'
 };
 
-var _quote  = null;
-var _params = null;
-var _stripe = null;
-var _card   = null;
+var _quote    = null;
+var _params   = null;
+var _stripe   = null;
+var _elements = null;
+var _card     = null;
 
 window.addEventListener('DOMContentLoaded', function() {
   var sp       = new URLSearchParams(window.location.search);
@@ -673,24 +672,33 @@ function loadStripe() {
 function mountCard() {
   _stripe = Stripe(STRIPE_PK);
 
-  var elements = _stripe.elements();
-
-  _card = elements.create('card', {
-    style: {
-      base: {
-        color:           '#F2EDE4',
-        fontFamily:      'Source Serif 4, Georgia, serif',
-        fontSize:        '15px',
-        fontSmoothing:   'antialiased',
-        '::placeholder': { color: 'rgba(242,237,228,0.3)' }
+  _elements = _stripe.elements({
+    mode:     'payment',
+    amount:   Math.round((_quote.total || 100) * 100),
+    currency: 'usd',
+    appearance: {
+      theme: 'night',
+      variables: {
+        colorPrimary:         '#8B3A1A',
+        colorBackground:      'rgba(242,237,228,0.04)',
+        colorText:            '#F2EDE4',
+        colorDanger:          '#C4724A',
+        fontFamily:           "'Source Serif 4', serif",
+        borderRadius:         '0px',
+        colorTextPlaceholder: 'rgba(242,237,228,0.3)'
       },
-      invalid: {
-        color:     '#C4724A',
-        iconColor: '#C4724A'
+      rules: {
+        '.Input': {
+          border:    '1px solid rgba(212,202,184,0.18)',
+          boxShadow: 'none',
+          padding:   '0.65rem 0.85rem'
+        },
+        '.Input:focus': { border: '1px solid #8B3A1A' }
       }
     }
   });
 
+  _card = _elements.create('payment', { layout: 'tabs' });
   _card.mount('#nf-card-element');
 
   _card.on('change', function(e) {
@@ -709,37 +717,41 @@ function handleBook() {
 
   errEl.textContent = '';
 
-  if (!first || !last)               { errEl.textContent = 'Please enter your full name.';         return; }
+  if (!first || !last)                  { errEl.textContent = 'Please enter your full name.';         return; }
   if (!email || email.indexOf('@') < 0) { errEl.textContent = 'Please enter a valid email address.'; return; }
-  if (!phone)                           { errEl.textContent = 'Please enter a phone number.';        return; }
+  if (!phone)                           { errEl.textContent = 'Please enter a phone number.';         return; }
 
   btn.disabled    = true;
   btn.textContent = 'Processing…';
 
-  _stripe.createPaymentMethod({
-    type: 'card',
-    card: _card,
-    billing_details: {
-      name:  first + ' ' + last,
-      email: email,
-      phone: phone
-    }
+  _elements.submit().then(function(submitResult) {
+    if (submitResult.error) throw new Error(submitResult.error.message);
+
+    return _stripe.createConfirmationToken({
+      elements: _elements,
+      params: {
+        payment_method_data: {
+          billing_details: {
+            name:  first + ' ' + last,
+            email: email,
+            phone: phone
+          }
+        }
+      }
+    });
+
   }).then(function(result) {
-    if (result.error) {
-      throw new Error(result.error.message);
-    }
+    if (result.error) throw new Error(result.error.message);
 
     var quoteId    = _quote.raw && _quote.raw._id;
     var rp         = _quote.raw && _quote.raw.rates && _quote.raw.rates.ratePlans && _quote.raw.rates.ratePlans[0];
     var ratePlanId = rp && rp.ratePlan && rp.ratePlan._id;
 
-    if (!quoteId) {
-      throw new Error('Quote ID missing — please reload the page and try again.');
-    }
+    if (!quoteId) throw new Error('Quote ID missing — please reload the page and try again.');
 
     return apiPost('/reservations/quotes/' + quoteId + '/instant-charge', {
-      initialPaymentMethodId: result.paymentMethod.id,
-      ratePlanId:             ratePlanId,
+      confirmationTokenId: result.confirmationToken.id,
+      ratePlanId:          ratePlanId,
       guest: {
         firstName: first,
         lastName:  last,
