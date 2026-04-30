@@ -726,6 +726,8 @@ function handleBook() {
     if (result.error) throw new Error(result.error.message);
 
     var quoteId = _quote.raw && _quote.raw._id;
+    var rp         = _quote.raw && _quote.raw.rates && _quote.raw.rates.ratePlans && _quote.raw.rates.ratePlans[0];
+var ratePlanId = rp && (rp._id || (rp.ratePlan && rp.ratePlan._id));
     if (!quoteId) throw new Error('Quote ID missing — please reload the page and try again.');
 
     return apiPost('/reservations/quotes/' + quoteId + '/instant', {
