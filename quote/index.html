@@ -688,7 +688,12 @@ function initStripe() {
 function mountCard() {
   _stripe = Stripe(STRIPE_PK);
 
-  const elements = _stripe.elements();
+  const elements = _stripe.elements({
+  mode: 'payment',
+  amount: Math.round(_quote.total * 100),
+  currency: 'usd',
+  paymentMethodCreation: 'manual',
+});
 
   _card = elements.create('card', {
     style: {
