@@ -547,7 +547,7 @@
         <div class="field-error" id="form-error"></div>
 
         <div class="book-cta">
-          <button id="btn-complete" disabled>Complete Reservation →</button>
+          <button id="btn-complete" disabled onclick="handleBook()">Complete Reservation →</button>
           <div class="cta-note">
             You'll be charged the full amount now. Booking goes directly into our calendar — no Airbnb fees.
           </div>
@@ -751,7 +751,7 @@ function mountStripe(quote) {
     document.getElementById('btn-complete').disabled = !e.complete;
   });
 
-  document.getElementById('btn-complete').addEventListener('click', handleBook);
+
 }
 
 async function handleBook() {
