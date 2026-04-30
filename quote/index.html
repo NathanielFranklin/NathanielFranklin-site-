@@ -729,14 +729,15 @@ function handleBook() {
     if (!quoteId) throw new Error('Quote ID missing — please reload the page and try again.');
 
     return apiPost('/reservations/quotes/' + quoteId + '/instant', {
-      ccToken: result.paymentMethod.id,
-      guest: {
-        firstName: first,
-        lastName:  last,
-        email:     email,
-        phone:     phone
-      }
-    });
+  ccToken:    result.paymentMethod.id,
+  ratePlanId: ratePlanId,
+  guest: {
+    firstName: first,
+    lastName:  last,
+    email:     email,
+    phone:     phone
+  }
+});
 
   }).then(function(reservationRes) {
     document.getElementById('confirm-prop-name').textContent = PROPERTY_NAMES[_params.prop];
