@@ -788,7 +788,7 @@ async function handleBook() {
 
     const quoteId = _quote.raw?._id;
     if (!quoteId) throw new Error('Quote ID missing — please reload the page and try again.');
-
+          console.log('Quote raw:', JSON.stringify(_quote.raw).slice(0, 500));
     const reservationRes = await apiPost(`/reservations/quotes/${quoteId}/instant-charge`, {
       confirmationTokenId: confirmationToken.id,
       guest: {
