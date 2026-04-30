@@ -786,23 +786,20 @@ async function handleBook() {
 
     if (error) throw new Error(error.message);
 
-const quoteId    = _quote.raw?._id;
-const ratePlanId = _quote.raw?.rates?.ratePlans?.[0]?.ratePlan?._id;
-console.log('ratePlanId:', ratePlanId);
-console.log('rates:', JSON.stringify(_quote.raw?.rates).slice(0, 300));
-if (!quoteId) throw new Error('Quote ID missing — please reload the page and try again.');
-console.log('Quote raw:', JSON.stringify(_quote.raw).slice(0, 500));
+    const quoteId    = _quote.raw?._id;
+    const ratePlanId = _quote.raw?.rates?.ratePlans?.[0]?.ratePlan?._id;
+    if (!quoteId) throw new Error('Quote ID missing — please reload the page and try again.');
 
-const reservationRes = await apiPost(`/reservations/quotes/${quoteId}/instant-charge`, {
-confirmationToken: confirmationToken.id,
-ratePlanId: ratePlanId,
-  guest: {
-    firstName: first,
-    lastName:  last,
-    email,
-    phone,
-  },
-});
+    const reservationRes = await apiPost(`/reservations/quotes/${quoteId}/instant-charge`, {
+      confirmationToken: confirmationToken.id,
+      ratePlanId:        ratePlanId,
+      guest: {
+        firstName: first,
+        lastName:  last,
+        email,
+        phone,
+      },
+    });
 
     // Show confirmation
     document.getElementById('confirm-prop-name').textContent = PROPERTY_NAMES[_params.prop];
@@ -849,8 +846,8 @@ async function apiPost(path, body) {
   });
   if (!res.ok) {
     const err = await res.json().catch(() => ({}));
-   throw new Error(JSON.stringify(err));
-  
+    const msg = err.error?.message || err.message || 'API error ' + res.status;
+    throw new Error(msg);
   }
   return res.json();
 }
