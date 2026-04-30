@@ -788,6 +788,8 @@ async function handleBook() {
 
 const quoteId    = _quote.raw?._id;
 const ratePlanId = _quote.raw?.rates?.ratePlans?.[0]?._id;
+console.log('ratePlanId:', ratePlanId);
+console.log('rates:', JSON.stringify(_quote.raw?.rates).slice(0, 300));
 if (!quoteId) throw new Error('Quote ID missing — please reload the page and try again.');
 console.log('Quote raw:', JSON.stringify(_quote.raw).slice(0, 500));
 
