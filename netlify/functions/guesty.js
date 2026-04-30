@@ -163,7 +163,7 @@ exports.handler = async function(event) {
     });
 
     const responseText = await guestyRes.text();
-    console.log('Guesty response ' + guestyRes.status + ':', responseText.slice(0, 200));
+    console.log('Guesty response ' + guestyRes.status + ':', responseText.slice(0, 2000));
 
     // Cache successful availability responses
     if (isCalendar && guestyRes.status === 200) {
