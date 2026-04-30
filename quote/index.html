@@ -707,7 +707,7 @@ function mountCard() {
   });
 }
 
-function handleBook() {
+async function handleBook() {
   var first = document.getElementById('nf-first').value.trim();
   var last  = document.getElementById('nf-last').value.trim();
   var email = document.getElementById('nf-email').value.trim();
@@ -724,10 +724,11 @@ function handleBook() {
   btn.disabled    = true;
   btn.textContent = 'Processing…';
 
-  _elements.submit().then(function(submitResult) {
+  try {
+    var submitResult = await _elements.submit();
     if (submitResult.error) throw new Error(submitResult.error.message);
 
-    return _stripe.createConfirmationToken({
+    var tokenResult = await _stripe.createConfirmationToken({
       elements: _elements,
       params: {
         payment_method_data: {
@@ -740,8 +741,7 @@ function handleBook() {
       }
     });
 
-  }).then(function(result) {
-    if (result.error) throw new Error(result.error.message);
+    if (tokenResult.error) throw new Error(tokenResult.error.message);
 
     var quoteId    = _quote.raw && _quote.raw._id;
     var rp         = _quote.raw && _quote.raw.rates && _quote.raw.rates.ratePlans && _quote.raw.rates.ratePlans[0];
@@ -749,8 +749,8 @@ function handleBook() {
 
     if (!quoteId) throw new Error('Quote ID missing — please reload the page and try again.');
 
-    return apiPost('/reservations/quotes/' + quoteId + '/instant-charge', {
-      confirmationTokenId: result.confirmationToken.id,
+    var reservationRes = await apiPost('/reservations/quotes/' + quoteId + '/instant-charge', {
+      confirmationTokenId: tokenResult.confirmationToken.id,
       ratePlanId:          ratePlanId,
       guest: {
         firstName: first,
@@ -760,14 +760,13 @@ function handleBook() {
       }
     });
 
-  }).then(function(reservationRes) {
     document.getElementById('confirm-prop-name').textContent = PROPERTY_NAMES[_params.prop];
     document.getElementById('confirm-code').textContent      = reservationRes.confirmationCode;
     document.getElementById('booking-view').style.display    = 'none';
     document.getElementById('confirm-view').style.display    = 'flex';
     window.scrollTo({ top: 0, behavior: 'smooth' });
 
-  }).catch(function(err) {
+  } catch(err) {
     btn.disabled    = false;
     btn.textContent = 'Complete Reservation →';
     var msg = (err && err.message) ? err.message : 'Something went wrong. Please try again.';
@@ -775,7 +774,7 @@ function handleBook() {
       msg = 'These dates are no longer available. Please contact Nathaniel for a new quote.';
     }
     errEl.textContent = msg;
-  });
+  }
 }
 
 function apiPost(path, body) {
