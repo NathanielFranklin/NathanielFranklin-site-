@@ -740,7 +740,8 @@ function mountStripe(quote) {
   _stripe = Stripe(STRIPE_PK);
 _elements = _stripe.elements({
     appearance: stripeAppearance(),
-    mode: 'setup',
+    mode: 'payment',
+    amount: Math.round(quote.total * 100),
     currency: 'usd',
   });
 
@@ -771,17 +772,12 @@ async function handleBook() {
   btn.textContent = 'Processing…';
 
   try {
-    const { error: submitError } = await _elements.submit();
-    if (submitError) throw new Error(submitError.message);
-
-    const { confirmationToken, error } = await _stripe.createConfirmationToken({
-      elements: _elements,
-      params: {
-        payment_method_data: {
-          billing_details: { name: first + ' ' + last, email },
-        },
-      },
-    });
+const { paymentMethod, error } = await _stripe.createPaymentMethod({
+  elements: _elements,
+  params: {
+    billing_details: { name: first + ' ' + last, email },
+  },
+});
 
     if (error) throw new Error(error.message);
 
@@ -790,7 +786,7 @@ async function handleBook() {
     if (!quoteId) throw new Error('Quote ID missing — please reload the page and try again.');
 
     const reservationRes = await apiPost(`/reservations/quotes/${quoteId}/instant-charge`, {
-      confirmationToken: confirmationToken.id,
+      initialPaymentMethodId: paymentMethod.id,
       ratePlanId:        ratePlanId,
       guest: {
         firstName: first,
