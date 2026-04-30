@@ -663,6 +663,10 @@ function renderPage(quote, params) {
 }
 
 function loadStripe() {
+  if (typeof Stripe !== 'undefined') {
+    mountCard();
+    return;
+  }
   var script    = document.createElement('script');
   script.src    = 'https://js.stripe.com/v3/';
   script.onload = mountCard;
