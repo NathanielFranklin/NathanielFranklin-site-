@@ -738,10 +738,9 @@ function initStripe(quote) {
 
 function mountStripe(quote) {
   _stripe = Stripe(STRIPE_PK);
-  _elements = _stripe.elements({
+_elements = _stripe.elements({
     appearance: stripeAppearance(),
-    mode: 'payment',
-    amount: Math.round(quote.total * 100),
+    mode: 'setup',
     currency: 'usd',
   });
 
