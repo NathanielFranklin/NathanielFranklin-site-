@@ -13,11 +13,11 @@
  */
 
 const FROM_EMAIL = 'stays@nathanielfranklin.com';
-const FROM_NAME  = 'Nathaniel Franklin';
+const FROM_NAME = 'Nathaniel Franklin';
 
-exports.handler = async function(event) {
+exports.handler = async function (event) {
   const cors = {
-    'Access-Control-Allow-Origin':  '*',
+    'Access-Control-Allow-Origin': '*',
     'Access-Control-Allow-Headers': 'Content-Type',
     'Access-Control-Allow-Methods': 'POST, OPTIONS',
   };
@@ -38,7 +38,7 @@ exports.handler = async function(event) {
   let body;
   try {
     body = JSON.parse(event.body);
-  } catch(e) {
+  } catch (e) {
     return { statusCode: 400, headers: cors, body: JSON.stringify({ error: 'Invalid request body' }) };
   }
 
@@ -207,7 +207,7 @@ exports.handler = async function(event) {
     'Quote Breakdown',
     `${fmt(nightlyRate)} × ${nights} nights: ${fmt(accommodation)}`,
     discountPct > 0 ? `${discountPct}% direct discount: −${fmt(discountAmt)}` : '',
-    fees  ? `Fees: ${fmt(fees)}`  : '',
+    fees ? `Fees: ${fmt(fees)}` : '',
     taxes ? `Taxes: ${fmt(taxes)}` : '',
     `Total: ${fmt(total)}`,
     '',
@@ -226,7 +226,7 @@ exports.handler = async function(event) {
       method: 'POST',
       headers: {
         'Authorization': 'Bearer ' + apiKey,
-        'Content-Type':  'application/json',
+        'Content-Type': 'application/json',
       },
       body: JSON.stringify({
         personalizations: [{
@@ -237,7 +237,7 @@ exports.handler = async function(event) {
         subject: `Your Stay at ${propertyName} — Nathaniel Franklin`,
         content: [
           { type: 'text/plain', value: text },
-          { type: 'text/html',  value: html },
+          { type: 'text/html', value: html },
         ],
       }),
     });
@@ -258,7 +258,7 @@ exports.handler = async function(event) {
       body: JSON.stringify({ success: true }),
     };
 
-  } catch(err) {
+  } catch (err) {
     console.error('Send quote error:', err.message);
     return {
       statusCode: 500,
