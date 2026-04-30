@@ -794,8 +794,8 @@ if (!quoteId) throw new Error('Quote ID missing — please reload the page and t
 console.log('Quote raw:', JSON.stringify(_quote.raw).slice(0, 500));
 
 const reservationRes = await apiPost(`/reservations/quotes/${quoteId}/instant-charge`, {
-  confirmationTokenId: confirmationToken
-  ratePlanId,
+confirmationToken: confirmationToken.id,
+ratePlanId: ratePlanId,
   guest: {
     firstName: first,
     lastName:  last,
