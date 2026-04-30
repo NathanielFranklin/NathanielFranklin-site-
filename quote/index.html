@@ -30,7 +30,6 @@
     min-height: 100vh;
   }
 
-  /* ── LOADING / ERROR STATES ── */
   #state-loading, #state-error {
     min-height: 100vh;
     display: flex;
@@ -71,14 +70,12 @@
 
   @keyframes spin { to { transform: rotate(360deg); } }
 
-  /* ── MAIN LAYOUT ── */
   #quote-page {
     display: none;
     min-height: 100vh;
     flex-direction: column;
   }
 
-  /* ── HEADER ── */
   .site-header {
     padding: 1.75rem 2rem 1.5rem;
     border-bottom: 1px solid rgba(212,202,184,.1);
@@ -99,11 +96,10 @@
     font-family: 'Cormorant Garamond', serif;
     font-style: italic;
     color: var(--dust);
-    font-size: .9rem;
+    font-size: .95rem;
     letter-spacing: .06em;
   }
 
-  /* ── CONTENT ── */
   .page-content {
     flex: 1;
     max-width: 780px;
@@ -115,12 +111,7 @@
     gap: 2.5rem;
   }
 
-  /* ── INTRO ── */
-  .quote-intro {
-    display: flex;
-    flex-direction: column;
-    gap: .6rem;
-  }
+  .quote-intro { display: flex; flex-direction: column; gap: .6rem; }
 
   .quote-eyebrow {
     font-size: .72rem;
@@ -147,7 +138,6 @@
     margin-top: .3rem;
   }
 
-  /* ── PERSONAL NOTE ── */
   .personal-note {
     border-left: 2px solid var(--rust);
     padding: 1rem 1.25rem;
@@ -171,18 +161,9 @@
     font-family: 'Source Serif 4', serif;
   }
 
-  /* ── DIVIDER ── */
-  .divider {
-    border: none;
-    border-top: 1px solid rgba(212,202,184,.1);
-  }
+  .divider { border: none; border-top: 1px solid rgba(212,202,184,.1); }
 
-  /* ── QUOTE BREAKDOWN ── */
-  .quote-breakdown {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-  }
+  .quote-breakdown { display: flex; flex-direction: column; gap: 0; }
 
   .breakdown-header {
     display: flex;
@@ -206,11 +187,7 @@
     letter-spacing: .04em;
   }
 
-  .breakdown-lines {
-    display: flex;
-    flex-direction: column;
-    gap: .7rem;
-  }
+  .breakdown-lines { display: flex; flex-direction: column; gap: .7rem; }
 
   .bk-line {
     display: flex;
@@ -224,10 +201,7 @@
   }
 
   .bk-line:last-child { border-bottom: none; }
-
-  .bk-line.discount {
-    color: var(--rust-pale);
-  }
+  .bk-line.discount { color: var(--rust-pale); }
 
   .bk-line.total-row {
     color: var(--bone);
@@ -247,7 +221,6 @@
     color: var(--bone);
   }
 
-  /* ── SAVINGS CALLOUT ── */
   .savings-callout {
     background: rgba(139,58,26,.18);
     border: 1px solid rgba(139,58,26,.38);
@@ -258,16 +231,7 @@
     letter-spacing: .03em;
   }
 
-  .savings-callout strong {
-    font-size: 1.05rem;
-  }
-
-  /* ── BOOKING FORM ── */
-  .booking-section {
-    display: flex;
-    flex-direction: column;
-    gap: 1.75rem;
-  }
+  .booking-section { display: flex; flex-direction: column; gap: 1.75rem; }
 
   .section-title {
     font-family: 'Bebas Neue', sans-serif;
@@ -286,11 +250,7 @@
 
   .form-grid .full-width { grid-column: 1 / -1; }
 
-  .field {
-    display: flex;
-    flex-direction: column;
-    gap: .4rem;
-  }
+  .field { display: flex; flex-direction: column; gap: .4rem; }
 
   label {
     font-size: .7rem;
@@ -314,28 +274,26 @@
   input:focus { border-color: var(--rust); }
   input::placeholder { color: rgba(242,237,228,.2); }
 
+  /* Card Element container */
   #nf-card-element {
-    padding: .6rem .9rem;
+    background: rgba(242,237,228,.04);
     border: 1px solid rgba(212,202,184,.18);
+    padding: .75rem .9rem;
     transition: border-color .2s;
-    min-height: 46px;
   }
 
   #nf-card-element.StripeElement--focus { border-color: var(--rust); }
+  #nf-card-element.StripeElement--invalid { border-color: var(--rust-pale); }
 
   .field-error {
     color: var(--rust-pale);
     font-size: .8rem;
     letter-spacing: .04em;
     min-height: 1em;
+    line-height: 1.5;
   }
 
-  /* ── CTA ── */
-  .book-cta {
-    display: flex;
-    flex-direction: column;
-    gap: .75rem;
-  }
+  .book-cta { display: flex; flex-direction: column; gap: .75rem; }
 
   #btn-complete {
     background: var(--rust);
@@ -361,7 +319,19 @@
     line-height: 1.5;
   }
 
-  /* ── CONFIRMATION ── */
+  /* Disclaimer */
+  .booking-disclaimer {
+    border: 1px solid rgba(212,202,184,.12);
+    padding: 1rem 1.25rem;
+    font-size: .8rem;
+    color: var(--mid);
+    line-height: 1.7;
+    letter-spacing: .03em;
+  }
+
+  .booking-disclaimer strong { color: var(--dust); font-weight: 600; }
+
+  /* Confirmation */
   #confirm-view {
     display: none;
     flex-direction: column;
@@ -401,12 +371,7 @@
     letter-spacing: .04em;
   }
 
-  .confirm-code-wrap {
-    display: flex;
-    flex-direction: column;
-    gap: .4rem;
-    align-items: center;
-  }
+  .confirm-code-wrap { display: flex; flex-direction: column; gap: .4rem; align-items: center; }
 
   .confirm-code-label {
     font-size: .7rem;
@@ -438,7 +403,6 @@
 
   .confirm-back:hover { color: var(--bone); border-color: var(--bone); }
 
-  /* ── FOOTER ── */
   .site-footer {
     border-top: 1px solid rgba(212,202,184,.08);
     padding: 1.75rem 2rem;
@@ -449,7 +413,6 @@
     color: var(--mid);
   }
 
-  /* ── RESPONSIVE ── */
   @media (max-width: 600px) {
     .page-content { padding: 2.5rem 1.25rem 4rem; }
     .form-grid { grid-template-columns: 1fr; }
@@ -486,14 +449,12 @@
   <div id="booking-view">
     <div class="page-content">
 
-      <!-- Intro -->
       <div class="quote-intro">
         <div class="quote-eyebrow">Your Personal Quote</div>
         <div class="quote-headline" id="prop-headline">Gallery House</div>
         <div class="quote-sub" id="prop-sub">Northeastern New Mexico</div>
       </div>
 
-      <!-- Personal note if present -->
       <div class="personal-note" id="personal-note-block" style="display:none;">
         <span id="personal-note-text"></span>
         <cite>— Nathaniel Franklin</cite>
@@ -501,23 +462,18 @@
 
       <hr class="divider">
 
-      <!-- Quote breakdown -->
       <div class="quote-breakdown">
         <div class="breakdown-header">
           <div class="breakdown-title">Quote Breakdown</div>
           <div class="breakdown-dates" id="quote-dates-label"></div>
         </div>
-        <div class="breakdown-lines" id="breakdown-lines">
-          <!-- populated by JS -->
-        </div>
+        <div class="breakdown-lines" id="breakdown-lines"></div>
       </div>
 
-      <!-- Savings callout -->
       <div class="savings-callout" id="savings-callout" style="display:none;"></div>
 
       <hr class="divider">
 
-      <!-- Guest Info + Payment -->
       <div class="booking-section">
         <div class="section-title">Complete Your Booking</div>
 
@@ -546,11 +502,18 @@
 
         <div class="field-error" id="form-error"></div>
 
+        <!-- DISCLAIMER -->
+        <div class="booking-disclaimer">
+          <strong>Payment &amp; Cancellation</strong><br>
+          Dates are not held until payment is complete. This quote reflects current availability and pricing.<br><br>
+          <strong>1–7 night stays:</strong> Cancel 5+ days before check-in for a full refund. Cancel within 5 days and the first night is charged.<br>
+          <strong>8+ night stays:</strong> Cancel 14+ days before check-in for a full refund. Cancel within 14 days and 50% of the total is retained.<br><br>
+          Full payment is charged at booking. Booking goes directly into our calendar — no Airbnb, no third-party fees.
+        </div>
+
         <div class="book-cta">
           <button id="btn-complete" disabled onclick="handleBook()">Complete Reservation →</button>
-          <div class="cta-note">
-            You'll be charged the full amount now. Booking goes directly into our calendar — no Airbnb fees.
-          </div>
+          <div class="cta-note">Secured by Stripe · Full payment charged at booking</div>
         </div>
       </div>
 
@@ -603,14 +566,14 @@ const PROPERTY_SUBS = {
 };
 
 // ── STATE ─────────────────────────────────────────────────────────────────────
-let _quote = null;
-let _params = null;
-let _stripe = null;
-let _elements = null;
+let _quote   = null;
+let _params  = null;
+let _stripe  = null;
+let _card    = null;
 
 // ── INIT ──────────────────────────────────────────────────────────────────────
 window.addEventListener('DOMContentLoaded', async () => {
-  const sp = new URLSearchParams(window.location.search);
+  const sp       = new URLSearchParams(window.location.search);
   const prop     = sp.get('property');
   const checkin  = sp.get('checkin');
   const checkout = sp.get('checkout');
@@ -624,38 +587,35 @@ window.addEventListener('DOMContentLoaded', async () => {
   _params = { prop, checkin, checkout, guests, note };
 
   try {
-    // Fetch quote
-    const propertyId = PROPERTIES[prop];
     const data = await apiPost('/reservations/quotes', {
-      listingId:            propertyId,
+      listingId:            PROPERTIES[prop],
       checkInDateLocalized:  checkin,
       checkOutDateLocalized: checkout,
       guestsCount:           guests,
     });
 
-    const ratePlanObj = data.rates?.ratePlans?.[0];
-    const money       = ratePlanObj?.ratePlan?.money ?? ratePlanObj?.money ?? {};
-    const days        = ratePlanObj?.ratePlan?.days  ?? ratePlanObj?.days  ?? [];
-    const nights      = days.length;
-    const nightlyRate = nights > 0 ? (money.fareAccommodation ?? 0) / nights : 0;
+    const rp      = data.rates?.ratePlans?.[0];
+    const money   = rp?.ratePlan?.money ?? rp?.money ?? {};
+    const days    = rp?.ratePlan?.days  ?? rp?.days  ?? [];
+    const nights  = days.length;
 
     _quote = {
-      nightlyRate,
+      nightlyRate:  nights > 0 ? (money.fareAccommodation ?? 0) / nights : 0,
       nights,
       fees:         money.totalFees     ?? 0,
       taxes:        money.totalTaxes    ?? 0,
       total:        money.subTotalPrice ?? money.fareAccommodation ?? 0,
       currency:     money.currency      ?? 'USD',
-      ratePlanName: ratePlanObj?.ratePlan?.name ?? ratePlanObj?.name ?? '',
+      ratePlanName: rp?.ratePlan?.name  ?? rp?.name ?? '',
       raw:          data,
     };
 
     renderPage(_quote, _params);
-    initStripe(_quote);
+    initStripe();
 
   } catch(err) {
     let msg = 'Unable to load this quote. The dates may no longer be available.';
-    if (err.message.includes('not available') || err.message.includes('LISTING_IS_NOT_AVAILABLE')) {
+    if (err.message && (err.message.includes('not available') || err.message.includes('LISTING_IS_NOT_AVAILABLE'))) {
       msg = 'These dates are no longer available. Please contact Nathaniel for updated availability.';
     }
     showError(msg);
@@ -666,48 +626,39 @@ window.addEventListener('DOMContentLoaded', async () => {
 function renderPage(quote, params) {
   const { prop, checkin, checkout, guests, note } = params;
 
-  // Headline
   document.getElementById('prop-headline').textContent = PROPERTY_NAMES[prop];
-  document.getElementById('prop-sub').textContent = PROPERTY_SUBS[prop];
+  document.getElementById('prop-sub').textContent      = PROPERTY_SUBS[prop];
   document.title = `Your Quote · ${PROPERTY_NAMES[prop]} · Nathaniel Franklin`;
 
-  // Personal note
   if (note) {
     document.getElementById('personal-note-text').textContent = note;
     document.getElementById('personal-note-block').style.display = 'block';
   }
 
-  // Dates label
   document.getElementById('quote-dates-label').textContent =
     `${fmtDate(checkin)} – ${fmtDate(checkout)}`;
 
-  // Breakdown
-  const nights = quote.nights;
+  const nights        = quote.nights;
   const accommodation = quote.nightlyRate * nights;
 
-  const planDiscounts = {
-    'direct book standard': 5,
-    'direct book 8-14':     10,
-    'direct book 8-14 da':  10,
-    'direct book 15-21':    12,
-    'direct book 15-21 d':  12,
-    'direct book 22-29':    15,
-    'direct book 22-29 d':  15,
+  const PD = {
+    'direct book standard': 5, 'direct book 8-14': 10, 'direct book 8-14 da': 10,
+    'direct book 15-21': 12,   'direct book 15-21 d': 12,
+    'direct book 22-29': 15,   'direct book 22-29 d': 15,
   };
-  const planKey     = (quote.ratePlanName || '').toLowerCase().substring(0, 20);
-  const discountPct = Object.entries(planDiscounts).find(([k]) => planKey.startsWith(k))?.[1] ?? 0;
+  const pk          = (quote.ratePlanName || '').toLowerCase().substring(0, 20);
+  const discountPct = Object.entries(PD).find(([k]) => pk.startsWith(k))?.[1] ?? 0;
   const discountAmt = discountPct > 0 ? Math.round(accommodation * discountPct / (100 - discountPct)) : 0;
   const airbnbFee   = Math.round(accommodation * 0.14);
   const totalSavings = discountAmt + airbnbFee;
 
-  const lines = document.getElementById('breakdown-lines');
-  lines.innerHTML = `
+  document.getElementById('breakdown-lines').innerHTML = `
     <div class="bk-line">
       <span>${fmt(quote.nightlyRate)} × ${nights} night${nights !== 1 ? 's' : ''}</span>
       <span>${fmt(accommodation)}</span>
     </div>
     ${discountPct > 0 ? `<div class="bk-line discount"><span>${discountPct}% direct booking discount</span><span>−${fmt(discountAmt)}</span></div>` : ''}
-    ${quote.fees  ? `<div class="bk-line"><span>Fees</span><span>${fmt(quote.fees)}</span></div>` : ''}
+    ${quote.fees  ? `<div class="bk-line"><span>Fees</span><span>${fmt(quote.fees)}</span></div>`  : ''}
     ${quote.taxes ? `<div class="bk-line"><span>Taxes</span><span>${fmt(quote.taxes)}</span></div>` : ''}
     <div class="bk-line total-row">
       <span>Total</span>
@@ -715,45 +666,59 @@ function renderPage(quote, params) {
     </div>
   `;
 
-  // Savings callout
   if (totalSavings > 0) {
     const sc = document.getElementById('savings-callout');
     sc.style.display = 'block';
     sc.innerHTML = `You're saving approximately <strong>${fmt(totalSavings)}</strong> by booking directly — that's your ${discountPct}% direct discount plus no Airbnb service fees.`;
   }
 
-  // Show page
   document.getElementById('state-loading').style.display = 'none';
-  document.getElementById('quote-page').style.display = 'flex';
+  document.getElementById('quote-page').style.display    = 'flex';
   document.getElementById('quote-page').style.flexDirection = 'column';
 }
 
 // ── STRIPE ────────────────────────────────────────────────────────────────────
-function initStripe(quote) {
-  const script = document.createElement('script');
-  script.src = 'https://js.stripe.com/v3/';
-  script.onload = () => mountStripe(quote);
+function initStripe() {
+  const script  = document.createElement('script');
+  script.src    = 'https://js.stripe.com/v3/';
+  script.onload = mountCard;
   document.head.appendChild(script);
 }
 
-function mountStripe(quote) {
+function mountCard() {
   _stripe = Stripe(STRIPE_PK);
-_elements = _stripe.elements({
-    appearance: stripeAppearance(),
-    mode: 'payment',
-    amount: Math.round(quote.total * 100),
-    currency: 'usd',
+
+  const elements = _stripe.elements();
+
+  _card = elements.create('card', {
+    style: {
+      base: {
+        color:           '#F2EDE4',
+        fontFamily:      "'Source Serif 4', Georgia, serif",
+        fontSize:        '15px',
+        fontSmoothing:   'antialiased',
+        '::placeholder': { color: 'rgba(242,237,228,0.3)' },
+      },
+      invalid: {
+        color:     '#C4724A',
+        iconColor: '#C4724A',
+      },
+    },
   });
 
-  const payment = _elements.create('payment', { layout: 'tabs' });
-  payment.mount('#nf-card-element');
-  payment.on('change', e => {
+  _card.mount('#nf-card-element');
+
+  _card.on('change', e => {
     document.getElementById('btn-complete').disabled = !e.complete;
+    if (e.error) {
+      document.getElementById('form-error').textContent = e.error.message;
+    } else {
+      document.getElementById('form-error').textContent = '';
+    }
   });
-
-
 }
 
+// ── HANDLE BOOKING ────────────────────────────────────────────────────────────
 async function handleBook() {
   const first = document.getElementById('nf-first').value.trim();
   const last  = document.getElementById('nf-last').value.trim();
@@ -763,33 +728,36 @@ async function handleBook() {
 
   errEl.textContent = '';
 
-  if (!first || !last)             return errEl.textContent = 'Please enter your full name.';
+  if (!first || !last)              return errEl.textContent = 'Please enter your full name.';
   if (!email || !email.includes('@')) return errEl.textContent = 'Please enter a valid email address.';
   if (!phone)                         return errEl.textContent = 'Please enter a phone number.';
 
   const btn = document.getElementById('btn-complete');
-  btn.disabled = true;
+  btn.disabled    = true;
   btn.textContent = 'Processing…';
 
-try { await _elements.submit(); } catch(e) { /* proceed */ }
-
-const { paymentMethod, error } = await _stripe.createPaymentMethod({
-  elements: _elements,
-  params: {
-    billing_details: { name: first + ' ' + last, email },
-  },
-});
-});
+  try {
+    // Create payment method using classic CardElement — no submit() required
+    const { paymentMethod, error } = await _stripe.createPaymentMethod({
+      type: 'card',
+      card: _card,
+      billing_details: {
+        name:  first + ' ' + last,
+        email: email,
+        phone: phone,
+      },
+    });
 
     if (error) throw new Error(error.message);
 
     const quoteId    = _quote.raw?._id;
     const ratePlanId = _quote.raw?.rates?.ratePlans?.[0]?.ratePlan?._id;
+
     if (!quoteId) throw new Error('Quote ID missing — please reload the page and try again.');
 
     const reservationRes = await apiPost(`/reservations/quotes/${quoteId}/instant-charge`, {
       initialPaymentMethodId: paymentMethod.id,
-      ratePlanId:        ratePlanId,
+      ratePlanId:             ratePlanId,
       guest: {
         firstName: first,
         lastName:  last,
@@ -800,39 +768,25 @@ const { paymentMethod, error } = await _stripe.createPaymentMethod({
 
     // Show confirmation
     document.getElementById('confirm-prop-name').textContent = PROPERTY_NAMES[_params.prop];
-    document.getElementById('confirm-code').textContent = reservationRes.confirmationCode;
-    document.getElementById('booking-view').style.display = 'none';
-    document.getElementById('confirm-view').style.display = 'flex';
+    document.getElementById('confirm-code').textContent      = reservationRes.confirmationCode;
+    document.getElementById('booking-view').style.display    = 'none';
+    document.getElementById('confirm-view').style.display    = 'flex';
     window.scrollTo({ top: 0, behavior: 'smooth' });
 
   } catch(err) {
-    btn.disabled = false;
+    btn.disabled    = false;
     btn.textContent = 'Complete Reservation →';
-    errEl.textContent = err.message || 'Something went wrong. Please try again.';
+    let msg = err.message || 'Something went wrong. Please try again.';
+    if (msg.includes('LISTING_IS_NOT_AVAILABLE') || msg.includes('not applicable')) {
+      msg = 'These dates are no longer available. Please contact Nathaniel for a new quote.';
+    } else if (msg.includes('minNights') || msg.includes('minimum')) {
+      msg = 'A minimum stay applies for these dates. Please contact Nathaniel.';
+    }
+    errEl.textContent = msg;
   }
 }
 
-// ── STRIPE APPEARANCE ─────────────────────────────────────────────────────────
-function stripeAppearance() {
-  return {
-    theme: 'night',
-    variables: {
-      colorPrimary:         '#8B3A1A',
-      colorBackground:      'rgba(242,237,228,0.04)',
-      colorText:            '#F2EDE4',
-      colorDanger:          '#C4724A',
-      fontFamily:           "'Source Serif 4', serif",
-      borderRadius:         '0px',
-      colorTextPlaceholder: 'rgba(242,237,228,0.25)',
-    },
-    rules: {
-      '.Input': { border: '1px solid rgba(212,202,184,0.18)', boxShadow: 'none', padding: '0.65rem 0.85rem' },
-      '.Input:focus': { border: '1px solid #8B3A1A' },
-    },
-  };
-}
-
-// ── HELPERS ───────────────────────────────────────────────────────────────────
+// ── API ───────────────────────────────────────────────────────────────────────
 async function apiPost(path, body) {
   const url = new URL(PROXY_BASE, window.location.origin);
   url.searchParams.set('path', path);
@@ -843,22 +797,22 @@ async function apiPost(path, body) {
   });
   if (!res.ok) {
     const err = await res.json().catch(() => ({}));
-    const msg = err.error?.message || err.message || 'API error ' + res.status;
-    throw new Error(msg);
+    throw new Error(err.error?.message || err.message || JSON.stringify(err) || 'API error ' + res.status);
   }
   return res.json();
 }
 
+// ── UTILS ─────────────────────────────────────────────────────────────────────
 function fmt(n) {
   return new Intl.NumberFormat('en-US', {
     style: 'currency', currency: 'USD',
-    minimumFractionDigits: 0, maximumFractionDigits: 0
+    minimumFractionDigits: 0, maximumFractionDigits: 0,
   }).format(n);
 }
 
 function fmtDate(s) {
   return new Date(s + 'T00:00:00').toLocaleDateString('en-US', {
-    month: 'long', day: 'numeric', year: 'numeric'
+    month: 'long', day: 'numeric', year: 'numeric',
   });
 }
 
