@@ -771,12 +771,14 @@ async function handleBook() {
   btn.disabled = true;
   btn.textContent = 'Processing…';
 
-  try {
+try { await _elements.submit(); } catch(e) { /* proceed */ }
+
 const { paymentMethod, error } = await _stripe.createPaymentMethod({
   elements: _elements,
   params: {
     billing_details: { name: first + ' ' + last, email },
   },
+});
 });
 
     if (error) throw new Error(error.message);
