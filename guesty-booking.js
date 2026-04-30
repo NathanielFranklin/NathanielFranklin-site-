@@ -130,22 +130,23 @@ export async function getQuote(propertySlug, checkIn, checkOut, guests = 2, coup
 // quoteData: the raw quote object returned by getQuote()
 // paymentToken: Stripe PaymentMethod ID (from Stripe.js confirmCardPayment)
 
-export async function createReservation(propertySlug, checkIn, checkOut, guests, guestInfo, quoteData, paymentToken) {
+export async function createReservation(propertySlug, checkIn, checkOut, guests, guestInfo, quoteData, paymentToken, ratePlanId) {
   // Use quoteId from the quote response
   const quoteId = quoteData.raw?._id;
   if (!quoteId) throw new Error('No quote ID available — cannot create reservation');
 
   // Guesty BE-API: POST /reservations/quotes/{quoteId}/instant-charge
   // paymentToken is a Stripe ConfirmationToken ID (ctoken_...)
-  const reservationRes = await apiPost(`/reservations/quotes/${quoteId}/instant-charge`, {
-    confirmationTokenId: paymentToken,
-    guest: {
-      firstName: guestInfo.firstName,
-      lastName:  guestInfo.lastName,
-      email:     guestInfo.email,
-      phone:     guestInfo.phone || '',
-    },
-  });
+const reservationRes = await apiPost(`/reservations/quotes/${quoteId}/instant-charge`, {
+  confirmationTokenId: paymentToken,
+  ratePlanId,
+  guest: {
+    firstName: guestInfo.firstName,
+    lastName:  guestInfo.lastName,
+    email:     guestInfo.email,
+    phone:     guestInfo.phone || '',
+  },
+});
 
   return {
     confirmationCode: reservationRes.confirmationCode,
@@ -874,15 +875,16 @@ try {
 
     if (error) throw new Error(error.message);
 
-    const confirmation = await createReservation(
-      propertySlug,
-      modal._checkIn,
-      modal._checkOut,
-      modal._guests,
-      { firstName: first, lastName: last, email, phone },
-      modal._quote,
-      confirmationToken.id
-    );
+const confirmation = await createReservation(
+  propertySlug,
+  modal._checkIn,
+  modal._checkOut,
+  modal._guests,
+  { firstName: first, lastName: last, email, phone },
+  modal._quote,
+  confirmationToken.id,
+  modal._quote?.raw?.ratePlanId
+);
 
     modal.querySelector('#nf-confirm-code').textContent = confirmation.confirmationCode;
     showStep(modal, 'confirm');
