@@ -883,7 +883,7 @@ const confirmation = await createReservation(
   { firstName: first, lastName: last, email, phone },
   modal._quote,
   confirmationToken.id,
-  modal._quote?.raw?.rates?.ratePlans?.[0]?._id
+  modal._quote?.raw?.rates?.ratePlans?.[0]?.ratePlan?._id
 );
 
     modal.querySelector('#nf-confirm-code').textContent = confirmation.confirmationCode;
