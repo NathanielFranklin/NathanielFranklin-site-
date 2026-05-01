@@ -138,7 +138,7 @@ export async function createReservation(propertySlug, checkIn, checkOut, guests,
   // Guesty BE-API: POST /reservations/quotes/{quoteId}/instant-charge
   // paymentToken is a Stripe ConfirmationToken ID (ctoken_...)
 const reservationRes = await apiPost(`/reservations/quotes/${quoteId}/instant-charge`, {
-  confirmationTokenId: paymentToken,
+  confirmationToken: paymentToken,
   ratePlanId,
   guest: {
     firstName: guestInfo.firstName,
