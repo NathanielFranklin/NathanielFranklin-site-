@@ -821,7 +821,7 @@ function initGuestStep(modal, propertySlug) {
 
 function mountStripe(modal, propertySlug, pk) {
   const stripe   = Stripe(pk);
-  const elements = stripe.elements({ appearance: stripeAppearance(), mode: 'payment', amount: Math.round((modal._quote?.total || 100) * 100), currency: 'usd', setup_future_usage: 'off_session' });
+  const elements = stripe.elements({ appearance: stripeAppearance(), mode: 'payment', amount: Math.round((modal._quote?.total || 100) * 100), currency: 'usd', setup_future_usage: 'off_session', payment_method_types: ['card'] });
   const payment  = elements.create('payment', { layout: 'tabs' });
 
   payment.mount('#nf-card-element');
