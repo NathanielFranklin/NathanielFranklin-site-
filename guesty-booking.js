@@ -802,7 +802,11 @@ async function handleQuoteStep(modal, propertySlug) {
             <span style="color:#A89880;">Due ${secondFmt}</span>
             <span>${halfAmt}</span>
           </div>
-          <div style="margin-top:.6rem;font-size:.75rem;color:#7A6E62;">All payments are non-refundable. Deposit secures your reservation immediately.</div>
+          <div style="margin-top:.75rem;padding:.65rem .85rem;background:rgba(242,237,228,.04);border:1px solid rgba(212,202,184,.12);display:flex;align-items:center;justify-content:space-between;gap:1rem;">
+            <span style="font-size:.78rem;color:#A89880;line-height:1.5;">Want flexibility? Protect your trip against cancellations, medical emergencies &amp; more.</span>
+            <a href="https://www.withfaye.com" target="_blank" rel="noopener" style="white-space:nowrap;font-family:'Bebas Neue',sans-serif;font-size:.72rem;letter-spacing:.14em;color:#C4724A;text-decoration:none;border:1px solid rgba(139,58,26,.5);padding:.3rem .65rem;" onmouseover="this.style.borderColor='#C4724A'" onmouseout="this.style.borderColor='rgba(139,58,26,.5)'">Get Travel Insurance →</a>
+          </div>
+          <div style="margin-top:.5rem;font-size:.72rem;color:#7A6E62;">All payments are non-refundable. Deposit secures your reservation immediately.</div>
         </div>`;
       modal.querySelector('#nf-quote-block').insertAdjacentHTML('beforeend', splitHTML);
       // Update footer line under the book button
