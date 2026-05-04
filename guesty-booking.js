@@ -149,9 +149,11 @@ const reservationRes = await apiPost(`/reservations/quotes/${quoteId}/instant-ch
 });
 
   return {
-    confirmationCode: reservationRes.confirmationCode,
-    reservationId:    reservationRes._id,
-    status:           reservationRes.status,
+    confirmationCode:  reservationRes.reservation?.confirmationCode ?? reservationRes.confirmationCode,
+    reservationId:     reservationRes.reservation?._id              ?? reservationRes._id,
+    status:            reservationRes.reservation?.status           ?? reservationRes.status,
+    paymentMethodId:   reservationRes.payment?.paymentMethodId      ?? null,
+    totalCharged:      reservationRes.payment?.amount               ?? null,
   };
 }
 
@@ -461,7 +463,7 @@ function buildModalHTML() {
 
     <div id="nf-guest-error"></div>
     <button class="nf-btn" id="nf-btn-book" disabled>Complete Reservation →</button>
-    <p style="font-family:'Source Serif 4',serif; font-size:.72rem; color:#7A6E62; margin-top:.75rem; text-align:center;">
+    <p id="nf-payment-footer" style="font-family:'Source Serif 4',serif; font-size:.72rem; color:#7A6E62; margin-top:.75rem; text-align:center;">
       Secured by Stripe · Full payment charged at booking
     </p>
   </div>
@@ -473,6 +475,7 @@ function buildModalHTML() {
     <p class="nf-modal-title">See you soon.</p>
     <p class="nf-label">Confirmation Code</p>
     <p class="nf-success-code" id="nf-confirm-code">—</p>
+    <div id="nf-confirm-split-note" style="display:none; margin-bottom:1.25rem; padding:.85rem 1rem; background:rgba(139,58,26,.18); border:1px solid rgba(139,58,26,.4); font-family:'Source Serif 4',serif; font-size:.82rem; color:#F2EDE4; line-height:1.6;"></div>
     <p style="font-family:'Source Serif 4',serif; font-size:.85rem; color:#A89880; line-height:1.7;">
       A confirmation has been sent to your email. If you have questions
       before arrival, reach out at
@@ -779,6 +782,35 @@ async function handleQuoteStep(modal, propertySlug) {
       ${totalSavings > 0 ? `<div style="margin-top:1rem;padding:.85rem 1rem;background:rgba(139,58,26,.25);border:1px solid rgba(139,58,26,.5);font-family:'Source Serif 4',serif;font-size:.88rem;color:#F2EDE4;letter-spacing:.04em;line-height:1.5;">You're saving approximately <strong style="font-size:1.05rem;">${formatCurrency(totalSavings, quote.currency)}</strong> vs Airbnb — your ${discountPct}% direct discount plus no service fees.</div>` : ''}
     `;
 
+    // ── Split payment notice in quote block ───────────────────────────────
+    const todayQ   = new Date(); todayQ.setHours(0,0,0,0);
+    const checkInQ = new Date(checkIn + 'T00:00:00');
+    const daysOutQ = Math.round((checkInQ - todayQ) / 86400000);
+
+    if (daysOutQ >= 30) {
+      const halfAmt   = formatCurrency(quote.total / 2, quote.currency);
+      const secondDQ  = new Date(checkInQ); secondDQ.setDate(secondDQ.getDate() - 30);
+      const secondFmt = secondDQ.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+      const splitHTML = `
+        <div style="margin-top:1rem;padding:.85rem 1rem;background:rgba(28,23,20,.6);border:1px solid rgba(212,202,184,.15);font-family:'Source Serif 4',serif;font-size:.82rem;color:#F2EDE4;line-height:1.65;">
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:.72rem;letter-spacing:.2em;color:#C4724A;margin-bottom:.4rem;">PAYMENT SCHEDULE</div>
+          <div style="display:flex;justify-content:space-between;padding:.25rem 0;border-bottom:1px solid rgba(212,202,184,.08);">
+            <span style="color:#A89880;">Due today (50% deposit)</span>
+            <span>${halfAmt}</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:.25rem 0;">
+            <span style="color:#A89880;">Due ${secondFmt}</span>
+            <span>${halfAmt}</span>
+          </div>
+          <div style="margin-top:.6rem;font-size:.75rem;color:#7A6E62;">All payments are non-refundable. Deposit secures your reservation immediately.</div>
+        </div>`;
+      modal.querySelector('#nf-quote-block').insertAdjacentHTML('beforeend', splitHTML);
+      // Update footer line under the book button
+      const footer = modal.querySelector('#nf-payment-footer');
+      if (footer) footer.textContent = `Secured by Stripe · ${halfAmt} charged today · balance due ${secondFmt}`;
+    }
+    // ────────────────────────────────────────────────────────────────────
+
     showLoading(modal, false);
     showStep(modal, 'guest');
     initGuestStep(modal, propertySlug);
@@ -820,8 +852,33 @@ function initGuestStep(modal, propertySlug) {
 }
 
 function mountStripe(modal, propertySlug, pk) {
-  const stripe   = Stripe(pk);
-  const elements = stripe.elements({ appearance: stripeAppearance(), mode: 'payment', amount: Math.round((modal._quote?.total || 100) * 100), currency: 'usd', setup_future_usage: 'off_session', payment_method_types: ['card'] });
+  const stripe = Stripe(pk);
+
+  // ── Split payment detection ──────────────────────────────────────────────
+  // Trigger: check-in is 30+ days from today
+  // First charge: 50% of total · Second charge: remaining 50% at 30 days before check-in
+  const todayD    = new Date(); todayD.setHours(0,0,0,0);
+  const checkInD  = new Date(modal._checkIn + 'T00:00:00');
+  const daysOut   = Math.round((checkInD - todayD) / 86400000);
+  const isSplit   = daysOut >= 30;
+
+  const totalCents      = Math.round((modal._quote?.total || 100) * 100);
+  const firstChargeCents = isSplit ? Math.round(totalCents * 0.5) : totalCents;
+
+  // Compute second charge date: check-in minus 30 days
+  const secondD = new Date(checkInD);
+  secondD.setDate(secondD.getDate() - 30);
+  const secondChargeDate = secondD.toISOString().split('T')[0];
+
+  // Store on modal for use in handleBookStep
+  modal._isSplit          = isSplit;
+  modal._firstChargeCents = firstChargeCents;
+  modal._totalCents       = totalCents;
+  modal._secondChargeDate = secondChargeDate;
+  modal._daysOut          = daysOut;
+  // ────────────────────────────────────────────────────────────────────────
+
+  const elements = stripe.elements({ appearance: stripeAppearance(), mode: 'payment', amount: firstChargeCents, currency: 'usd', setup_future_usage: 'off_session', payment_method_types: ['card'] });
   const payment  = elements.create('payment', { layout: 'tabs' });
 
   payment.mount('#nf-card-element');
@@ -886,7 +943,45 @@ const confirmation = await createReservation(
   modal._quote?.raw?.rates?.ratePlans?.[0]?.ratePlan?._id
 );
 
+    // ── Store pending second charge if split payment ─────────────────────
+    if (modal._isSplit && confirmation.paymentMethodId) {
+      try {
+        await fetch('/.netlify/functions/store-pending-charge', {
+          method:  'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            reservationId:       confirmation.reservationId,
+            confirmationCode:    confirmation.confirmationCode,
+            guestEmail:          email,
+            guestName:           first + ' ' + last,
+            propertySlug,
+            checkIn:             modal._checkIn,
+            secondChargeAmount:  modal._totalCents - modal._firstChargeCents,
+            secondChargeDate:    modal._secondChargeDate,
+            guestyPaymentMethodId: confirmation.paymentMethodId,
+            status:              'pending',
+          }),
+        });
+      } catch (blobErr) {
+        // Non-fatal — log but don't block confirmation screen
+        console.error('Failed to store pending charge:', blobErr);
+      }
+    }
+    // ────────────────────────────────────────────────────────────────────
+
+    // Update confirmation screen
     modal.querySelector('#nf-confirm-code').textContent = confirmation.confirmationCode;
+    if (modal._isSplit) {
+      const secondFormatted = new Date(modal._secondChargeDate + 'T00:00:00')
+        .toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+      const secondAmt = formatCurrency((modal._totalCents - modal._firstChargeCents) / 100, modal._quote.currency);
+      const firstAmt  = formatCurrency(modal._firstChargeCents / 100, modal._quote.currency);
+      const splitNote = modal.querySelector('#nf-confirm-split-note');
+      if (splitNote) {
+        splitNote.style.display = 'block';
+        splitNote.innerHTML = `Your deposit of <strong>${firstAmt}</strong> has been charged today. Your remaining balance of <strong>${secondAmt}</strong> will be automatically charged on <strong>${secondFormatted}</strong> — 30 days before your arrival. This charge is non-refundable.`;
+      }
+    }
     showStep(modal, 'confirm');
 
   } catch (err) {

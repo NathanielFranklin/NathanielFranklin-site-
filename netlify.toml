@@ -1,0 +1,25 @@
+# netlify.toml
+# Nathaniel Franklin — nathanielfranklin.com
+# ─────────────────────────────────────────────────────────────
+
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+# ── Scheduled Functions ───────────────────────────────────────
+# charge-second-payment: fires daily at 8:00 AM MT (14:00 UTC)
+# Reads pending second-charge records from Netlify Blobs,
+# charges any where secondChargeDate <= today via Guesty Open API,
+# and sends a confirmation email to the guest via SendGrid.
+
+[[scheduled_functions]]
+  name     = "charge-second-payment"
+  cron     = "0 14 * * *"
+
+# ── Headers ───────────────────────────────────────────────────
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options        = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy        = "strict-origin-when-cross-origin"
