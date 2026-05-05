@@ -796,8 +796,19 @@ async function handleQuoteStep(modal, propertySlug) {
       const halfAmt   = formatCurrency(quote.total / 2, quote.currency);
       const secondDQ  = new Date(checkInQ); secondDQ.setDate(secondDQ.getDate() - 30);
       const secondFmt = secondDQ.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
-      const cancelFullDQ = new Date(checkInQ); cancelFullDQ.setDate(cancelFullDQ.getDate() - 60);
-      const cancelFullFmt = cancelFullDQ.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+
+      // Cancel window based on stay length — same tier logic as short-stay block
+      const nightsQ = quote.nights || Math.round((checkInQ - new Date(modal._checkOut + 'T00:00:00')) / 86400000) * -1;
+      let cancelDaysQ;
+      if (nightsQ <= 2)      cancelDaysQ = 5;
+      else if (nightsQ <= 5) cancelDaysQ = 7;
+      else if (nightsQ <= 7) cancelDaysQ = 14;
+      else                   cancelDaysQ = 30;
+
+      const cancelDeadlineSplitDQ = new Date(checkInQ);
+      cancelDeadlineSplitDQ.setDate(cancelDeadlineSplitDQ.getDate() - cancelDaysQ);
+      const cancelDeadlineSplitFmt = cancelDeadlineSplitDQ.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+
       const splitHTML = `
         <div style="margin-top:1rem;padding:.85rem 1rem;background:rgba(28,23,20,.6);border:1px solid rgba(212,202,184,.15);font-family:'Source Serif 4',serif;font-size:.82rem;color:#F2EDE4;line-height:1.65;">
           <div style="font-family:'Bebas Neue',sans-serif;font-size:.72rem;letter-spacing:.2em;color:#C4724A;margin-bottom:.4rem;">PAYMENT SCHEDULE</div>
@@ -812,11 +823,11 @@ async function handleQuoteStep(modal, propertySlug) {
           <div style="margin-top:.75rem;padding:.65rem .85rem;background:rgba(242,237,228,.04);border:1px solid rgba(212,202,184,.12);font-size:.78rem;color:#A89880;line-height:1.8;">
             <div style="font-family:'Bebas Neue',sans-serif;font-size:.68rem;letter-spacing:.18em;color:#7A6E62;margin-bottom:.35rem;">CANCELLATION TERMS</div>
             <div style="display:flex;justify-content:space-between;padding:.15rem 0;border-bottom:1px solid rgba(212,202,184,.06);">
-              <span>Cancel before ${cancelFullFmt}</span>
-              <span style="color:#F2EDE4;">Full refund</span>
+              <span>Cancel before ${cancelDeadlineSplitFmt}</span>
+              <span style="color:#F2EDE4;">Full refund of deposit</span>
             </div>
             <div style="display:flex;justify-content:space-between;padding:.15rem 0;border-bottom:1px solid rgba(212,202,184,.06);">
-              <span>Cancel ${cancelFullFmt} – ${secondFmt}</span>
+              <span>Cancel ${cancelDeadlineSplitFmt} – ${secondFmt}</span>
               <span style="color:#F2EDE4;">50% deposit kept</span>
             </div>
             <div style="display:flex;justify-content:space-between;padding:.15rem 0;">
