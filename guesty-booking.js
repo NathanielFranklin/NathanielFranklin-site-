@@ -780,11 +780,11 @@ async function handleQuoteStep(modal, propertySlug) {
 
     modal.querySelector('#nf-quote-block').innerHTML = `
       <div class="nf-quote-line"><span>${nightRate} × ${nights} night${nights !== 1 ? 's' : ''}</span><span>${formatCurrency(accommodation, quote.currency)}</span></div>
-      ${discountPct > 0 ? `<div class="nf-quote-line" style="color:#C4724A;"><span>${discountPct}% direct booking discount</span><span>−${formatCurrency(discountAmount, quote.currency)}</span></div>` : ''}
+      ${discountPct > 0 ? `<div class="nf-quote-line" style="color:#C4724A;"><span>Direct booking discount</span><span>−${formatCurrency(discountAmount, quote.currency)}</span></div>` : ''}
       ${quote.fees  ? `<div class="nf-quote-line"><span>Fees</span><span>${fees}</span></div>` : ''}
       ${quote.taxes ? `<div class="nf-quote-line"><span>Taxes</span><span>${taxes}</span></div>` : ''}
       <div class="nf-quote-line"><span style="color:#F2EDE4; font-weight:400;">Total</span><span class="nf-quote-total">${total}</span></div>
-      ${totalSavings > 0 ? `<div style="margin-top:1rem;padding:.85rem 1rem;background:rgba(139,58,26,.25);border:1px solid rgba(139,58,26,.5);font-family:'Source Serif 4',serif;font-size:.88rem;color:#F2EDE4;letter-spacing:.04em;line-height:1.5;">You're saving approximately <strong style="font-size:1.05rem;">${formatCurrency(totalSavings, quote.currency)}</strong> vs Airbnb — your ${discountPct}% direct discount plus no service fees.</div>` : ''}
+      ${totalSavings > 0 ? `<div style="margin-top:1rem;padding:.85rem 1rem;background:rgba(139,58,26,.25);border:1px solid rgba(139,58,26,.5);font-family:'Source Serif 4',serif;font-size:.88rem;color:#F2EDE4;letter-spacing:.04em;line-height:1.5;">You're saving approximately <strong style="font-size:1.05rem;">${formatCurrency(totalSavings, quote.currency)}</strong> vs Airbnb — your direct booking discount plus no service fees.</div>` : ''}
     `;
 
     // ── Split payment notice in quote block ───────────────────────────────
