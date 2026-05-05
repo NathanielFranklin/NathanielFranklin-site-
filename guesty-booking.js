@@ -932,6 +932,10 @@ function initGuestStep(modal, propertySlug) {
           couponMsg.textContent   = `Code applied — you saved ${formatCurrency(savedAmt, newQuote.currency)}!`;
           // Re-render quote block with new pricing
           await handleQuoteStep(modal, propertySlug);
+          // Remount Stripe — quote re-render destroys the Payment Element
+          if (window.Stripe) {
+            mountStripe(modal, propertySlug, STRIPE_PK);
+          }
         } else {
           couponMsg.style.color   = '#C4724A';
           couponMsg.textContent   = 'Code not valid or already applied.';
@@ -1083,6 +1087,33 @@ const confirmation = await createReservation(
         // Non-fatal — log but don't block confirmation screen
         console.error('Failed to store pending charge:', blobErr);
       }
+    }
+    // ────────────────────────────────────────────────────────────────────
+
+    // ── Send branded booking confirmation email ──────────────────────────
+    try {
+      await fetch('/.netlify/functions/send-booking-confirmation', {
+        method:  'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          guestEmail:       email,
+          guestName:        first + ' ' + last,
+          confirmationCode: confirmation.confirmationCode,
+          propertySlug,
+          checkIn:          modal._checkIn,
+          checkOut:         modal._checkOut,
+          nights:           modal._quote.nights,
+          total:            modal._quote.total,
+          currency:         modal._quote.currency,
+          isSplit:          modal._isSplit || false,
+          firstChargeAmt:   modal._isSplit ? modal._firstChargeCents / 100 : modal._quote.total,
+          secondChargeAmt:  modal._isSplit ? (modal._totalCents - modal._firstChargeCents) / 100 : null,
+          secondChargeDate: modal._isSplit ? modal._secondChargeDate : null,
+        }),
+      });
+    } catch (emailErr) {
+      // Non-fatal — booking is confirmed, email failure doesn't block guest
+      console.error('Confirmation email failed:', emailErr);
     }
     // ────────────────────────────────────────────────────────────────────
 
