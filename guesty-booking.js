@@ -762,13 +762,12 @@ async function handleQuoteStep(modal, propertySlug) {
 
     // Map rate plan name to discount percentage
     const planDiscounts = {
-      'direct book standard': 5,
-      'direct book 8-14':     10,
-      'direct book 8-14 da':  10,
-      'direct book 15-21':    12,
-      'direct book 15-21 d':  12,
-      'direct book 22-29':    15,
-      'direct book 22-29 d':  15,
+      'direct book 1-2 day':       0,
+      'direct book 3-5 day':       3,
+      'direct book 6-7 day':       5,
+      'direct book 8-14 day stay': 10,
+      'direct book 15-21 day sta': 12,
+      'direct book 22-29 day sta': 15,
     };
     const planKey     = (quote.ratePlanName || '').toLowerCase().substring(0, 20);
     const discountPct = Object.entries(planDiscounts).find(([k]) => planKey.startsWith(k))?.[1] ?? 0;
@@ -826,12 +825,8 @@ async function handleQuoteStep(modal, propertySlug) {
               <span>Cancel before ${cancelDeadlineSplitFmt}</span>
               <span style="color:#F2EDE4;">Full refund of deposit</span>
             </div>
-            <div style="display:flex;justify-content:space-between;padding:.15rem 0;border-bottom:1px solid rgba(212,202,184,.06);">
-              <span>Cancel ${cancelDeadlineSplitFmt} – ${secondFmt}</span>
-              <span style="color:#F2EDE4;">50% deposit kept</span>
-            </div>
             <div style="display:flex;justify-content:space-between;padding:.15rem 0;">
-              <span>Cancel after ${secondFmt}</span>
+              <span>Cancel after ${cancelDeadlineSplitFmt}</span>
               <span style="color:#F2EDE4;">No refund</span>
             </div>
           </div>
