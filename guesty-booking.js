@@ -430,6 +430,16 @@ function buildModalHTML() {
 
     <div class="nf-quote-block" id="nf-quote-block"></div>
 
+    <!-- Promo code — sits below quote so guest sees price update immediately -->
+    <div class="nf-field" style="margin-top:1rem;">
+      <label class="nf-label" for="nf-coupon">Promo Code (optional)</label>
+      <div style="display:flex;gap:.5rem;">
+        <input class="nf-input" type="text" id="nf-coupon" placeholder="Enter code" style="text-transform:uppercase;flex:1;" />
+        <button type="button" id="nf-btn-apply-coupon" style="font-family:'Bebas Neue',sans-serif;font-size:.8rem;letter-spacing:.12em;background:transparent;border:1px solid rgba(139,58,26,.6);color:#C4724A;padding:0 1rem;cursor:pointer;white-space:nowrap;transition:all .2s;" onmouseover="this.style.borderColor='#C4724A'" onmouseout="this.style.borderColor='rgba(139,58,26,.6)'">Apply</button>
+      </div>
+      <p id="nf-coupon-msg" style="font-family:'Source Serif 4',serif;font-size:.78rem;margin-top:.4rem;min-height:1rem;"></p>
+    </div>
+
     <p class="nf-label" style="margin-bottom:1rem; margin-top:1.5rem;">Your Information</p>
     <div class="nf-row">
       <div class="nf-field">
@@ -448,11 +458,6 @@ function buildModalHTML() {
     <div class="nf-field">
       <label class="nf-label" for="nf-phone">Phone</label>
       <input class="nf-input" type="tel" id="nf-phone" placeholder="+1 (505) 000-0000" required />
-    </div>
-
-    <div class="nf-field">
-      <label class="nf-label" for="nf-coupon">Promo Code (optional)</label>
-      <input class="nf-input" type="text" id="nf-coupon" placeholder="Enter code" style="text-transform:uppercase;" />
     </div>
 
     <!-- Stripe card element mounts here -->
@@ -894,6 +899,52 @@ async function handleQuoteStep(modal, propertySlug) {
 }
 
 function initGuestStep(modal, propertySlug) {
+
+  // ── Promo code Apply button ──────────────────────────────────────────────
+  const applyBtn  = modal.querySelector('#nf-btn-apply-coupon');
+  const couponMsg = modal.querySelector('#nf-coupon-msg');
+
+  if (applyBtn) {
+    applyBtn.addEventListener('click', async () => {
+      const code = (modal.querySelector('#nf-coupon')?.value || '').trim().toUpperCase();
+      if (!code) { couponMsg.style.color = '#A89880'; couponMsg.textContent = 'Please enter a promo code.'; return; }
+
+      applyBtn.disabled    = true;
+      applyBtn.textContent = 'Applying…';
+      couponMsg.textContent = '';
+
+      try {
+        const newQuote = await getQuote(propertySlug, modal._checkIn, modal._checkOut, modal._guests, code);
+
+        // If total changed vs current quote, coupon was valid
+        if (newQuote.total < modal._quote.total) {
+          const savedAmt = modal._quote.total - newQuote.total;
+          modal._quote  = newQuote;
+          modal._coupon = code;
+          couponMsg.style.color   = '#4CAF50';
+          couponMsg.textContent   = `Code applied — you saved ${formatCurrency(savedAmt, newQuote.currency)}!`;
+          // Re-render quote block with new pricing
+          await handleQuoteStep(modal, propertySlug);
+        } else {
+          couponMsg.style.color   = '#C4724A';
+          couponMsg.textContent   = 'Code not valid or already applied.';
+        }
+      } catch (err) {
+        couponMsg.style.color   = '#C4724A';
+        couponMsg.textContent   = 'Invalid promo code.';
+      } finally {
+        applyBtn.disabled    = false;
+        applyBtn.textContent = 'Apply';
+      }
+    });
+
+    // Also allow Enter key in the input
+    modal.querySelector('#nf-coupon')?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); applyBtn.click(); }
+    });
+  }
+  // ────────────────────────────────────────────────────────────────────────
+
   // Mount Stripe Elements
   // Stripe publishable key — replace with real key before deploy
   const STRIPE_PK = 'pk_live_51QNJjTLWkIrYPcBlR0Jq16lRdBiSRn3TjcCpIBLopzuVTpTdKatbhLxOi1C9ms9hkG5Qy6FMxrmW6UqJEuZGiKDj00U6OCkndt';
