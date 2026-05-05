@@ -791,13 +791,14 @@ async function handleQuoteStep(modal, propertySlug) {
     const checkInQ = new Date(checkIn + 'T00:00:00');
     const daysOutQ = Math.round((checkInQ - todayQ) / 86400000);
 
-    if (daysOutQ >= 30) {
+    const nightsForSplit = quote.nights || Math.round((checkInQ - new Date(modal._checkOut + 'T00:00:00')) / 86400000) * -1;
+    if (daysOutQ >= 30 && nightsForSplit >= 3) {
       const halfAmt   = formatCurrency(quote.total / 2, quote.currency);
       const secondDQ  = new Date(checkInQ); secondDQ.setDate(secondDQ.getDate() - 30);
       const secondFmt = secondDQ.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
 
       // Cancel window based on stay length — same tier logic as short-stay block
-      const nightsQ = quote.nights || Math.round((checkInQ - new Date(modal._checkOut + 'T00:00:00')) / 86400000) * -1;
+      const nightsQ = nightsForSplit;
       let cancelDaysQ;
       if (nightsQ <= 2)      cancelDaysQ = 5;
       else if (nightsQ <= 5) cancelDaysQ = 7;
@@ -843,7 +844,7 @@ async function handleQuoteStep(modal, propertySlug) {
       // ── Short-stay cancellation block (non-split bookings) ───────────────
       // Calculate nights from checkIn/checkOut already on modal
       const checkOutQ = new Date(modal._checkOut + 'T00:00:00');
-      const nights    = Math.round((checkInQ - checkOutQ) / 86400000) * -1;
+      const nights    = nightsForSplit;
 
       // Tier: cancel window scales with stay length, penalty always 50%
       let cancelDays, tierLabel;
@@ -975,7 +976,8 @@ function mountStripe(modal, propertySlug, pk) {
   const todayD    = new Date(); todayD.setHours(0,0,0,0);
   const checkInD  = new Date(modal._checkIn + 'T00:00:00');
   const daysOut   = Math.round((checkInD - todayD) / 86400000);
-  const isSplit   = daysOut >= 30;
+  const nightsForCharge = modal._quote?.nights || Math.round((new Date(modal._checkOut + 'T00:00:00') - new Date(modal._checkIn + 'T00:00:00')) / 86400000);
+  const isSplit   = daysOut >= 30 && nightsForCharge >= 3;
 
   const totalCents      = Math.round((modal._quote?.total || 100) * 100);
   const firstChargeCents = isSplit ? Math.round(totalCents * 0.5) : totalCents;
