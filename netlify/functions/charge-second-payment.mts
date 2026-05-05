@@ -22,40 +22,20 @@
 import { getStore } from '@netlify/blobs';
 import type { Config } from '@netlify/functions';
 
-// ─── GUESTY AUTH ─────────────────────────────────────────────────────────────
-
-async function getGuestyToken(): Promise<string> {
-  const res = await fetch('https://auth.guesty.com/oauth2/token', {
-    method:  'POST',
-    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-    body: new URLSearchParams({
-      grant_type:    'client_credentials',
-      client_id:     process.env.GUESTY_CLIENT_ID!,
-      client_secret: process.env.GUESTY_CLIENT_SECRET!,
-      scope:         'open-api',
-    }),
-  });
-  if (!res.ok) throw new Error(`Guesty auth failed: ${res.status}`);
-  const data = await res.json();
-  return data.access_token;
-}
-
 // ─── GUESTY CHARGE ────────────────────────────────────────────────────────────
-// Uses Guesty Open API to charge the saved payment method on the reservation.
+// Routes through the guesty-open-api proxy function — never calls Guesty directly.
+// This avoids any DNS/network restrictions on the scheduled function runtime.
+
+const OPEN_API_PROXY = 'https://nathanielfranklin.com/.netlify/functions/guesty-open-api';
 
 async function chargeGuesty(
-  token:           string,
   reservationId:   string,
   paymentMethodId: string,
   amountCents:     number,
 ): Promise<void> {
-  // Guesty Open API: POST /reservations/{id}/payments
-  const res = await fetch(`https://open-api.guesty.com/v1/reservations/${reservationId}/payments`, {
+  const res = await fetch(`${OPEN_API_PROXY}?path=/v1/reservations/${reservationId}/payments`, {
     method:  'POST',
-    headers: {
-      'Authorization': `Bearer ${token}`,
-      'Content-Type':  'application/json',
-    },
+    headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
       paymentMethodId,
       amount:   amountCents / 100,   // Guesty expects dollars
@@ -172,48 +152,39 @@ export default async (): Promise<void> => {
   const { blobs } = await store.list();
   console.log(`[charge-second-payment] Found ${blobs.length} total records`);
 
-  let charged = 0;
-  let skipped = 0;
-  let failed  = 0;
-
-  // Get Guesty token once for the whole run
-  let guestyToken: string;
-  try {
-    guestyToken = await getGuestyToken();
-  } catch (err) {
-    console.error('[charge-second-payment] Could not get Guesty token — aborting:', err);
-    return;
-  }
+  // Filter to only records due today or earlier before doing anything else
+  const dueRecords: Array<{ key: string; record: Record<string, unknown> }> = [];
 
   for (const blob of blobs) {
     let record: Record<string, unknown>;
-
     try {
       record = await store.get(blob.key, { type: 'json' }) as Record<string, unknown>;
     } catch (err) {
       console.error(`[charge-second-payment] Could not read blob ${blob.key}:`, err);
-      failed++;
       continue;
     }
+    if (record.status !== 'pending') continue;
+    if (String(record.secondChargeDate) > todayStr) continue;
+    dueRecords.push({ key: blob.key, record });
+  }
 
-    // Skip non-pending records (already charged or cancelled)
-    if (record.status !== 'pending') {
-      skipped++;
-      continue;
-    }
+  console.log(`[charge-second-payment] Due to charge today: ${dueRecords.length}`);
 
-    // Skip if second charge date is in the future
-    if (String(record.secondChargeDate) > todayStr) {
-      skipped++;
-      continue;
-    }
+  if (dueRecords.length === 0) {
+    console.log('[charge-second-payment] Nothing to charge — done.');
+    return;
+  }
+
+  let charged = 0;
+  let failed  = 0;
+
+  for (const { key, record } of dueRecords) {
 
     console.log(`[charge-second-payment] Processing: ${record.reservationId} (${record.confirmationCode}) — ${record.guestEmail}`);
 
     try {
-      // Fire the charge via Guesty
+      // Fire the charge via proxy
       await chargeGuesty(
-        guestyToken,
         String(record.reservationId),
         String(record.guestyPaymentMethodId),
         Number(record.secondChargeAmount),
@@ -230,14 +201,13 @@ export default async (): Promise<void> => {
       );
 
       // Mark as charged
-      await store.setJSON(blob.key, { ...record, status: 'charged', chargedAt: new Date().toISOString() });
+      await store.setJSON(key, { ...record, status: 'charged', chargedAt: new Date().toISOString() });
       console.log(`[charge-second-payment] ✓ Charged and emailed: ${record.confirmationCode}`);
       charged++;
 
     } catch (err) {
       console.error(`[charge-second-payment] ✗ Failed: ${record.confirmationCode}:`, err);
-      // Mark as failed so we can investigate — don't retry automatically
-      await store.setJSON(blob.key, {
+      await store.setJSON(key, {
         ...record,
         status:   'failed',
         failedAt: new Date().toISOString(),
@@ -247,7 +217,7 @@ export default async (): Promise<void> => {
     }
   }
 
-  console.log(`[charge-second-payment] Done — charged: ${charged}, skipped: ${skipped}, failed: ${failed}`);
+  console.log(`[charge-second-payment] Done — charged: ${charged}, failed: ${failed}`);
 };
 
 export const config: Config = {

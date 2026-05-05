@@ -1,5 +1,6 @@
 {
   "dependencies": {
-    "@netlify/blobs": "^8.2.0"
+    "@netlify/blobs": "^8.2.0",
+    "@netlify/functions": "^5.2.0"
   }
 }
