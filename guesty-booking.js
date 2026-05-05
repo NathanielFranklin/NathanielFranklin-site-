@@ -828,8 +828,46 @@ async function handleQuoteStep(modal, propertySlug) {
       // Update footer line under the book button
       const footer = modal.querySelector('#nf-payment-footer');
       if (footer) footer.textContent = `Secured by Stripe · ${halfAmt} charged today · balance due ${secondFmt}`;
+    } else {
+      // ── Short-stay cancellation block (non-split bookings) ───────────────
+      // Calculate nights from checkIn/checkOut already on modal
+      const checkOutQ = new Date(modal._checkOut + 'T00:00:00');
+      const nights    = Math.round((checkInQ - checkOutQ) / 86400000) * -1;
+
+      // Tier: cancel window scales with stay length, penalty always 50%
+      let cancelDays, tierLabel;
+      if (nights <= 2)      { cancelDays = 5;  tierLabel = '5 days';  }
+      else if (nights <= 5) { cancelDays = 7;  tierLabel = '7 days';  }
+      else                  { cancelDays = 14; tierLabel = '14 days'; }
+
+      const cancelDeadlineDQ = new Date(checkInQ);
+      cancelDeadlineDQ.setDate(cancelDeadlineDQ.getDate() - cancelDays);
+      const cancelDeadlineFmt = cancelDeadlineDQ.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+      const halfAmtShort = formatCurrency(quote.total / 2, quote.currency);
+
+      const shortHTML = `
+        <div style="margin-top:1rem;padding:.85rem 1rem;background:rgba(28,23,20,.6);border:1px solid rgba(212,202,184,.15);font-family:'Source Serif 4',serif;font-size:.82rem;color:#F2EDE4;line-height:1.65;">
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:.72rem;letter-spacing:.2em;color:#C4724A;margin-bottom:.4rem;">CANCELLATION TERMS</div>
+          <div style="display:flex;justify-content:space-between;padding:.25rem 0;border-bottom:1px solid rgba(212,202,184,.08);">
+            <span style="color:#A89880;">Cancel before ${cancelDeadlineFmt}</span>
+            <span>Full refund</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:.25rem 0;border-bottom:1px solid rgba(212,202,184,.08);">
+            <span style="color:#A89880;">Cancel within ${tierLabel} of check-in</span>
+            <span>50% kept (${halfAmtShort})</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:.25rem 0;">
+            <span style="color:#A89880;">Full payment</span>
+            <span>Due at booking</span>
+          </div>
+          <div style="margin-top:.6rem;padding:.6rem .85rem;background:rgba(242,237,228,.03);border:1px solid rgba(212,202,184,.08);font-size:.78rem;color:#A89880;line-height:1.6;display:flex;align-items:center;justify-content:space-between;gap:1rem;">
+            <span>Still not certain about your plans? Travel insurance can protect your investment.</span>
+            <a href="https://www.withfaye.com" target="_blank" rel="noopener" style="white-space:nowrap;font-family:'Bebas Neue',sans-serif;font-size:.68rem;letter-spacing:.14em;color:#C4724A;text-decoration:none;border-bottom:1px solid rgba(139,58,26,.4);padding-bottom:.1rem;">Explore Faye →</a>
+          </div>
+        </div>`;
+      modal.querySelector('#nf-quote-block').insertAdjacentHTML('beforeend', shortHTML);
+      // ────────────────────────────────────────────────────────────────────
     }
-    // ────────────────────────────────────────────────────────────────────
 
     showLoading(modal, false);
     showStep(modal, 'guest');
