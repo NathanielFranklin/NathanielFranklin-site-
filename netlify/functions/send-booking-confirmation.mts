@@ -18,10 +18,10 @@ const PROPERTY_NAMES: Record<string, string> = {
 };
 
 const PROPERTY_LOCATIONS: Record<string, string> = {
-  'gallery-house':  'Downtown Raton, NM',
-  'carriage-house': 'Downtown Raton, NM',
-  'casita':         'Downtown Raton, NM',
-  'bunkhouse':      'Des Moines, NM',
+  'gallery-house':  'Raton, New Mexico',
+  'carriage-house': 'Raton, New Mexico',
+  'casita':         'Raton, New Mexico',
+  'bunkhouse':      'Des Moines, New Mexico',
 };
 
 export default async (req: Request, _ctx: Context) => {
@@ -56,25 +56,43 @@ export default async (req: Request, _ctx: Context) => {
   const checkInFmt  = fmt(checkIn);
   const checkOutFmt = fmt(checkOut);
 
-  // Payment section — different for split vs full
+  // Payment rows — stacked label/value format for mobile
   const paymentHTML = isSplit
     ? `
       <tr>
-        <td style="padding:.5rem 0;color:#888;border-bottom:1px solid #e8e0d4;">Charged today (50% deposit)</td>
-        <td style="padding:.5rem 0;text-align:right;font-weight:600;border-bottom:1px solid #e8e0d4;">${money(firstChargeAmt)}</td>
+        <td colspan="2" style="padding:10px 0 2px;font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:#888;font-family:Arial,sans-serif;">
+          Charged today (50% deposit)
+        </td>
       </tr>
       <tr>
-        <td style="padding:.5rem 0;color:#888;">Balance due ${fmt(secondChargeDate)}</td>
-        <td style="padding:.5rem 0;text-align:right;font-weight:600;">${money(secondChargeAmt)}</td>
+        <td colspan="2" style="padding:0 0 10px;color:#1C1714;font-size:16px;font-weight:600;border-bottom:1px solid #e8e0d4;">
+          ${money(firstChargeAmt)}
+        </td>
+      </tr>
+      <tr>
+        <td colspan="2" style="padding:10px 0 2px;font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:#888;font-family:Arial,sans-serif;">
+          Balance due ${fmt(secondChargeDate)}
+        </td>
+      </tr>
+      <tr>
+        <td colspan="2" style="padding:0;color:#1C1714;font-size:18px;font-weight:600;">
+          ${money(secondChargeAmt)}
+        </td>
       </tr>`
     : `
       <tr>
-        <td style="padding:.5rem 0;color:#888;">Total charged</td>
-        <td style="padding:.5rem 0;text-align:right;font-weight:600;">${money(total)}</td>
+        <td colspan="2" style="padding:10px 0 2px;font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:#888;font-family:Arial,sans-serif;">
+          Total charged
+        </td>
+      </tr>
+      <tr>
+        <td colspan="2" style="padding:0;color:#1C1714;font-size:18px;font-weight:600;">
+          ${money(total)}
+        </td>
       </tr>`;
 
   const splitNoteHTML = isSplit
-    ? `<div style="margin:1.5rem 0;padding:1rem 1.25rem;background:#faf8f5;border-left:3px solid #8B3A1A;font-size:.875rem;color:#555;line-height:1.7;">
+    ? `<div style="margin:0 0 22px;padding:14px 16px;background:#faf8f5;border-left:3px solid #6b4c38;font-size:14px;color:#555;line-height:1.8;">
         Your remaining balance of <strong>${money(secondChargeAmt)}</strong> will be automatically charged on <strong>${fmt(secondChargeDate)}</strong>. No action needed.
        </div>`
     : '';
@@ -82,71 +100,110 @@ export default async (req: Request, _ctx: Context) => {
   const html = `
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
-<body style="margin:0;padding:0;background:#f5f2ee;font-family:'Georgia',serif;">
-  <div style="max-width:560px;margin:2rem auto;background:#fff;border:1px solid #e8e0d4;">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="supported-color-schemes" content="light">
+</head>
+<body style="margin:0;padding:0;background:#f5f2ee;font-family:Georgia,serif;-webkit-text-size-adjust:100%;">
+  <div style="max-width:560px;margin:24px auto;background:#ffffff;border:1px solid #e8e0d4;">
 
     <!-- Header -->
-    <div style="background:#1C1714;padding:2rem 2rem 1.5rem;">
-      <p style="margin:0 0 .25rem;font-size:.65rem;letter-spacing:.25em;text-transform:uppercase;color:#8B3A1A;font-family:Arial,sans-serif;">
-        Nathaniel Franklin · Stay in the West
+    <div style="background:#1C1714;padding:28px 24px 22px;text-align:center;">
+      <img src="https://nathanielfranklin.com/nf-signature-white.png"
+           alt="Nathaniel Franklin"
+           width="220"
+           style="width:220px;max-width:80%;height:auto;display:block;margin:0 auto 12px;border:0;" />
+      <p style="margin:0;font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:#a0785a;font-family:Arial,sans-serif;font-weight:400;">
+        Stay in the West
       </p>
-      <h1 style="margin:0;font-size:1.6rem;font-weight:300;color:#F2EDE4;letter-spacing:.02em;">
-        You're confirmed.
-      </h1>
     </div>
 
     <!-- Body -->
-    <div style="padding:2rem;">
-      <p style="color:#444;line-height:1.7;margin-top:0;">Hi ${guestName},</p>
-      <p style="color:#444;line-height:1.7;">
+    <div style="padding:28px 20px 24px;background:#ffffff;">
+
+      <p style="margin:0 0 22px;font-size:22px;font-weight:300;color:#1C1714;text-align:center;letter-spacing:0.02em;font-family:Georgia,serif;">
+        You're confirmed.
+      </p>
+
+      <p style="color:#444444;line-height:1.7;margin:0 0 10px;font-size:15px;">Hi ${guestName},</p>
+      <p style="color:#444444;line-height:1.7;font-size:15px;margin:0 0 22px;">
         Your reservation at <strong>${propertyName}</strong> is confirmed. We look forward to welcoming you to ${propertyLocation}.
       </p>
 
       <!-- Confirmation code -->
-      <div style="margin:1.5rem 0;padding:1rem 1.25rem;background:#faf8f5;border:1px solid #e8e0d4;text-align:center;">
-        <p style="margin:0 0 .25rem;font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:#8B3A1A;font-family:Arial,sans-serif;">Confirmation Code</p>
-        <p style="margin:0;font-size:1.6rem;font-weight:600;color:#1C1714;letter-spacing:.08em;">${confirmationCode}</p>
+      <div style="margin:0 0 22px;padding:16px 12px;background:#faf8f5;border:1px solid #e8e0d4;text-align:center;">
+        <p style="margin:0 0 6px;font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:#6b4c38;font-family:Arial,sans-serif;">
+          Confirmation Code
+        </p>
+        <p style="margin:0;font-size:24px;font-weight:600;color:#1C1714;letter-spacing:0.1em;font-family:Arial,sans-serif;">
+          ${confirmationCode}
+        </p>
       </div>
 
-      <!-- Booking details -->
-      <table style="width:100%;border-collapse:collapse;font-size:.9rem;margin:1.5rem 0;">
+      <!-- Booking details — stacked label/value rows -->
+      <table width="100%" style="border-collapse:collapse;font-size:14px;margin:0 0 22px;">
         <tr>
-          <td style="padding:.5rem 0;color:#888;border-bottom:1px solid #e8e0d4;">Property</td>
-          <td style="padding:.5rem 0;text-align:right;border-bottom:1px solid #e8e0d4;">${propertyName}</td>
+          <td colspan="2" style="padding:10px 0 2px;font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:#888888;font-family:Arial,sans-serif;border-top:1px solid #e8e0d4;">
+            Property
+          </td>
         </tr>
         <tr>
-          <td style="padding:.5rem 0;color:#888;border-bottom:1px solid #e8e0d4;">Check-in</td>
-          <td style="padding:.5rem 0;text-align:right;border-bottom:1px solid #e8e0d4;">${checkInFmt}</td>
+          <td colspan="2" style="padding:0 0 10px;color:#1C1714;font-weight:600;border-bottom:1px solid #e8e0d4;">
+            ${propertyName}
+          </td>
         </tr>
         <tr>
-          <td style="padding:.5rem 0;color:#888;border-bottom:1px solid #e8e0d4;">Check-out</td>
-          <td style="padding:.5rem 0;text-align:right;border-bottom:1px solid #e8e0d4;">${checkOutFmt}</td>
+          <td colspan="2" style="padding:10px 0 2px;font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:#888888;font-family:Arial,sans-serif;">
+            Check-in
+          </td>
         </tr>
         <tr>
-          <td style="padding:.5rem 0;color:#888;border-bottom:1px solid #e8e0d4;">Nights</td>
-          <td style="padding:.5rem 0;text-align:right;border-bottom:1px solid #e8e0d4;">${nights}</td>
+          <td colspan="2" style="padding:0 0 10px;color:#1C1714;border-bottom:1px solid #e8e0d4;">
+            ${checkInFmt}
+          </td>
+        </tr>
+        <tr>
+          <td colspan="2" style="padding:10px 0 2px;font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:#888888;font-family:Arial,sans-serif;">
+            Check-out
+          </td>
+        </tr>
+        <tr>
+          <td colspan="2" style="padding:0 0 10px;color:#1C1714;border-bottom:1px solid #e8e0d4;">
+            ${checkOutFmt}
+          </td>
+        </tr>
+        <tr>
+          <td colspan="2" style="padding:10px 0 2px;font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:#888888;font-family:Arial,sans-serif;">
+            Nights
+          </td>
+        </tr>
+        <tr>
+          <td colspan="2" style="padding:0 0 10px;color:#1C1714;border-bottom:1px solid #e8e0d4;">
+            ${nights}
+          </td>
         </tr>
         ${paymentHTML}
       </table>
 
       ${splitNoteHTML}
 
-      <p style="color:#444;line-height:1.7;">
-        Check-in instructions and door codes will be sent closer to your arrival date.
-        If you have any questions in the meantime, reply to this email or reach us directly at
-        <a href="mailto:stays@nathanielfranklin.com" style="color:#8B3A1A;">stays@nathanielfranklin.com</a>.
+      <p style="color:#555555;line-height:1.8;font-size:14px;margin:0 0 10px;">
+        Check-in instructions and door codes will be sent closer to your arrival.
+        Questions? Reply to this email or reach us at
+        <a href="mailto:stays@nathanielfranklin.com" style="color:#6b4c38;text-decoration:none;">stays@nathanielfranklin.com</a>.
       </p>
 
-      <p style="color:#444;line-height:1.7;">See you soon.</p>
-      <p style="color:#444;">— Nathaniel</p>
+      <p style="color:#555555;line-height:1.8;font-size:14px;margin:0 0 6px;">See you soon.</p>
+      <p style="color:#444444;font-size:14px;margin:0;">— Nathaniel</p>
     </div>
 
     <!-- Footer -->
-    <div style="padding:1.25rem 2rem;border-top:1px solid #e8e0d4;background:#faf8f5;">
-      <p style="margin:0;font-size:.75rem;color:#aaa;line-height:1.6;">
+    <div style="padding:16px 20px;border-top:1px solid #e8e0d4;background:#faf8f5;text-align:center;">
+      <p style="margin:0;font-size:11px;color:#999999;line-height:1.7;font-family:Arial,sans-serif;">
         © 2026 Nathaniel Franklin · Northeastern New Mexico<br>
-        <a href="https://nathanielfranklin.com" style="color:#8B3A1A;text-decoration:none;">nathanielfranklin.com</a>
+        <a href="https://nathanielfranklin.com" style="color:#6b4c38;text-decoration:none;">nathanielfranklin.com</a>
       </p>
     </div>
 
