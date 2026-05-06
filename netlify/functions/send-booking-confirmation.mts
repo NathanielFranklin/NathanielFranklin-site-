@@ -114,7 +114,7 @@ export default async (req: Request, _ctx: Context) => {
       <img src="https://nathanielfranklin.com/nf-signature-white.png"
            alt="Nathaniel Franklin"
            width="280"
-           style="width:280px;max-width:85%;height:auto;display:block;margin:0 auto 12px;border:0;" />
+           style="width:250px;max-width:85%;height:auto;display:block;margin:0 auto 12px;border:0;" />
       <p style="margin:0;font-size:8px;letter-spacing:0.18em;text-transform:uppercase;color:#C4956A;font-family:Arial,sans-serif;font-weight:400;">
   Stay in the West
 </p>
