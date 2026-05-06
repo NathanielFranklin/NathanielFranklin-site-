@@ -921,6 +921,7 @@ function initGuestStep(modal, propertySlug) {
       couponMsg.textContent = '';
 
       try {
+        const newQuote = await getQuote(propertySlug, modal._checkIn, modal._checkOut, modal._guests, code);
     if (newQuote.total < modal._quote.total) {
   const savedAmt = modal._quote.total - newQuote.total;
   modal._quote  = newQuote;
