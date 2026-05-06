@@ -932,10 +932,8 @@ function initGuestStep(modal, propertySlug) {
           couponMsg.textContent   = `Code applied — you saved ${formatCurrency(savedAmt, newQuote.currency)}!`;
           // Re-render quote block with new pricing
           await handleQuoteStep(modal, propertySlug);
-          // Remount Stripe — quote re-render destroys the Payment Element
-          if (window.Stripe) {
-            mountStripe(modal, propertySlug, STRIPE_PK);
-          }
+          // Note: Stripe Payment Element lives in #nf-step-guest, not the quote block
+          // so it survives the quote re-render — no remount needed
         } else {
           couponMsg.style.color   = '#C4724A';
           couponMsg.textContent   = 'Code not valid or already applied.';
