@@ -113,11 +113,11 @@ export default async (req: Request, _ctx: Context) => {
     <div style="background:#1C1714;padding:28px 24px 22px;text-align:center;">
       <img src="https://nathanielfranklin.com/nf-signature-white.png"
            alt="Nathaniel Franklin"
-           width="220"
-           style="width:220px;max-width:80%;height:auto;display:block;margin:0 auto 12px;border:0;" />
-      <p style="margin:0;font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:#a0785a;font-family:Arial,sans-serif;font-weight:400;">
-        Stay in the West
-      </p>
+           width="280"
+           style="width:280px;max-width:85%;height:auto;display:block;margin:0 auto 12px;border:0;" />
+      <p style="margin:0;font-size:8px;letter-spacing:0.18em;text-transform:uppercase;color:#a0785a;font-family:Arial,sans-serif;font-weight:400;">
+  Stay in the West
+</p>
     </div>
 
     <!-- Body -->
@@ -250,3 +250,4 @@ export default async (req: Request, _ctx: Context) => {
     return new Response('Server error', { status: 500 });
   }
 };
+ 
