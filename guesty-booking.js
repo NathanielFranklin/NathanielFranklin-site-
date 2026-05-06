@@ -921,19 +921,36 @@ function initGuestStep(modal, propertySlug) {
       couponMsg.textContent = '';
 
       try {
-        const newQuote = await getQuote(propertySlug, modal._checkIn, modal._checkOut, modal._guests, code);
+    if (newQuote.total < modal._quote.total) {
+  const savedAmt = modal._quote.total - newQuote.total;
+  modal._quote  = newQuote;
+  modal._coupon = code;
+  couponMsg.style.color = '#4CAF50';
+  couponMsg.textContent = `Code applied — you saved ${formatCurrency(savedAmt, newQuote.currency)}!`;
 
-        // If total changed vs current quote, coupon was valid
-        if (newQuote.total < modal._quote.total) {
-          const savedAmt = modal._quote.total - newQuote.total;
-          modal._quote  = newQuote;
-          modal._coupon = code;
-          couponMsg.style.color   = '#4CAF50';
-          couponMsg.textContent   = `Code applied — you saved ${formatCurrency(savedAmt, newQuote.currency)}!`;
-          // Re-render quote block with new pricing
-          await handleQuoteStep(modal, propertySlug);
-          // Note: Stripe Payment Element lives in #nf-step-guest, not the quote block
-          // so it survives the quote re-render — no remount needed
+  // Re-render quote numbers only — do NOT call handleQuoteStep or initGuestStep
+  // as that would destroy and re-create #nf-card-element, unmounting Stripe
+  const nights    = newQuote.nights;
+  const nightRate = formatCurrency(newQuote.nightlyRate, newQuote.currency);
+  const fees      = formatCurrency(newQuote.fees, newQuote.currency);
+  const taxes     = formatCurrency(newQuote.taxes, newQuote.currency);
+  const total     = formatCurrency(newQuote.total, newQuote.currency);
+
+  modal.querySelector('#nf-quote-title').textContent =
+    `${nights} night${nights !== 1 ? 's' : ''} · ${formatDate(modal._checkIn)} – ${formatDate(modal._checkOut)}`;
+
+  modal.querySelector('#nf-quote-block').innerHTML = `
+    <div class="nf-quote-line"><span>${nights} night${nights !== 1 ? 's' : ''} × ${nightRate}</span><span>${formatCurrency(newQuote.nightlyRate * nights, newQuote.currency)}</span></div>
+    <div class="nf-quote-line"><span>Fees</span><span>${fees}</span></div>
+    <div class="nf-quote-line"><span>Taxes</span><span>${taxes}</span></div>
+    <div class="nf-quote-line"><span class="nf-quote-total">Total</span><span class="nf-quote-total">${total}</span></div>`;
+
+  // Update Stripe element amount to match new total
+  if (modal._elements) {
+    const newTotalCents = Math.round(newQuote.total * 100);
+    modal._elements.update({ amount: newTotalCents });
+  }
+}
         } else {
           couponMsg.style.color   = '#C4724A';
           couponMsg.textContent   = 'Code not valid or already applied.';
