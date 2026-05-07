@@ -434,7 +434,7 @@ function buildModalHTML() {
     <div class="nf-field" style="margin-top:1rem;">
       <label class="nf-label" for="nf-coupon">Promo Code (optional)</label>
       <div style="display:flex;gap:.5rem;">
-        <input class="nf-input" type="text" id="nf-coupon" placeholder="Enter code" style="text-transform:uppercase;flex:1;" />
+        <input class="nf-input" type="text" id="nf-coupon" placeholder="Enter code" style="flex:1;" />
         <button type="button" id="nf-btn-apply-coupon" style="font-family:'Bebas Neue',sans-serif;font-size:.8rem;letter-spacing:.12em;background:transparent;border:1px solid rgba(139,58,26,.6);color:#C4724A;padding:0 1rem;cursor:pointer;white-space:nowrap;transition:all .2s;" onmouseover="this.style.borderColor='#C4724A'" onmouseout="this.style.borderColor='rgba(139,58,26,.6)'">Apply</button>
       </div>
       <p id="nf-coupon-msg" style="font-family:'Source Serif 4',serif;font-size:.78rem;margin-top:.4rem;min-height:1rem;"></p>
