@@ -484,7 +484,7 @@ function buildModalHTML() {
     <p style="font-family:'Source Serif 4',serif; font-size:.85rem; color:#A89880; line-height:1.7;">
       A confirmation has been sent to your email. If you have questions
       before arrival, reach out at
-      <a href="mailto:nathaniel@nathanielfranklin.com" style="color:#C4724A;">nathaniel@nathanielfranklin.com</a>.
+      <a href="mailto:Stays@nathanielfranklin.com" style="color:#C4724A;">Stays@nathanielfranklin.com</a>.
     </p>
   </div>
 </div>`;
