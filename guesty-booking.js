@@ -951,7 +951,6 @@ function initGuestStep(modal, propertySlug) {
     const newTotalCents = Math.round(newQuote.total * 100);
     modal._elements.update({ amount: newTotalCents });
   }
-}
         } else {
           couponMsg.style.color   = '#C4724A';
           couponMsg.textContent   = 'Code not valid or already applied.';
