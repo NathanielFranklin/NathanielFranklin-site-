@@ -9,5 +9,5 @@
 /carriage-house /carriage-house.html 200!
 /casita     /casita.html     200!
 
-https://prairiepunkgallery.com/*  https://nathanielfranklin.com/art  301!
-https://www.prairiepunkgallery.com/* https://nathanielfranklin.com/art 301!
+https://prairiepunkgallery.com/*  https://nathanielfranklin.com/art?utm_source=prairiepunkgallery&utm_medium=signage&utm_campaign=ppg-frontage  301!
+https://www.prairiepunkgallery.com/* https://nathanielfranklin.com/art?utm_source=prairiepunkgallery&utm_medium=signage&utm_campaign=ppg-frontage 301!
