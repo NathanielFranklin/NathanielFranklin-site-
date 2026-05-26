@@ -223,8 +223,8 @@
     padding: 4rem 2.5rem;
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 5rem;
-    align-items: center;
+    gap: 2rem 5rem;
+    align-items: start;
   }
   .area-link-text .section-label { margin-bottom: .6rem; }
   .area-link-text .section-title { margin-bottom: 1.2rem; }
@@ -239,14 +239,15 @@
     display: inline-block;
     font-family: 'Bebas Neue', sans-serif;
     font-size: .9rem; letter-spacing: .22em;
-    background: transparent;
+    background: var(--rust);
     color: var(--bone);
-    border: 1px solid rgba(242,237,228,.35);
+    border: 1px solid var(--rust);
     padding: .9rem 2.2rem;
     margin-top: .5rem;
+    text-decoration: none;
     transition: background .25s, border-color .25s;
   }
-  .area-link-btn:hover { background: var(--rust); border-color: var(--rust); }
+  .area-link-btn:hover { background: var(--rust-lt); border-color: var(--rust-lt); }
   .area-link-facts {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -269,7 +270,7 @@
     color: var(--bone); line-height: 1.5;
   }
   @media (max-width: 768px) {
-    .area-link-inner { grid-template-columns: 1fr; gap: 2.5rem; padding: 3rem 1.5rem; }
+    .area-link-inner { grid-template-columns: 1fr; gap: 1.5rem; padding: 3rem 1.5rem; }
     .area-link-facts { grid-template-columns: 1fr 1fr; }
   }
   </style>
@@ -344,7 +345,6 @@
       </div>
       <div class="about-imgs">
         <img src="images/bunk-main2.jpg" alt="Main room from opposite angle — dining, bunk beds, skylights">
-        <img src="images/bunk-exterior.jpg" alt="Capulin Volcano View House exterior — northeastern New Mexico">
         <div style="background: var(--rust); padding: 1.1rem 1.4rem; display: flex; align-items: center; gap: 1rem;">
           <span style="font-family: 'Bebas Neue', sans-serif; font-size: 1.6rem; color: var(--bone); line-height: 1;">★ 4.96</span>
           <span style="font-family: 'Source Serif 4', serif; font-size: 0.72rem; color: rgba(242,237,228,0.85); line-height: 1.5; letter-spacing: 0.04em;">Top 1% worldwide<br>on Airbnb · 96 reviews</span>
@@ -386,6 +386,8 @@
         <p>The drive to Capulin Volcano passes through Folsom, New Mexico — one of the most quietly extraordinary villages in the American West. This is where George McJunkin, a Black cowboy born into slavery in Texas, discovered prehistoric bison bones in 1908 that pushed back the documented timeline of human presence in North America by 5,000 years. Where Black Jack Ketchum robbed the Colorado Southern railroad three times before a conductor's shotgun ended his run. Where Sally Rooke stayed at her telephone switchboard through the great flood until the water took her.</p>
         <p>Max Evans called this the Hi-Lo Country — the windswept volcanic grasslands where he ranched as a young man near Raton. His novel became a film produced by Martin Scorsese, starring Woody Harrelson and Sam Elliott. Billy the Kid rode this range. The Folsom Museum is worth a stop on your way to or from the volcano.</p>
       </div>
+    </div>
+    <div style="grid-column: 1 / -1; padding-bottom: 1rem;">
       <a href="capulin-volcano.html" class="area-link-btn">Explore the Area — Capulin, Folsom & the Hi-Lo Country →</a>
     </div>
     <div class="area-link-facts">
