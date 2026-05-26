@@ -212,7 +212,6 @@
     @media (max-width: 640px) {
       .booking-modal { width: 100vw; height: 100vh; }
     }
-  /* AREA LINK SECTION */
   .area-link {
     background: var(--darker);
     border-top: 1px solid rgba(212,202,184,.08);
@@ -220,21 +219,30 @@
   }
   .area-link-inner {
     max-width: 1100px; margin: 0 auto;
-    padding: 4rem 2.5rem;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 2rem 5rem;
-    align-items: start;
+    padding: 3.5rem 2.5rem;
   }
-  .area-link-text .section-label { margin-bottom: .6rem; }
-  .area-link-text .section-title { margin-bottom: 1.2rem; }
-  .area-link-body {
-    font-family: 'Source Serif 4', serif;
-    font-size: .95rem; font-weight: 300;
-    color: var(--dust); line-height: 1.85;
+  .area-link-top {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
     margin-bottom: 2rem;
   }
-  .area-link-body p + p { margin-top: 1rem; }
+  .area-link-heading { flex: 1; }
+  .area-link-text .section-label { margin-bottom: .6rem; }
+  .area-link-text .section-title { margin-bottom: 0; }
+  .area-link-body {
+    font-family: 'Source Serif 4', serif;
+    font-size: .9rem; font-weight: 300;
+    color: var(--dust); line-height: 1.8;
+  }
+  .area-link-body p + p { margin-top: .75rem; }
+  .area-link-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
   .area-link-btn {
     display: inline-block;
     font-family: 'Bebas Neue', sans-serif;
@@ -243,9 +251,9 @@
     color: var(--bone);
     border: 1px solid var(--rust);
     padding: .9rem 2.2rem;
-    margin-top: .5rem;
     text-decoration: none;
     transition: background .25s, border-color .25s;
+    white-space: nowrap;
   }
   .area-link-btn:hover { background: var(--rust-lt); border-color: var(--rust-lt); }
   .area-link-facts {
@@ -257,7 +265,7 @@
   }
   .area-fact {
     background: var(--darker);
-    padding: 1.6rem 1.4rem;
+    padding: 1.2rem 1.2rem;
   }
   .area-fact-label {
     font-family: 'Bebas Neue', sans-serif;
@@ -266,12 +274,13 @@
   }
   .area-fact-val {
     font-family: 'Source Serif 4', serif;
-    font-size: .88rem; font-weight: 300;
+    font-size: .82rem; font-weight: 300;
     color: var(--bone); line-height: 1.5;
   }
   @media (max-width: 768px) {
-    .area-link-inner { grid-template-columns: 1fr; gap: 1.5rem; padding: 3rem 1.5rem; }
-    .area-link-facts { grid-template-columns: 1fr 1fr; }
+    .area-link-top { flex-direction: column; align-items: flex-start; }
+    .area-link-cols { grid-template-columns: 1fr; gap: 2rem; }
+    .area-link-inner { padding: 3rem 1.5rem; }
   }
   </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-8NTZNGH9ER"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-8NTZNGH9ER');</script></head>
@@ -379,41 +388,43 @@
 <!-- AREA LINK -->
 <section class="area-link">
   <div class="area-link-inner">
-    <div class="area-link-text">
-      <p class="section-label">The Country Around You</p>
-      <h2 class="section-title">This Is the<br>Hi-Lo Country</h2>
+    <div class="area-link-top">
+      <div class="area-link-heading">
+        <p class="section-label">The Country Around You</p>
+        <h2 class="section-title">This Is the<br>Hi-Lo Country</h2>
+      </div>
+      <a href="capulin-volcano.html" class="area-link-btn">Explore the Area — Capulin, Folsom & the Hi-Lo Country →</a>
+    </div>
+    <div class="area-link-cols">
       <div class="area-link-body">
         <p>The drive to Capulin Volcano passes through Folsom, New Mexico — one of the most quietly extraordinary villages in the American West. This is where George McJunkin, a Black cowboy born into slavery in Texas, discovered prehistoric bison bones in 1908 that pushed back the documented timeline of human presence in North America by 5,000 years. Where Black Jack Ketchum robbed the Colorado Southern railroad three times before a conductor's shotgun ended his run. Where Sally Rooke stayed at her telephone switchboard through the great flood until the water took her.</p>
         <p>Max Evans called this the Hi-Lo Country — the windswept volcanic grasslands where he ranched as a young man near Raton. His novel became a film produced by Martin Scorsese, starring Woody Harrelson and Sam Elliott. Billy the Kid rode this range. The Folsom Museum is worth a stop on your way to or from the volcano.</p>
       </div>
-    </div>
-    <div style="grid-column: 1 / -1; padding-bottom: 1rem;">
-      <a href="capulin-volcano.html" class="area-link-btn">Explore the Area — Capulin, Folsom & the Hi-Lo Country →</a>
-    </div>
-    <div class="area-link-facts">
-      <div class="area-fact">
-        <div class="area-fact-label">The Volcano</div>
-        <div class="area-fact-val">Capulin Volcano National Monument — 20–25 min via historic Folsom</div>
-      </div>
-      <div class="area-fact">
-        <div class="area-fact-label">Dark Skies</div>
-        <div class="area-fact-val">Gold-tier International Dark Sky Park. Naked-eye Milky Way.</div>
-      </div>
-      <div class="area-fact">
-        <div class="area-fact-label">The History</div>
-        <div class="area-fact-val">Folsom Man. Black Jack Ketchum. Sally Rooke. George McJunkin.</div>
-      </div>
-      <div class="area-fact">
-        <div class="area-fact-label">The Culture</div>
-        <div class="area-fact-val">Max Evans' Hi-Lo Country. Scorsese. Harrelson. This exact land.</div>
-      </div>
-      <div class="area-fact">
-        <div class="area-fact-label">Hunting</div>
-        <div class="area-fact-val">Elk, mule deer, pronghorn, turkey. Prime territory Aug–Nov.</div>
-      </div>
-      <div class="area-fact">
-        <div class="area-fact-label">The Drive</div>
-        <div class="area-fact-val">Paved highway through Folsom, then 3 miles of county gravel to the gate.</div>
+      <div class="area-link-facts">
+        <div class="area-fact">
+          <div class="area-fact-label">The Volcano</div>
+          <div class="area-fact-val">Capulin Volcano National Monument — 20–25 min via historic Folsom</div>
+        </div>
+        <div class="area-fact">
+          <div class="area-fact-label">Dark Skies</div>
+          <div class="area-fact-val">Gold-tier International Dark Sky Park. Naked-eye Milky Way.</div>
+        </div>
+        <div class="area-fact">
+          <div class="area-fact-label">The History</div>
+          <div class="area-fact-val">Folsom Man. Black Jack Ketchum. Sally Rooke. George McJunkin.</div>
+        </div>
+        <div class="area-fact">
+          <div class="area-fact-label">The Culture</div>
+          <div class="area-fact-val">Max Evans' Hi-Lo Country. Scorsese. Harrelson. This exact land.</div>
+        </div>
+        <div class="area-fact">
+          <div class="area-fact-label">Hunting</div>
+          <div class="area-fact-val">Elk, mule deer, pronghorn, turkey. Prime territory Aug–Nov.</div>
+        </div>
+        <div class="area-fact">
+          <div class="area-fact-label">The Drive</div>
+          <div class="area-fact-val">Paved highway through Folsom, then 3 miles of county gravel to the gate.</div>
+        </div>
       </div>
     </div>
   </div>
