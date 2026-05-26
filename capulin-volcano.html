@@ -316,6 +316,37 @@
       footer { padding: 2.5rem 1.5rem; }
       .booking-cta { padding: 5rem 1.5rem; }
     }
+    /* FOLSOM FEATURE */
+    .folsom-feature {
+      background: var(--dark);
+      border-top: 1px solid rgba(212,202,184,.08);
+      border-bottom: 1px solid rgba(212,202,184,.08);
+    }
+    .folsom-inner {
+      max-width: 1180px; margin: 0 auto;
+      padding: 5rem 2.5rem;
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 5rem;
+      align-items: start;
+    }
+    .folsom-heading .section-rule { margin-bottom: 1.2rem; }
+    .folsom-heading .section-eyebrow { display: block; margin-bottom: .6rem; }
+    .folsom-heading .section-title { margin-bottom: 0; }
+    .folsom-body {
+      columns: 2; column-gap: 3rem;
+      font-family: 'Source Serif 4', serif; font-size: .95rem;
+      font-weight: 300; color: var(--dust); line-height: 1.9;
+    }
+    .folsom-body p + p { margin-top: 1rem; }
+    .folsom-body a { color: var(--rust-pale); border-bottom: 1px solid rgba(196,114,74,.3); }
+    @media (max-width: 900px) {
+      .folsom-inner { grid-template-columns: 1fr; gap: 2rem; }
+      .folsom-body { columns: 1; }
+    }
+    @media (max-width: 640px) {
+      .folsom-inner { padding: 4rem 1.5rem; }
+    }
   </style>
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-8NTZNGH9ER"></script>
@@ -342,7 +373,7 @@
   <!-- HERO -->
   <div class="hero" style="margin-top: 100px;">
     <!-- Replace src with your best volcano-view or ranch-at-dusk image -->
-    <img src="images/capulin-sunset.jpeg" alt="Capulin Volcano at sunset viewed from a working cattle ranch in northeastern New Mexico" class="hero-img" />
+    <img src="images/capulin-panorama.jpeg" alt="Capulin Volcano at sunset viewed from a working cattle ranch in northeastern New Mexico" class="hero-img" />
     <div class="hero-overlay"></div>
     <div class="hero-content">
       <span class="hero-eyebrow">Des Moines, New Mexico · 20–25 Minutes from Capulin Volcano · Through Historic Folsom</span>
@@ -445,11 +476,6 @@
       </div>
       <div class="exp-item">
         <div class="exp-num">06</div>
-        <div class="exp-title">Historic Folsom, New Mexico</div>
-        <p class="exp-desc">Your route to the volcano passes through one of the most quietly extraordinary villages in the American West. This is the Hi-Lo Country — a term Max Evans coined for the windswept grasslands, mesas, and volcanic peaks of northeastern New Mexico where he ranched as a young man. Capulin is one of the four mountains he named as its anchors. His novel about this land became a 1998 film produced by Martin Scorsese, directed by Stephen Frears, starring Woody Harrelson, Billy Crudup, Sam Elliott, and Penélope Cruz in her first major American role. Billy the Kid rode this range. Black Jack Ketchum robbed the Colorado Southern railroad near Folsom three times before a conductor's shotgun ended his run. George McJunkin — born into slavery in Texas, self-educated on the cattle trails, foreman of the Crowfoot Ranch on the Dry Cimarron — climbed Capulin Mountain as a young man and fell in love with the valley below. After the 1908 flood cut through Wild Horse Arroyo, he found prehistoric bison bones nearly 11 feet underground and spent 14 years trying to convince anyone of importance to come look. He died in the old Folsom Hotel in 1922 before the excavation began. His discovery pushed back the timeline of human presence in North America by 5,000 years. The Folsom Museum tells all of it. Open June through September, with guided site tours select Saturdays. <a href="https://folsommuseum.org" target="_blank" rel="noopener">folsommuseum.org</a></p>
-      </div>
-      <div class="exp-item">
-        <div class="exp-num">07</div>
         <div class="exp-title">The Santa Fe Trail</div>
         <p class="exp-desc">The Raton-Clayton Volcanic Field holds some of the best-preserved wagon ruts of the Santa Fe Trail. Capulin Volcano itself served as a landmark for travelers crossing the high plains. This land is layered with history that goes far deeper than any single era.</p>
       </div>
@@ -465,8 +491,24 @@
     <div class="photo-strip-item"><img src="images/ranch-sunrise.jpeg" alt="View from the rim of Capulin Volcano National Monument" /></div>
   </div>
 
+  <!-- FOLSOM FEATURE -->
+  <div class="folsom-feature">
+    <div class="folsom-inner">
+      <div class="folsom-heading">
+        <div class="section-rule"></div>
+        <span class="section-eyebrow">On Your Way to the Volcano</span>
+        <h2 class="section-title">Historic<br>Folsom,<br><em>New Mexico</em></h2>
+      </div>
+      <div class="folsom-body">
+        <p>Your route to the volcano passes through one of the most quietly extraordinary villages in the American West. This is the Hi-Lo Country — a term Max Evans coined for the windswept grasslands, mesas, and volcanic peaks of northeastern New Mexico where he ranched as a young man near Raton. Capulin is one of the four mountains he named as its anchors. His novel about this land became a 1998 film produced by Martin Scorsese, directed by Stephen Frears, starring Woody Harrelson, Billy Crudup, Sam Elliott, and Penélope Cruz in her first major American role.</p>
+        <p>Billy the Kid rode this range. Black Jack Ketchum robbed the Colorado Southern railroad near Folsom three times before a conductor's shotgun ended his run — the only man hanged for train robbery in U.S. history. Sally Rooke stayed at her telephone switchboard through the great flood of 1908, keeping lines open as the water rose, until the water took her.</p>
+        <p>George McJunkin — born into slavery in Texas, self-educated on the cattle trails, foreman of the Crowfoot Ranch on the Dry Cimarron — climbed Capulin Mountain as a young man and fell in love with the valley below. After the 1908 flood cut through Wild Horse Arroyo, he found prehistoric bison bones nearly 11 feet underground and spent 14 years trying to convince anyone of importance to come look. He died in the old Folsom Hotel in 1922 before the excavation began. His discovery pushed back the documented timeline of human presence in North America by 5,000 years.</p>
+        <p>The Folsom Museum — housed in the 1896 Doherty Mercantile on Grand Avenue — tells all of it. Open June through September, with guided caravan tours to the archaeological site on select Saturdays in May and August. Worth a stop on your way to or from the volcano. <a href="https://folsommuseum.org" target="_blank" rel="noopener">folsommuseum.org</a></p>
+      </div>
+    </div>
+  </div>
+
   <!-- ART INTERJECT -->
-  <div class="art-interject">
     <div class="content-section">
       <div class="art-inner">
         <div>
