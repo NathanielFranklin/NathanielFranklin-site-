@@ -29,11 +29,13 @@
   .nav-links a.active { color: #E8825A; }
   .hero { position: relative; height: 100vh; min-height: 600px; overflow: hidden; }
   .hero img { width: 100%; height: 100%; object-fit: cover; object-position: center 45%; display: block; }
-  .hero-overlay { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(17,14,12,.82) 0%, rgba(17,14,12,.15) 45%, transparent 70%); }
-  .hero-text { position: absolute; bottom: 4rem; left: 4rem; max-width: 600px; }
-  .hero-tag { font-family: 'Bebas Neue', sans-serif; font-size: 0.75rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--rust-pale); margin-bottom: 0.6rem; font-weight: 700;  }
-  .hero-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(3rem, 7vw, 6rem); line-height: 0.9; letter-spacing: 0.02em; color: var(--bone); margin-bottom: 1.25rem; }
-  .hero-sub { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; font-style: italic; color: var(--dust); line-height: 1.65; }
+  .hero-overlay { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(17,14,12,.88) 0%, rgba(17,14,12,.35) 40%, rgba(17,14,12,.10) 70%); }
+  .hero-text { position: absolute; bottom: 4rem; left: 4rem; max-width: 640px; }
+  .hero-eyebrow { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.85rem; flex-wrap: wrap; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 0.4rem; background: var(--rust); padding: 0.3rem 0.8rem; font-family: 'Bebas Neue', sans-serif; font-size: 0.78rem; letter-spacing: 0.2em; color: var(--bone); }
+  .hero-tag { font-family: 'Bebas Neue', sans-serif; font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(242,237,228,0.6); }
+  .hero-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(3rem, 7vw, 6rem); line-height: 0.9; letter-spacing: 0.02em; color: var(--bone); margin-bottom: 1.1rem; }
+  .hero-sub { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-style: italic; color: rgba(242,237,228,0.82); line-height: 1.65; text-shadow: 0 1px 8px rgba(17,14,12,0.7); max-width: 520px; }
   .container { max-width: 1280px; margin: 0 auto; padding: 0 2.5rem; }
   .booking-bar { background: var(--rust); padding: 1.25rem 2.5rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
   .booking-bar-meta { display: flex; gap: 2.5rem; flex-wrap: wrap; }
@@ -41,14 +43,14 @@
   .meta-val { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; color: var(--bone); }
   .book-btn { display: inline-block; padding: 0.75rem 2.25rem; background: var(--bone); color: var(--rust); font-family: 'Source Serif 4', serif; font-size: 0.75rem; font-weight: 400; letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none; transition: background 0.2s, color 0.2s; }
   .book-btn:hover { background: var(--darker); color: var(--bone); }
-  .gallery { padding: 4rem 0; background: var(--darker); }
+  .gallery { padding: 3rem 0; background: var(--darker); }
   .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.2rem; }
   .g-wide { grid-column: span 2; }
   .gallery-grid img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .g-tall img { aspect-ratio: 3/4; }
   .g-wide img { aspect-ratio: 16/9; }
   .g-sq img { aspect-ratio: 1; }
-  .about { padding: 5rem 0; background: var(--dark); }
+  .about { padding: 4rem 0; background: var(--dark); }
   .about-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
   .section-label { font-family: 'Source Serif 4', serif; font-size: 0.7rem; font-weight: 400; letter-spacing: 0.25em; text-transform: uppercase; color: var(--rust-pale); margin-bottom: 0.8rem; }
   .section-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(2rem, 4vw, 3rem); letter-spacing: 0.04em; color: var(--bone); line-height: 1; margin-bottom: 1.5rem; }
@@ -58,7 +60,7 @@
   .feature-list li::before { content: '—'; position: absolute; left: 0; color: var(--rust-pale); }
   .about-imgs { display: flex; flex-direction: column; gap: 0.2rem; }
   .about-imgs img { width: 100%; height: auto; display: block; }
-  .ranch-xp { padding: 5rem 0; background: var(--darker); }
+  .ranch-xp { padding: 4rem 0; background: var(--darker); }
   .ranch-xp-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
   .ranch-xp-img img { width: 100%; height: auto; display: block; }
   .blockquote { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.2rem, 2vw, 1.6rem); font-style: italic; font-weight: 300; color: var(--bone); line-height: 1.55; border-left: 2px solid var(--rust); padding-left: 1.75rem; margin-bottom: 1.5rem; }
@@ -66,15 +68,15 @@
   .xp-item { padding: 1.25rem; background: rgba(255,255,255,0.03); border: 1px solid rgba(212,202,184,0.08); }
   .xp-name { font-family: 'Bebas Neue', sans-serif; font-size: 1rem; letter-spacing: 0.06em; color: var(--bone); margin-bottom: 0.25rem; }
   .xp-desc { font-family: 'Source Serif 4', serif; font-size: 0.75rem; color: var(--mid); line-height: 1.5; }
-  .warning-note { padding: 2.5rem 0; background: rgba(139,58,26,0.12); border-top: 1px solid rgba(139,58,26,0.3); border-bottom: 1px solid rgba(139,58,26,0.3); }
+  .warning-note { padding: 2rem 0; background: rgba(139,58,26,0.12); border-top: 1px solid rgba(139,58,26,0.3); border-bottom: 1px solid rgba(139,58,26,0.3); }
   .warning-inner { display: flex; align-items: flex-start; gap: 1.5rem; }
   .warning-icon { font-size: 1.5rem; flex-shrink: 0; margin-top: 0.2rem; }
   .warning-head { font-family: 'Bebas Neue', sans-serif; font-size: 1.2rem; letter-spacing: 0.06em; color: var(--rust-pale); margin-bottom: 0.4rem; }
   .warning-body { font-family: 'Source Serif 4', serif; font-size: 0.82rem; color: var(--dust); line-height: 1.65; }
-  .gallery2 { padding: 4rem 0; background: var(--darker); }
+  .gallery2 { padding: 3rem 0; background: var(--darker); }
   .gallery2-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.2rem; }
   .gallery2-grid img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
-  .book-final { padding: 5rem 0; background: var(--rust); text-align: center; }
+  .book-final { padding: 4rem 0; background: var(--rust); text-align: center; }
   .book-final .section-title { color: var(--bone); font-size: clamp(2.5rem, 5vw, 4rem); }
   .book-final .section-body { color: rgba(242,237,228,0.75); max-width: 480px; margin: 1rem auto 0; }
   .book-btn-light { display: inline-block; margin-top: 2rem; padding: 1rem 3rem; background: var(--bone); color: var(--rust); font-family: 'Source Serif 4', serif; font-size: 0.78rem; letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none; transition: background 0.2s; }
@@ -87,7 +89,7 @@
   .footer-nav a { font-family: 'Bebas Neue', sans-serif; font-size: .8rem; letter-spacing: .18em; color: var(--dust); text-decoration: none; transition: color .2s; }
   .footer-nav a:hover { color: var(--bone); }
   @media (max-width: 768px) {
-    .hero-text { left: 1.5rem; bottom: 2.5rem; } .about-inner { grid-template-columns: 1fr; } .ranch-xp-inner { grid-template-columns: 1fr; }
+    .hero-text { left: 1.5rem; bottom: 2.5rem; right: 1.5rem; } .hero-badge { font-size: 0.7rem; } .about-inner { grid-template-columns: 1fr; } .ranch-xp-inner { grid-template-columns: 1fr; }
     .gallery-grid { grid-template-columns: 1fr 1fr; } .gallery2-grid { grid-template-columns: repeat(2, 1fr); }
     .booking-bar { flex-direction: column; align-items: flex-start; } .container { padding: 0 1.5rem; } .xp-grid { grid-template-columns: 1fr; }
   }
@@ -97,7 +99,7 @@
       background: var(--dark);
       border-top: 1px solid rgba(212,202,184,.08);
       border-bottom: 1px solid rgba(212,202,184,.08);
-      padding: 5rem 2.5rem;
+      padding: 4rem 2.5rem;
       text-align: center;
     }
     .email-capture-inner { max-width: 540px; margin: 0 auto; }
@@ -218,7 +220,7 @@
   }
   .area-link-inner {
     max-width: 1100px; margin: 0 auto;
-    padding: 5rem 2.5rem;
+    padding: 4rem 2.5rem;
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 5rem;
@@ -267,7 +269,7 @@
     color: var(--bone); line-height: 1.5;
   }
   @media (max-width: 768px) {
-    .area-link-inner { grid-template-columns: 1fr; gap: 2.5rem; padding: 4rem 1.5rem; }
+    .area-link-inner { grid-template-columns: 1fr; gap: 2.5rem; padding: 3rem 1.5rem; }
     .area-link-facts { grid-template-columns: 1fr 1fr; }
   }
   </style>
@@ -291,7 +293,10 @@
   <img src="images/bunk-hero.jpg" alt="Capulin Volcano with cloud cap — northeastern New Mexico">
   <div class="hero-overlay"></div>
   <div class="hero-text">
-    <div class="hero-tag">Des Moines, NM &nbsp;·&nbsp; Working Cattle Ranch &nbsp;·&nbsp; Top 1% Worldwide</div>
+    <div class="hero-eyebrow">
+      <span class="hero-badge">★ Top 1% Worldwide</span>
+      <span class="hero-tag">Des Moines, NM &nbsp;·&nbsp; Working Cattle Ranch</span>
+    </div>
     <h1 class="hero-title">Capulin<br>Volcano<br>View House</h1>
     <p class="hero-sub">A working cattle ranch bunkhouse in the shadow of an ancient volcano. Dark skies, elk country, and the silence of the high plains.</p>
   </div>
