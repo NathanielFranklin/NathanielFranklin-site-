@@ -59,7 +59,7 @@
     }
     .hero-img {
       position: absolute; inset: 0; width: 100%; height: 100%;
-      object-fit: cover; object-position: center;
+      object-fit: cover; object-position: center 60%;
       filter: brightness(.55) saturate(.9);
     }
     .hero-overlay {
@@ -162,6 +162,7 @@
       border: 1px solid rgba(212,202,184,.1);
       margin-top: 3rem;
     }
+    .exp-item:last-child:nth-child(3n+1) { grid-column: 1 / -1; }
     .exp-item {
       padding: 2.5rem 2rem;
       border-right: 1px solid rgba(212,202,184,.1);
@@ -172,7 +173,7 @@
     .exp-item:nth-last-child(-n+2):nth-child(3n+2) { border-bottom: none; }
     .exp-item:nth-last-child(-n+3):nth-child(3n) { border-bottom: none; }
     .exp-item:last-child { border-bottom: none; }
-    .exp-num { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; color: rgba(139,58,26,.3); line-height: 1; margin-bottom: .7rem; }
+    .exp-num { display: none; }
     .exp-title { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 400; color: var(--bone); margin-bottom: .5rem; }
     .exp-desc { font-size: .88rem; color: var(--mid); line-height: 1.75; }
 
@@ -207,7 +208,7 @@
     .art-link:hover { color: var(--bone); border-color: rgba(196,114,74,.7); }
     .art-paintings { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
     .painting-card { border: 1px solid rgba(212,202,184,.1); overflow: hidden; background: rgba(255,255,255,.02); }
-    .painting-card img { width: 100%; aspect-ratio: 3/4; object-fit: cover; transition: transform .5s ease; }
+    .painting-card img { width: 100%; height: auto; object-fit: contain; display: block; transition: transform .5s ease; }
     .painting-card:hover img { transform: scale(1.04); }
     .painting-info { padding: .8rem 1rem; }
     .painting-name { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: .9rem; color: var(--bone); }
@@ -362,7 +363,7 @@
       <span class="stat-label">Minutes to the Visitor Center</span>
     </div>
     <div class="stat-item">
-      <span class="stat-num">4.95★</span>
+      <span class="stat-num">4.96★</span>
       <span class="stat-label">Guest Rating</span>
     </div>
     <div class="stat-item">
@@ -383,8 +384,8 @@
         <span class="section-eyebrow">Why Stay Here</span>
         <h2 class="section-title">The Closest <em>Ranch Stay</em><br>to Capulin Volcano</h2>
         <div class="section-body">
-          <p>There are chain motels in Raton, 35 miles west. There's an RV park across the road from the gate. And then there's this — a working cattle ranch 20–25 minutes from the visitor center, reached by paved highway through the historic village of Folsom and three miles of well-maintained county gravel road that ends at the ranch gate. The volcano is visible from the kitchen window and from anywhere you stand on the property.</p>
-          <p>The drive through Folsom is not a detour — it's the beginning of the experience. This is the Hi-Lo Country, the name Max Evans gave to the windswept volcanic grasslands of northeastern New Mexico where he ranched as a young man — the land that became his novel, then a film produced by Martin Scorsese with Woody Harrelson playing a cowboy on these same plains. Billy the Kid rode this range. Black Jack Ketchum robbed trains in the canyon below Folsom. George McJunkin, a Black cowboy born into slavery in Texas, climbed Capulin Mountain, fell in love with this valley, and made a discovery that rewrote American prehistory. Sally Rooke stayed at her telephone switchboard through the flood of 1908 until the water took her. Most people blow past this country on the interstate. Staying here means actually entering it.</p>
+          <p>If you're visiting the volcano, you'll want to stay here. A working cattle ranch 20 minutes from the visitor center, through the historic village of Folsom. The volcano is visible from the house and just about anywhere you stand on the property.</p>
+          <p>If we're booked, or you're looking for more space or a more town-centered experience, we have three other historic properties in Raton — 40–45 minutes to the visitor center. <a href="stays.html" style="color: var(--rust-pale); border-bottom: 1px solid rgba(196,114,74,.3);">Gallery House (sleeps 6)</a>, <a href="stays.html" style="color: var(--rust-pale); border-bottom: 1px solid rgba(196,114,74,.3);">Carriage House (sleeps 4)</a>, and <a href="stays.html" style="color: var(--rust-pale); border-bottom: 1px solid rgba(196,114,74,.3);">Casita (sleeps 4, pet-friendly)</a> — all walkable to restaurants, breweries, and the Amtrak station.</p>
         </div>
       </div>
       <!-- Replace src with ranch exterior or volcano silhouette shot -->
@@ -415,7 +416,7 @@
   <div class="content-section">
     <div class="section-rule"></div>
     <span class="section-eyebrow">What Brings People Here</span>
-    <h2 class="section-title">Six Reasons to <em>Come</em></h2>
+    <h2 class="section-title">Many reasons to come.<br><em>Here are a few.</em></h2>
     <div class="exp-grid">
       <div class="exp-item">
         <div class="exp-num">01</div>
