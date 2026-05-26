@@ -50,39 +50,43 @@
     .nav-links a.active { color: #E8825A; }
 
     /* HERO */
+    /* HERO ABOVE */
+    .hero-above {
+      background: var(--darker);
+      padding: 5rem 2.5rem 3rem;
+      max-width: 1180px; margin: 0 auto;
+    }
     .hero {
-      position: relative; width: 100%; min-height: 100vh;
-      display: flex; flex-direction: column; justify-content: flex-end;
-      padding-bottom: 6rem; overflow: hidden;
+      position: relative; width: 100%;
+      height: 70vh; min-height: 480px; max-height: 700px;
+      overflow: hidden;
       border-bottom: 1px solid rgba(212,202,184,.1);
-      margin-top: 0;
     }
     .hero-img {
       position: absolute; inset: 0; width: 100%; height: 100%;
       object-fit: cover; object-position: center center;
-      filter: brightness(.75) saturate(1);
     }
     .hero-overlay {
       position: absolute; inset: 0;
-      background: linear-gradient(0deg, rgba(17,14,12,.85) 0%, rgba(17,14,12,.15) 35%, transparent 60%);
+      background: linear-gradient(0deg, rgba(17,14,12,.55) 0%, transparent 40%);
     }
     .hero-content {
       position: relative; z-index: 2;
+      height: 100%;
+      display: flex; align-items: flex-end;
       max-width: 1180px; margin: 0 auto; width: 100%;
-      padding: 0 2.5rem;
+      padding: 0 2.5rem 3rem;
     }
     .hero-eyebrow {
       font-family: 'Bebas Neue', sans-serif; font-size: .75rem;
       letter-spacing: .28em; color: #E8825A;
-      text-shadow: 0 1px 6px rgba(0,0,0,.6);
-      margin-bottom: 1rem; display: block;
+      margin-bottom: .75rem; display: block;
     }
     .hero-title {
       font-family: 'Playfair Display', serif;
       font-size: clamp(3rem, 7vw, 5.5rem);
       font-weight: 400; line-height: 1.1; letter-spacing: .02em;
       color: var(--bone); max-width: 780px;
-      text-shadow: 0 2px 16px rgba(0,0,0,.7);
       margin-bottom: 1.25rem;
     }
     .hero-title em { font-style: italic; color: var(--rust-pale); }
@@ -90,8 +94,8 @@
       font-family: 'Cormorant Garamond', serif; font-style: italic;
       font-size: clamp(1.1rem, 2vw, 1.35rem); font-weight: 300;
       color: var(--bone); max-width: 560px;
-      text-shadow: 0 1px 8px rgba(0,0,0,.9); opacity: .9;
-      margin-bottom: 2.5rem; line-height: 1.65;
+      text-shadow: 0 1px 6px rgba(0,0,0,.8);
+      line-height: 1.65;
     }
     .hero-btn {
       display: inline-block; padding: 1rem 2.5rem;
@@ -99,11 +103,11 @@
       font-family: 'Source Serif 4', serif; font-size: 1rem;
       letter-spacing: 0.18em; text-transform: uppercase;
       box-shadow: 0 2px 16px rgba(0,0,0,.5);
-      transition: background 0.25s;
+      transition: background 0.25s; margin-top: 1.5rem;
     }
     .hero-btn:hover { background: var(--rust-lt); }
     .hero-badge {
-      position: absolute; bottom: 6rem; right: 2.5rem; z-index: 2;
+      position: absolute; bottom: 3rem; right: 2.5rem; z-index: 2;
       text-align: center; padding: 1.2rem 1.6rem;
       border: 1px solid rgba(212,202,184,.2);
       backdrop-filter: blur(6px);
@@ -371,15 +375,15 @@
   </nav>
 
   <!-- HERO -->
-  <div class="hero" style="margin-top: 100px;">
-    <!-- Replace src with your best volcano-view or ranch-at-dusk image -->
-    <img src="images/capulin-panorama.jpeg" alt="Capulin Volcano at sunset viewed from a working cattle ranch in northeastern New Mexico" class="hero-img" />
+  <div class="hero-above">
+    <span class="hero-eyebrow">Des Moines, New Mexico · 20–25 Minutes from Capulin Volcano · Through Historic Folsom</span>
+    <h1 class="hero-title">Sleep in the<br><em>Shadow of a Volcano</em></h1>
+  </div>
+  <div class="hero">
+    <img src="images/capulin-panorama.jpeg" alt="Capulin Volcano viewed from a working cattle ranch in northeastern New Mexico" class="hero-img" />
     <div class="hero-overlay"></div>
     <div class="hero-content">
-      <span class="hero-eyebrow">Des Moines, New Mexico · 20–25 Minutes from Capulin Volcano · Through Historic Folsom</span>
-      <h1 class="hero-title">Sleep in the<br><em>Shadow of a Volcano</em></h1>
       <p class="hero-sub">The closest premium lodging to Capulin Volcano National Monument — on a working cattle ranch under some of the darkest skies in North America.</p>
-      <a href="https://bookreserveraton.guestybookings.com/en/properties/673b92c3" class="hero-btn">Check Availability</a>
     </div>
     <div class="hero-badge">
       <span class="badge-num">Top 1%</span>
@@ -405,6 +409,9 @@
       <span class="stat-num">56K</span>
       <span class="stat-label">Years Since Last Eruption</span>
     </div>
+  </div>
+  <div style="background: var(--dark); padding: 1.5rem 2.5rem; text-align: center; border-bottom: 1px solid rgba(212,202,184,.08);">
+    <a href="https://bookreserveraton.guestybookings.com/en/properties/673b92c3" class="hero-btn">Check Availability</a>
   </div>
 
   <!-- CLOSEST LODGING -->
