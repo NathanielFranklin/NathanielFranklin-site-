@@ -5,7 +5,7 @@ import { getStore } from "@netlify/blobs";
 // Separate Stripe account for art sales (FranklinFab LLC), distinct from
 // the stays booking system's Stripe account. Set this in Netlify env vars.
 const stripe = new Stripe(process.env.ART_STRIPE_SECRET_KEY as string, {
-  apiVersion: "2024-06-20",
+  apiVersion: "2026-06-24.dahlia",
 });
 
 interface CreateArtOrderBody {

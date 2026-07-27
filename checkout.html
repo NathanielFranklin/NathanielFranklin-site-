@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Checkout — Nathaniel Franklin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;1,8..60,300&display=swap" />
+<script src="https://js.stripe.com/v3/"></script>
+<style>
+  :root {
+    --bone: #F2EDE4;
+    --dark: #1C1714;
+    --darker: #110E0C;
+    --rust: #8B3A1A;
+    --rust-pale: #C4724A;
+    --mid: #7A6E62;
+    --dust: #A89880;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--darker);
+    color: var(--bone);
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+  .wrap { max-width: 560px; margin: 0 auto; padding: 3rem 1.5rem 4rem; }
+  .eyebrow {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    color: var(--rust-pale);
+    margin-bottom: 0.5rem;
+  }
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    font-size: 1.7rem;
+    margin-bottom: 0.4rem;
+  }
+  .piece-meta {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    color: var(--dust);
+    margin-bottom: 1.5rem;
+  }
+  .price-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 1rem 0;
+    border-top: 1px solid #3a332c;
+    border-bottom: 1px solid #3a332c;
+    margin-bottom: 1.25rem;
+  }
+  .price-row span:first-child { font-size: 0.9rem; color: var(--dust); }
+  .price-row span:last-child { font-family: 'Playfair Display', serif; font-size: 1.4rem; }
+  .disclosure {
+    display: flex;
+    gap: 0.6rem;
+    background: var(--dark);
+    border: 1px solid #3a332c;
+    border-radius: 8px;
+    padding: 0.85rem 1rem;
+    font-size: 0.85rem;
+    color: var(--dust);
+    margin-bottom: 1.75rem;
+  }
+  label {
+    display: block;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    color: var(--dust);
+    margin: 1rem 0 0.35rem;
+  }
+  input {
+    width: 100%;
+    background: var(--dark);
+    border: 1px solid var(--mid);
+    border-radius: 6px;
+    padding: 0.65rem 0.8rem;
+    color: var(--bone);
+    font-family: 'Source Serif 4', serif;
+    font-size: 0.95rem;
+  }
+  .row-2 { display: flex; gap: 0.75rem; }
+  .row-2 > div { flex: 1; }
+  #payment-element { margin-top: 1.5rem; }
+  button {
+    width: 100%;
+    margin-top: 1.75rem;
+    padding: 0.9rem 0;
+    background: var(--rust);
+    color: var(--bone);
+    border: none;
+    border-radius: 6px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+  }
+  button:disabled { opacity: 0.6; cursor: default; }
+  #message { margin-top: 1rem; font-size: 0.85rem; }
+  #message.err { color: #d97a6a; }
+  #message.ok { color: #8fbf7a; }
+  #success-screen { display: none; text-align: center; padding: 3rem 0; }
+  #success-screen h2 { font-family: 'Playfair Display', serif; font-weight: 400; font-size: 1.5rem; margin-bottom: 0.75rem; }
+  #success-screen p { color: var(--dust); font-size: 0.95rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div id="checkout-screen">
+    <p class="eyebrow">Original artwork</p>
+    <h1 id="piece-name">Loading…</h1>
+    <p class="piece-meta" id="piece-dimensions"></p>
+
+    <div class="price-row">
+      <span>Item price, charged today</span>
+      <span id="piece-price">—</span>
+    </div>
+
+    <div class="disclosure">
+      <span>&#128666;</span>
+      <span>Crating and freight ship separately. I'll confirm the exact cost with you by email before that charge is made.</span>
+    </div>
+
+    <form id="checkout-form">
+      <label for="buyerName">Name</label>
+      <input id="buyerName" required autocomplete="name" />
+
+      <label for="buyerEmail">Email</label>
+      <input id="buyerEmail" type="email" required autocomplete="email" />
+
+      <label for="line1">Shipping address</label>
+      <input id="line1" required autocomplete="address-line1" placeholder="Street address" />
+
+      <div class="row-2">
+        <div>
+          <label for="city">City</label>
+          <input id="city" required autocomplete="address-level2" />
+        </div>
+        <div>
+          <label for="state">State</label>
+          <input id="state" required autocomplete="address-level1" />
+        </div>
+        <div>
+          <label for="postalCode">ZIP</label>
+          <input id="postalCode" required autocomplete="postal-code" />
+        </div>
+      </div>
+
+      <div id="payment-element"></div>
+
+      <button id="submit-btn" type="submit">Pay <span id="btn-price"></span></button>
+      <div id="message"></div>
+    </form>
+  </div>
+
+  <div id="success-screen">
+    <h2>Payment received</h2>
+    <p>Your piece is confirmed. I'll be in touch by email with a crating and freight quote before that charge is made — nothing further will be charged until you've seen and agreed to that amount.</p>
+  </div>
+
+</div>
+
+<script>
+  // Display-only catalog — keep in sync with netlify/functions/art-catalog.mts.
+  // The actual charge amount always comes from that server-side file, not here.
+  const CATALOG = {
+    "illuminated-forms-1": { name: "Illuminated Forms I: Shadow and Light", price: "$6,500", dims: "Reclaimed steel, backlit, 44 x 26 x 5 in" },
+    "illuminated-forms-2": { name: "Illuminated Forms II: Vanity", price: "$6,500", dims: "Hand-carved, cast, backlit, no reflection" },
+    "illuminated-forms-3": { name: "Illuminated Forms III: Resonance", price: "$3,200", dims: "Reclaimed wood, backlit, 60 x 12 x 4 in" },
+    "illuminated-forms-4": { name: "Illuminated Forms IV: Vanity's Echo", price: "$4,800", dims: "Wood, steel, LED, freestanding, 12 x 12 x 48 in" },
+    "illuminated-forms-5": { name: "Illuminated Forms V: Vanity's Curves", price: "$1,800", dims: "Reclaimed wood, backlit, 12 x 60 x 4 in" },
+    "fire-in-the-sky": { name: "Fire in the Sky", price: "$11,500", dims: "Acrylic, 4-panel, 22 x 120 in" },
+    "atoll": { name: "Atoll", price: "$8,500", dims: "Acrylic on canvas, 36 x 96 in" },
+    "sexy": { name: "Sexy", price: "$7,500", dims: "Welded stainless steel, burnished, custom pedestal" },
+    "capulin-stone-table-1": { name: "Capulin Stone Table No. 1", price: "$3,800", dims: "Iron sandstone, hand-fabricated steel, 24H x 28L x 12W in, approx. 200 lbs" },
+  };
+
+  const params = new URLSearchParams(window.location.search);
+  const pieceId = params.get('piece');
+  const piece = CATALOG[pieceId];
+
+  const stripe = Stripe("STRIPE_PUBLISHABLE_KEY_GOES_HERE"); // FranklinFab account's publishable key (pk_...), safe to expose client-side
+  let elements;
+  let currentOrderId;
+
+  if (!piece) {
+    document.getElementById('piece-name').textContent = "Piece not found";
+    document.getElementById('checkout-form').style.display = 'none';
+  } else {
+    document.getElementById('piece-name').textContent = piece.name;
+    document.getElementById('piece-dimensions').textContent = piece.dims;
+    document.getElementById('piece-price').textContent = piece.price;
+    document.getElementById('btn-price').textContent = piece.price;
+  }
+
+  document.getElementById('checkout-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const submitBtn = document.getElementById('submit-btn');
+    const messageEl = document.getElementById('message');
+    submitBtn.disabled = true;
+    messageEl.textContent = '';
+    messageEl.className = '';
+
+    try {
+      // Only pieceId and buyer/shipping info are sent — never a price.
+      const res = await fetch('/.netlify/functions/create-art-order', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          pieceId,
+          buyerName: document.getElementById('buyerName').value,
+          buyerEmail: document.getElementById('buyerEmail').value,
+          shippingAddress: {
+            line1: document.getElementById('line1').value,
+            city: document.getElementById('city').value,
+            state: document.getElementById('state').value,
+            postalCode: document.getElementById('postalCode').value,
+            country: 'US',
+          },
+        }),
+      });
+
+      const data = await res.json();
+      if (!res.ok) {
+        messageEl.textContent = data.error || 'Something went wrong. Please try again.';
+        messageEl.className = 'err';
+        submitBtn.disabled = false;
+        return;
+      }
+
+      currentOrderId = data.orderId;
+
+      // First submit only creates the order + shows the payment fields.
+      // If the Payment Element isn't mounted yet, mount it now and stop —
+      // the buyer reviews card details, then submits again to actually pay.
+      if (!elements) {
+        elements = stripe.elements({ clientSecret: data.clientSecret });
+        const paymentElement = elements.create('payment');
+        paymentElement.mount('#payment-element');
+        submitBtn.textContent = 'Pay ' + piece.price;
+        submitBtn.disabled = false;
+        return;
+      }
+
+      const { error, paymentIntent } = await stripe.confirmPayment({
+        elements,
+        redirect: 'if_required',
+      });
+
+      if (error) {
+        messageEl.textContent = error.message;
+        messageEl.className = 'err';
+        submitBtn.disabled = false;
+        return;
+      }
+
+      const finalizeRes = await fetch('/.netlify/functions/store-art-order', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          orderId: currentOrderId,
+          paymentIntentId: paymentIntent.id,
+        }),
+      });
+
+      if (!finalizeRes.ok) {
+        messageEl.textContent = 'Payment went through, but confirming the order failed. I\'ll follow up by email.';
+        messageEl.className = 'err';
+        return;
+      }
+
+      document.getElementById('checkout-screen').style.display = 'none';
+      document.getElementById('success-screen').style.display = 'block';
+    } catch (err) {
+      messageEl.textContent = 'Something went wrong. Please try again.';
+      messageEl.className = 'err';
+      submitBtn.disabled = false;
+    }
+  });
+</script>
+</body>
+</html>
