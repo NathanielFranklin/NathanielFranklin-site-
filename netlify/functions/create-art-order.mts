@@ -1,6 +1,7 @@
 import type { Context } from "@netlify/functions";
 import Stripe from "stripe";
 import { getStore } from "@netlify/blobs";
+import { ART_CATALOG } from "./art-catalog.mts";
 
 // Separate Stripe account for art sales (FranklinFab LLC), distinct from
 // the stays booking system's Stripe account. Set this in Netlify env vars.
@@ -10,8 +11,6 @@ const stripe = new Stripe(process.env.ART_STRIPE_SECRET_KEY as string, {
 
 interface CreateArtOrderBody {
   pieceId: string;
-  pieceName: string;
-  itemPriceCents: number;
   buyerName: string;
   buyerEmail: string;
   shippingAddress: {
@@ -22,8 +21,6 @@ interface CreateArtOrderBody {
     postalCode: string;
     country: string; // ISO 2-letter, default "US"
   };
-  dimensions?: string; // e.g. "4 ft tall, freestanding, approx. 90 lbs"
-  shippingMethod?: string; // "parcel" | "freight_blanket" | "freight_crated"
 }
 
 export default async (req: Request, context: Context) => {
@@ -40,23 +37,25 @@ export default async (req: Request, context: Context) => {
     });
   }
 
-  const {
-    pieceId,
-    pieceName,
-    itemPriceCents,
-    buyerName,
-    buyerEmail,
-    shippingAddress,
-    dimensions,
-    shippingMethod,
-  } = body;
+  const { pieceId, buyerName, buyerEmail, shippingAddress } = body;
 
-  if (!pieceId || !pieceName || !itemPriceCents || !buyerEmail || !shippingAddress) {
+  if (!pieceId || !buyerEmail || !shippingAddress) {
     return new Response(
       JSON.stringify({ error: "Missing required order fields" }),
       { status: 400 }
     );
   }
+
+  // Price, name, dimensions, and shipping tier all come from the catalog,
+  // never from the request — a tampered client can't set its own price.
+  const piece = ART_CATALOG[pieceId];
+  if (!piece) {
+    return new Response(
+      JSON.stringify({ error: "That piece isn't available for checkout." }),
+      { status: 404 }
+    );
+  }
+  const { pieceName, priceCents: itemPriceCents, dimensions, shippingMethod } = piece;
 
   try {
     // Reuse an existing Stripe customer for this email if one exists,
