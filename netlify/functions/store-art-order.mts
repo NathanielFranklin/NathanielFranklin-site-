@@ -3,7 +3,7 @@ import Stripe from "stripe";
 import { getStore } from "@netlify/blobs";
 
 const stripe = new Stripe(process.env.ART_STRIPE_SECRET_KEY as string, {
-  apiVersion: "2024-06-20",
+  apiVersion: "2026-06-24.dahlia",
 });
 
 interface FinalizeOrderBody {
