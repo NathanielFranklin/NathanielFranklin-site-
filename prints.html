@@ -657,10 +657,10 @@
     </div>
   </div>
 
-  <!-- CAPULIN SUNSET NO. 1 — GALLERY WRAP -->
+  <!-- CAPULIN SUNSET NO. 1 — GALLERY WRAP + GICLÉE -->
   <div id="capulin-sunset" class="series-section">
     <div class="series-header">
-      <p class="series-eyebrow">Open Edition · Gallery Wrap Canvas</p>
+      <p class="series-eyebrow">Open Edition · Canvas &amp; Giclée</p>
       <h2 class="series-title">Capulin Sunset <em>No. 1</em></h2>
     </div>
     <div class="canvas-card">
@@ -670,29 +670,217 @@
       <div class="canvas-card-body">
         <div>
           <span class="edition-badge">Open Edition</span>
-          <h3 class="canvas-card-title">Capulin Sunset No. 1<br><em>15″ × 30″ × 1.5″</em></h3>
+          <h3 class="canvas-card-title">Capulin Sunset No. 1<br><em id="cs-size-label">15″ × 30″</em></h3>
         </div>
         <p class="canvas-card-meta">
-          Gallery Wrap Canvas · 1.5″ Deep<br>
           2026 Music from Angel Fire Official Season Artwork<br>
           Free US Shipping
         </p>
         <p class="canvas-card-desc">The volcano at last light — orange, teal, deep violet. Unframed editions ship direct from the ranch. Framed editions are artist framed at Prairie Punk Gallery with a floating frame, signed.</p>
-        <div style="display:flex; flex-direction:column; gap:.75rem; margin-top:.5rem;">
-          <div style="display:flex; align-items:center; gap:.75rem;">
-            <span style="font-family:'Cormorant Garamond',serif; font-size:.95rem; color:var(--dust); min-width:90px;">$350 · unsigned</span>
-            <a href="https://buy.stripe.com/28E28rdXeaRv3mk953b3q0e" class="btn-canvas-buy" style="flex:1; padding:.65rem 1rem;">Unframed</a>
+
+        <div class="cs-selector">
+          <div class="cs-step">
+            <span class="cs-step-label">Size</span>
+            <div class="cs-options" id="cs-size-options">
+              <button class="cs-opt-btn" data-size="12x24">12″ × 24″</button>
+              <button class="cs-opt-btn" data-size="15x30">15″ × 30″</button>
+              <button class="cs-opt-btn" data-size="24x48">24″ × 48″ — True Scale</button>
+            </div>
           </div>
-          <div style="display:flex; align-items:center; gap:.75rem;">
-            <span style="font-family:'Cormorant Garamond',serif; font-size:.95rem; color:var(--dust); min-width:90px;">$675 · signed</span>
-            <a href="https://buy.stripe.com/cNi9AT9GY8Jn6yw0yxb3q0f" class="btn-canvas-buy" style="flex:1; padding:.65rem 1rem; background:var(--rust-lt);">Framed</a>
+
+          <div class="cs-step" id="cs-medium-step" style="display:none;">
+            <span class="cs-step-label">Medium</span>
+            <div class="cs-options" id="cs-medium-options"></div>
           </div>
-          <a href="inquire.html?piece=Capulin Sunset No. 1 Print" class="btn-canvas-inquire">More Sizes Available — Inquire</a>
+
+          <div class="cs-step" id="cs-finish-step" style="display:none;">
+            <span class="cs-step-label">Finish</span>
+            <div class="cs-options" id="cs-finish-options">
+              <button class="cs-opt-btn" data-finish="unframed">Unframed</button>
+              <button class="cs-opt-btn" data-finish="framed">Framed &amp; Signed</button>
+            </div>
+          </div>
+
+          <div id="cs-summary" style="display:none; margin-top:.75rem;">
+            <div style="display:flex; align-items:center; gap:.75rem;">
+              <span id="cs-price-label" style="font-family:'Cormorant Garamond',serif; font-size:.95rem; color:var(--dust); min-width:90px;"></span>
+              <a href="#" id="cs-purchase-link" class="btn-canvas-buy" style="flex:1; padding:.65rem 1rem;" target="_blank" rel="noopener">Purchase</a>
+            </div>
+            <p id="cs-fine-print" style="font-family:'Cormorant Garamond',serif; font-size:.85rem; color:var(--dust); margin-top:.5rem;"></p>
+          </div>
         </div>
       </div>
     </div>
   </div>
 
+  <style>
+    .cs-selector { display:flex; flex-direction:column; gap:.85rem; margin-top:.5rem; }
+    .cs-step-label {
+      font-family:'Cormorant Garamond',serif;
+      font-size:.85rem;
+      letter-spacing:.05em;
+      text-transform:uppercase;
+      color:var(--dust);
+      display:block;
+      margin-bottom:.4rem;
+    }
+    .cs-options { display:flex; flex-wrap:wrap; gap:.5rem; }
+    .cs-opt-btn {
+      font-family:'Cormorant Garamond',serif;
+      font-size:.9rem;
+      background:var(--cream);
+      border:1px solid var(--line);
+      color:var(--dark);
+      padding:.5rem .9rem;
+      cursor:pointer;
+      transition:all .2s ease;
+    }
+    .cs-opt-btn:hover { border-color:var(--rust); }
+    .cs-opt-btn.selected {
+      background:var(--rust);
+      color:var(--bone);
+      border-color:var(--rust);
+    }
+  </style>
+
+  <script>
+  (function() {
+    var DATA = {
+      "12x24": {
+        label: "12″ × 24″",
+        mediums: {
+          giclee: {
+            label: "Giclée Paper",
+            note: "Archival giclée on fine art paper, hand-varnished when framed.",
+            unframed: { price: 150, link: "https://buy.stripe.com/4gMbJ17yQ5xb0a8epnb3q0g" },
+            framed:   { price: 350, link: "https://buy.stripe.com/14A6oH2ew0cR8GEgxvb3q0h" }
+          },
+          canvas: {
+            label: "Gallery Wrap Canvas",
+            note: "Stretched gallery wrap canvas, ready to hang.",
+            unframed: { price: 225, link: "https://buy.stripe.com/bJefZh2ew6Bfe0Y953b3q0i" },
+            framed:   { price: 500, link: "https://buy.stripe.com/8x2dR9g5m9NrbSQ80Zb3q0j" }
+          }
+        }
+      },
+      "15x30": {
+        label: "15″ × 30″",
+        mediums: {
+          canvas: {
+            label: "Gallery Wrap Canvas",
+            note: "Gallery Wrap Canvas · 1.5″ Deep",
+            unframed: { price: 350, link: "https://buy.stripe.com/28E28rdXeaRv3mk953b3q0e" },
+            framed:   { price: 675, link: "https://buy.stripe.com/cNi9AT9GY8Jn6yw0yxb3q0f" }
+          }
+        }
+      },
+      "24x48": {
+        label: "24″ × 48″ — True Original Scale",
+        mediums: {
+          canvas: {
+            label: "Gallery Wrap Canvas",
+            note: "Full-scale reproduction — same dimensions as the original painting.",
+            unframed: { price: 800, link: "https://buy.stripe.com/8x200j8CU7Fj6ywchfb3q0k" },
+            framed:   { price: 1300, link: "https://buy.stripe.com/9B65kDcTa2kZ8GEdljb3q0l" }
+          },
+          giclee: {
+            label: "Giclée Paper",
+            note: "Ships rolled in a protective tube. Hand-varnished and mounted when framed.",
+            unframed: { price: 575, link: "https://buy.stripe.com/eVqeVd9GY9Nr6yw1CBb3q0m" },
+            framed:   { price: 1175, link: "https://buy.stripe.com/6oU00jaL28Jn6yw4ONb3q0n" }
+          }
+        }
+      }
+    };
+
+    var selectedSize = null, selectedMedium = null, selectedFinish = null;
+
+    var sizeLabelEl = document.getElementById('cs-size-label');
+    var sizeOptionsEl = document.getElementById('cs-size-options');
+    var mediumStepEl = document.getElementById('cs-medium-step');
+    var mediumOptionsEl = document.getElementById('cs-medium-options');
+    var finishStepEl = document.getElementById('cs-finish-step');
+    var finishOptionsEl = document.getElementById('cs-finish-options');
+    var summaryEl = document.getElementById('cs-summary');
+    var priceLabelEl = document.getElementById('cs-price-label');
+    var purchaseLinkEl = document.getElementById('cs-purchase-link');
+    var finePrintEl = document.getElementById('cs-fine-print');
+
+    function highlight(container, attr, value) {
+      container.querySelectorAll('.cs-opt-btn').forEach(function(btn) {
+        btn.classList.toggle('selected', btn.getAttribute(attr) === value);
+      });
+    }
+
+    sizeOptionsEl.addEventListener('click', function(e) {
+      var btn = e.target.closest('.cs-opt-btn');
+      if (!btn) return;
+      selectedSize = btn.getAttribute('data-size');
+      highlight(sizeOptionsEl, 'data-size', selectedSize);
+      selectedMedium = null; selectedFinish = null;
+      finishStepEl.style.display = 'none';
+      summaryEl.style.display = 'none';
+      sizeLabelEl.textContent = DATA[selectedSize].label;
+
+      var mediums = DATA[selectedSize].mediums;
+      var keys = Object.keys(mediums);
+      mediumOptionsEl.innerHTML = '';
+      keys.forEach(function(key) {
+        var b = document.createElement('button');
+        b.className = 'cs-opt-btn';
+        b.setAttribute('data-medium', key);
+        b.textContent = mediums[key].label;
+        mediumOptionsEl.appendChild(b);
+      });
+      mediumStepEl.style.display = 'block';
+
+      if (keys.length === 1) {
+        selectedMedium = keys[0];
+        highlight(mediumOptionsEl, 'data-medium', selectedMedium);
+        finishStepEl.style.display = 'block';
+      }
+    });
+
+    mediumOptionsEl.addEventListener('click', function(e) {
+      var btn = e.target.closest('.cs-opt-btn');
+      if (!btn) return;
+      selectedMedium = btn.getAttribute('data-medium');
+      highlight(mediumOptionsEl, 'data-medium', selectedMedium);
+      selectedFinish = null;
+      summaryEl.style.display = 'none';
+      finishStepEl.style.display = 'block';
+    });
+
+    finishOptionsEl.addEventListener('click', function(e) {
+      var btn = e.target.closest('.cs-opt-btn');
+      if (!btn) return;
+      selectedFinish = btn.getAttribute('data-finish');
+      highlight(finishOptionsEl, 'data-finish', selectedFinish);
+
+      var mediumData = DATA[selectedSize].mediums[selectedMedium];
+      var finishData = mediumData[selectedFinish];
+
+      priceLabelEl.textContent = '$' + finishData.price.toLocaleString() + (selectedFinish === 'framed' ? ' · signed' : ' · unsigned');
+      purchaseLinkEl.href = finishData.link;
+      purchaseLinkEl.textContent = selectedFinish === 'framed' ? 'Framed' : 'Unframed';
+      purchaseLinkEl.style.background = selectedFinish === 'framed' ? 'var(--rust-lt)' : '';
+
+      finePrintEl.textContent = mediumData.note;
+      summaryEl.style.display = 'block';
+    });
+  })();
+  </script>
+
+  <div class="section-divider"></div>
+
+  <div class="series-section" style="margin-bottom:1.5rem;">
+    <div class="series-header">
+      <p class="series-eyebrow">Original Watercolor Studies</p>
+      <h2 class="series-title">Prairie Relics &amp; <em>Main Street</em></h2>
+    </div>
+  </div>
+
+  <div class="prints-grid" id="printsGrid">
   <div class="section-divider"></div>
 
   <div class="series-section" style="margin-bottom:1.5rem;">
