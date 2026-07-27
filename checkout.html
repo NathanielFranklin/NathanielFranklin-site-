@@ -126,7 +126,7 @@
 
     <div class="disclosure">
       <span>&#128666;</span>
-      <span>Crating and freight ship separately. I'll confirm the exact cost with you by email before that charge is made.</span>
+      <span>Crating and freight are billed separately. I'll confirm the exact cost with you by email before that charge is made.</span>
     </div>
 
     <form id="checkout-form">
@@ -187,7 +187,7 @@
   const pieceId = params.get('piece');
   const piece = CATALOG[pieceId];
 
-  const stripe = Stripe("pk_test_51Nud95DEo6cdzQWiTGIizq9J4esYQCzYCrO5xL9yNDGKmNqpYeVwwRkhfkjnWZ5gTXQcAnHtKR9MAxyZDx6p5hjG00QmRVfICv"); // FranklinFab account's publishable key (pk_...), safe to expose client-side
+  const stripe = Stripe("STRIPE_PUBLISHABLE_KEY_GOES_HERE"); // FranklinFab account's publishable key (pk_...), safe to expose client-side
   let elements;
   let currentOrderId;
 
@@ -210,38 +210,37 @@
     messageEl.className = '';
 
     try {
-      // Only pieceId and buyer/shipping info are sent — never a price.
-      const res = await fetch('/.netlify/functions/create-art-order', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          pieceId,
-          buyerName: document.getElementById('buyerName').value,
-          buyerEmail: document.getElementById('buyerEmail').value,
-          shippingAddress: {
-            line1: document.getElementById('line1').value,
-            city: document.getElementById('city').value,
-            state: document.getElementById('state').value,
-            postalCode: document.getElementById('postalCode').value,
-            country: 'US',
-          },
-        }),
-      });
-
-      const data = await res.json();
-      if (!res.ok) {
-        messageEl.textContent = data.error || 'Something went wrong. Please try again.';
-        messageEl.className = 'err';
-        submitBtn.disabled = false;
-        return;
-      }
-
-      currentOrderId = data.orderId;
-
-      // First submit only creates the order + shows the payment fields.
-      // If the Payment Element isn't mounted yet, mount it now and stop —
-      // the buyer reviews card details, then submits again to actually pay.
+      // Only the first submit creates the order — once the Payment Element
+      // is mounted, later submits go straight to confirming the payment,
+      // so we never create a second order/PaymentIntent out from under it.
       if (!elements) {
+        // Only pieceId and buyer/shipping info are sent — never a price.
+        const res = await fetch('/.netlify/functions/create-art-order', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            pieceId,
+            buyerName: document.getElementById('buyerName').value,
+            buyerEmail: document.getElementById('buyerEmail').value,
+            shippingAddress: {
+              line1: document.getElementById('line1').value,
+              city: document.getElementById('city').value,
+              state: document.getElementById('state').value,
+              postalCode: document.getElementById('postalCode').value,
+              country: 'US',
+            },
+          }),
+        });
+
+        const data = await res.json();
+        if (!res.ok) {
+          messageEl.textContent = data.error || 'Something went wrong. Please try again.';
+          messageEl.className = 'err';
+          submitBtn.disabled = false;
+          return;
+        }
+
+        currentOrderId = data.orderId;
         elements = stripe.elements({ clientSecret: data.clientSecret });
         const paymentElement = elements.create('payment');
         paymentElement.mount('#payment-element');
