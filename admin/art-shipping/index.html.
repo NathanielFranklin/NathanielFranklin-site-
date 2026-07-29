@@ -145,6 +145,7 @@
             </div>
             <div class="result" id="result-${order.orderId}"></div>
           ` : `<div class="order-meta">Shipping: ${order.shippingQuoteCents ? '$' + (order.shippingQuoteCents / 100).toFixed(2) : 'n/a'}</div>`}
+          <button style="background: transparent; border: 1px solid var(--mid); margin-top: 10px;" onclick="deleteOrder('${order.orderId}')">Delete order</button>
         `;
         container.appendChild(card);
       });
@@ -184,6 +185,25 @@
       } else {
         resultEl.textContent = data.error || 'Something went wrong.';
         resultEl.className = 'result err';
+      }
+    }
+    async function deleteOrder(orderId) {
+      if (!confirm('Delete this order permanently? This cannot be undone.')) return;
+      const secret = document.getElementById('adminSecret').value;
+
+      const res = await fetch('/.netlify/functions/delete-art-order', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-admin-secret': secret,
+        },
+        body: JSON.stringify({ orderId }),
+      });
+
+      if (res.ok) {
+        loadOrders();
+      } else {
+        alert('Could not delete order.');
       }
     }
   </script>
