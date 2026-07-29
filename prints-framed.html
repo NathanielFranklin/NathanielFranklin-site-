@@ -928,7 +928,7 @@
 
       const names = selected.map(cb => {
         const card = cb.closest('.print-card');
-        return card.querySelector('.card-title').textContent.trim();
+        return card.querySelector('.card-title').textContent.trim() + ' (framed)';
       }).join(', ');
 
       const linkKey = qty >= 5 ? 5 : qty;
