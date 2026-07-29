@@ -863,7 +863,7 @@
 
       priceLabelEl.textContent = '$' + finishData.price.toLocaleString() + (selectedFinish === 'framed' ? ' · signed' : ' · unsigned');
       purchaseLinkEl.href = finishData.link;
-      purchaseLinkEl.textContent = selectedFinish === 'framed' ? 'Framed' : 'Unframed';
+      purchaseLinkEl.textContent = 'Purchase — $' + finishData.price.toLocaleString();
       purchaseLinkEl.style.background = selectedFinish === 'framed' ? 'var(--rust-lt)' : '';
 
       finePrintEl.textContent = mediumData.note;
