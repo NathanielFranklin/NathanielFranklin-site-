@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Art Orders — Admin</title>
+<style>
+  :root {
+    --bone: #F2EDE4;
+    --dark: #1C1714;
+    --darker: #110E0C;
+    --rust: #8B3A1A;
+    --rust-lt: #B04A22;
+    --rust-pale: #C4724A;
+    --mid: #7A6E62;
+    --dust: #A89880;
+    --line: #D4CAB8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    background: var(--darker);
+    color: var(--bone);
+    font-family: 'Source Serif 4', Georgia, serif;
+    padding: 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    font-size: 1.6rem;
+    margin-bottom: 1.5rem;
+  }
+  .secret-row {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+  }
+  .secret-row input {
+    flex: 1;
+    background: var(--dark);
+    border: 1px solid var(--mid);
+    border-radius: 6px;
+    padding: 0.6rem 0.8rem;
+    color: var(--bone);
+    font-family: inherit;
+  }
+  .secret-row button, .order-card button {
+    background: var(--rust);
+    color: var(--bone);
+    border: none;
+    border-radius: 6px;
+    padding: 0.6rem 1.1rem;
+    font-family: inherit;
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+  .order-card {
+    background: var(--dark);
+    border: 1px solid #3a332c;
+    border-radius: 10px;
+    padding: 1.1rem 1.25rem;
+    margin-bottom: 1rem;
+  }
+  .order-title { font-family: 'Playfair Display', serif; font-size: 1.1rem; margin-bottom: 0.25rem; }
+  .order-meta { color: var(--dust); font-size: 0.85rem; margin-bottom: 0.75rem; }
+  .status-tag {
+    display: inline-block;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    background: #2a221c;
+    color: var(--rust-pale);
+    margin-bottom: 0.75rem;
+  }
+  .quote-row { display: flex; gap: 0.5rem; align-items: center; }
+  .quote-row input {
+    background: var(--darker);
+    border: 1px solid var(--mid);
+    border-radius: 6px;
+    padding: 0.5rem 0.7rem;
+    color: var(--bone);
+    font-family: inherit;
+    width: 140px;
+  }
+  .result { font-size: 0.85rem; margin-top: 0.6rem; }
+  .result.ok { color: #8fbf7a; }
+  .result.err { color: #d97a6a; }
+  #empty { color: var(--dust); }
+</style>
+</head>
+<body>
+  <h1>Art orders — shipping desk</h1>
+
+  <div class="secret-row">
+    <input type="password" id="adminSecret" placeholder="Admin key" />
+    <button onclick="loadOrders()">Load orders</button>
+  </div>
+
+  <div id="orders"></div>
+  <p id="empty" style="display:none;">No orders yet.</p>
+
+  <script>
+    async function loadOrders() {
+      const secret = document.getElementById('adminSecret').value;
+      const res = await fetch('/.netlify/functions/list-art-orders', {
+        headers: { 'x-admin-secret': secret }
+      });
+      const container = document.getElementById('orders');
+      const empty = document.getElementById('empty');
+      container.innerHTML = '';
+
+      if (!res.ok) {
+        container.innerHTML = '<p class="result err">Could not load orders. Check the admin key.</p>';
+        return;
+      }
+
+      const { orders } = await res.json();
+      if (!orders.length) {
+        empty.style.display = 'block';
+        return;
+      }
+      empty.style.display = 'none';
+
+      orders.forEach((order) => {
+        const card = document.createElement('div');
+        card.className = 'order-card';
+        const itemPrice = (order.itemPriceCents / 100).toFixed(2);
+        const needsQuote = order.status === 'paid_pending_shipping_quote';
+
+        card.innerHTML = `
+          <div class="status-tag">${order.status.replaceAll('_', ' ')}</div>
+          <div class="order-title">${order.pieceName}</div>
+          <div class="order-meta">
+            ${order.buyerName} &middot; ${order.buyerEmail}<br>
+            ${order.shippingAddress.city}, ${order.shippingAddress.state} ${order.shippingAddress.postalCode}<br>
+            Item paid: $${itemPrice} &middot; ${order.dimensions || ''}
+          </div>
+          ${needsQuote ? `
+            <div class="quote-row">
+              <input type="number" step="0.01" placeholder="Freight quote $" id="quote-${order.orderId}" />
+              <button onclick="chargeShipping('${order.orderId}')">Charge shipping</button>
+            </div>
+            <div class="result" id="result-${order.orderId}"></div>
+          ` : `<div class="order-meta">Shipping: ${order.shippingQuoteCents ? '$' + (order.shippingQuoteCents / 100).toFixed(2) : 'n/a'}</div>`}
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    async function chargeShipping(orderId) {
+      const secret = document.getElementById('adminSecret').value;
+      const quoteInput = document.getElementById('quote-' + orderId);
+      const resultEl = document.getElementById('result-' + orderId);
+      const dollars = parseFloat(quoteInput.value);
+
+      if (!dollars || dollars <= 0) {
+        resultEl.textContent = 'Enter a valid quote amount first.';
+        resultEl.className = 'result err';
+        return;
+      }
+
+      resultEl.textContent = 'Charging...';
+      resultEl.className = 'result';
+
+      const res = await fetch('/.netlify/functions/charge-art-shipping', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-admin-secret': secret,
+        },
+        body: JSON.stringify({
+          orderId,
+          shippingQuoteCents: Math.round(dollars * 100),
+        }),
+      });
+
+      const data = await res.json();
+      if (res.ok) {
+        resultEl.textContent = 'Charged successfully. Order updated.';
+        resultEl.className = 'result ok';
+      } else {
+        resultEl.textContent = data.error || 'Something went wrong.';
+        resultEl.className = 'result err';
+      }
+    }
+  </script>
+</body>
+</html>
