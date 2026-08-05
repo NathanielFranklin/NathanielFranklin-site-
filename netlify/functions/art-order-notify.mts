@@ -24,7 +24,7 @@ const stripe = new Stripe(process.env.ART_STRIPE_SECRET_KEY as string);
 
 const SENDGRID_API_KEY = process.env.SENDGRID_API_KEY as string; // already set — same one powering stays@ confirmations
 const NOTIFY_EMAIL = process.env.ORDER_NOTIFY_EMAIL as string; // new — where you want pinged
-const NOTIFY_FROM = process.env.SENDGRID_FROM_EMAIL || "stays@nathanielfranklin.com"; // reuses your existing verified sender
+const NOTIFY_FROM = process.env.ART_NOTIFY_FROM_EMAIL || "art@nathanielfranklin.com"; // dedicated var — SENDGRID_FROM_EMAIL is already claimed by the stays booking confirmation function and would collide
 
 export default async (req: Request, context: Context) => {
   const sig = req.headers.get("stripe-signature");
