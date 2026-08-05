@@ -69,7 +69,7 @@ async function handlePrintSale(session: Stripe.Checkout.Session) {
   const amount = ((session.amount_total ?? 0) / 100).toFixed(2);
   const buyerName = session.customer_details?.name || "unknown";
   const buyerEmail = session.customer_details?.email || "unknown";
-  const addr = session.shipping_details?.address;
+  const addr = (session as any).shipping_details?.address;
   const shipTo = addr
     ? `${addr.line1}${addr.line2 ? ", " + addr.line2 : ""}, ${addr.city}, ${addr.state} ${addr.postal_code}`
     : "no shipping address on file";
