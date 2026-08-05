@@ -272,6 +272,20 @@
       letter-spacing: 0.04em;
     }
 
+    .original-badge {
+      display: inline-block;
+      margin-top: 0.4rem;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 0.62rem;
+      letter-spacing: 0.14em;
+      color: var(--rust-pale);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(196,114,74,0.4);
+      padding-bottom: 1px;
+    }
+
+    .original-badge:hover { color: var(--bone); border-color: var(--bone); }
+
     /* CHECK INDICATOR */
     .check-indicator {
       position: absolute;
@@ -697,11 +711,11 @@
   <div class="pricing-banner">
     <p>Watercolor studies of the forgotten West — professionally framed, signed by the artist, and shipped free within the continental US.</p>
     <div class="tier-row">
-      <span class="tier-item"><strong>1 print</strong> — $175 </span>
-      <span class="tier-item"><strong>2 prints</strong> — $340 <span class="savings">save $10</span></span>
-      <span class="tier-item"><strong>3 prints</strong> — $495 <span class="savings">save $30</span></span>
-      <span class="tier-item"><strong>4 prints</strong> — $640 <span class="savings">save $60</span></span>
-      <span class="tier-item"><strong>5 or more</strong> — $150 ea <span class="savings">best value</span></span>
+      <span class="tier-item"><strong>1 print</strong> — $200 </span>
+      <span class="tier-item"><strong>2 prints</strong> — $390 <span class="savings">save $10</span></span>
+      <span class="tier-item"><strong>3 prints</strong> — $570 <span class="savings">save $30</span></span>
+      <span class="tier-item"><strong>4 prints</strong> — $740 <span class="savings">save $60</span></span>
+      <span class="tier-item"><strong>5 or more</strong> — $175 ea <span class="savings">best value</span></span>
     </div>
     <p style="margin-top:1rem; font-size:0.82rem; color:var(--mid); font-style:italic;">Free shipping within the continental US. International orders — <a href="inquire.html" style="color:var(--rust-pale); text-decoration:none;">reach out directly.</a></p>
   </div>
@@ -720,6 +734,7 @@
         <div class="card-info">
           <p class="card-title">Gano Elevator</p>
           <p class="card-series">Prairie Relics · Ardell, KS</p>
+          <a href="art.html?piece=original-gano-elevator" class="original-badge" onclick="event.stopPropagation()">Original Available →</a>
         </div>
         <div class="check-indicator">
           <svg width="12" height="9" viewBox="0 0 12 9" fill="none"><path d="M1 4L4.5 7.5L11 1" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -756,6 +771,7 @@
         <div class="card-info">
           <p class="card-title">International Truck</p>
           <p class="card-series">Prairie Relics · Rural NM</p>
+          <a href="art.html?piece=original-international-truck" class="original-badge" onclick="event.stopPropagation()">Original Available →</a>
         </div>
         <div class="check-indicator">
           <svg width="12" height="9" viewBox="0 0 12 9" fill="none"><path d="M1 4L4.5 7.5L11 1" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -774,6 +790,7 @@
         <div class="card-info">
           <p class="card-title">Left Behind (Blue Shoe)</p>
           <p class="card-series">Prairie Relics · Clayton, NM</p>
+          <a href="art.html?piece=original-left-behind" class="original-badge" onclick="event.stopPropagation()">Original Available →</a>
         </div>
         <div class="check-indicator">
           <svg width="12" height="9" viewBox="0 0 12 9" fill="none"><path d="M1 4L4.5 7.5L11 1" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -811,6 +828,7 @@
         <div class="card-info">
           <p class="card-title">Phillips 66 Station</p>
           <p class="card-series">Main Street · Des Moines, NM</p>
+          <a href="art.html?piece=original-phillips-66" class="original-badge" onclick="event.stopPropagation()">Original Available →</a>
         </div>
         <div class="check-indicator">
           <svg width="12" height="9" viewBox="0 0 12 9" fill="none"><path d="M1 4L4.5 7.5L11 1" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -873,20 +891,20 @@
   <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
     // PRICING TIERS
     function pricePerPrint(qty) {
-      if (qty >= 5) return 150;
-      if (qty === 4) return 160;
-      if (qty === 3) return 165;
-      if (qty === 2) return 170;
-      return 175;
+      if (qty >= 5) return 175;
+      if (qty === 4) return 185;
+      if (qty === 3) return 190;
+      if (qty === 2) return 195;
+      return 200;
     }
 
     function nextTierMessage(qty) {
       if (qty === 0) return '';
-      if (qty === 1) return 'Add 1 more — drop to $170 each';
-      if (qty === 2) return 'Add 1 more — drop to $165 each';
-      if (qty === 3) return 'Add 1 more — drop to $160 each';
-      if (qty === 4) return 'Add 1 more — drop to $150 each';
-      return 'Best rate — $150 each';
+      if (qty === 1) return 'Add 1 more — drop to $195 each';
+      if (qty === 2) return 'Add 1 more — drop to $190 each';
+      if (qty === 3) return 'Add 1 more — drop to $185 each';
+      if (qty === 4) return 'Add 1 more — drop to $175 each';
+      return 'Best rate — $175 each';
     }
 
     const STRIPE_LINKS = {

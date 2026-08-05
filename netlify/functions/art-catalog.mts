@@ -86,4 +86,40 @@ export const ART_CATALOG: Record<string, ArtCatalogItem> = {
   // The Chopper (price on request) and Capulin Sunset No. 1 (silent auction)
   // intentionally have no entry here — they stay on the Inquire/Auction Info
   // flow rather than getting an instant "Buy" button.
+
+  // --- Prairie Relics & Abandoned Mainstreet originals -------------------
+  // 8x8 signed, framed watercolor originals on 140lb archival watercolor
+  // paper. Small/light enough to ship parcel with cost baked into price,
+  // no separate freight quote needed. Starting with 4 pieces live; more
+  // added manually here as they're ready — intentionally NOT listing every
+  // piece in the print series at once, to keep "original available" a real
+  // signal rather than implying unlimited stock.
+  "original-gano-elevator": {
+    pieceId: "original-gano-elevator",
+    pieceName: "Gano Elevator (Original)",
+    priceCents: 55000,
+    dimensions: "Watercolor on 140lb archival watercolor paper, 8 x 8 in, signed, framed",
+    shippingMethod: "parcel",
+  },
+  "original-international-truck": {
+    pieceId: "original-international-truck",
+    pieceName: "International Truck (Original)",
+    priceCents: 55000,
+    dimensions: "Watercolor on 140lb archival watercolor paper, 8 x 8 in, signed, framed",
+    shippingMethod: "parcel",
+  },
+  "original-left-behind": {
+    pieceId: "original-left-behind",
+    pieceName: "Left Behind (Blue Shoe) (Original)",
+    priceCents: 55000,
+    dimensions: "Watercolor on 140lb archival watercolor paper, 8 x 8 in, signed, framed",
+    shippingMethod: "parcel",
+  },
+  "original-phillips-66": {
+    pieceId: "original-phillips-66",
+    pieceName: "Phillips 66 Station (Original)",
+    priceCents: 55000,
+    dimensions: "Watercolor on 140lb archival watercolor paper, 8 x 8 in, signed, framed",
+    shippingMethod: "parcel",
+  },
 };
