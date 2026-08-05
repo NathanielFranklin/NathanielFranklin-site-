@@ -124,9 +124,9 @@
       <span id="piece-price">—</span>
     </div>
 
-    <div class="disclosure">
+    <div class="disclosure" id="disclosure">
       <span>&#128666;</span>
-      <span>Taxes will be added at checkout. Crating and shipping charges are billed separately. We will confirm the cost with you by email before that charge is made.</span>
+      <span id="disclosure-text">Taxes will be added at checkout. Crating and shipping charges are billed separately. We will confirm the cost with you by email before that charge is made.</span>
     </div>
 
     <form id="checkout-form">
@@ -163,7 +163,7 @@
 
   <div id="success-screen">
     <h2>Payment received</h2>
-    <p>Your piece is confirmed. I'll be in touch by email with a crating and freight quote before that charge is made — nothing further will be charged until you've seen and agreed to that amount.</p>
+    <p id="success-text">Your piece is confirmed. I'll be in touch by email with a crating and freight quote before that charge is made — nothing further will be charged until you've seen and agreed to that amount.</p>
   </div>
 
 </div>
@@ -172,15 +172,19 @@
   // Display-only catalog — keep in sync with netlify/functions/art-catalog.mts.
   // The actual charge amount always comes from that server-side file, not here.
   const CATALOG = {
-    "illuminated-forms-1": { name: "Illuminated Forms I: Shadow and Light", price: "$6,500", dims: "Reclaimed steel, backlit, 44 x 26 x 5 in" },
-    "illuminated-forms-2": { name: "Illuminated Forms II: Vanity", price: "$6,500", dims: "Hand-carved, cast, backlit, no reflection" },
-    "illuminated-forms-3": { name: "Illuminated Forms III: Resonance", price: "$3,200", dims: "Reclaimed wood, backlit, 60 x 12 x 4 in" },
-    "illuminated-forms-4": { name: "Illuminated Forms IV: Vanity's Echo", price: "$4,800", dims: "Wood, steel, LED, freestanding, 12 x 12 x 48 in" },
-    "illuminated-forms-5": { name: "Illuminated Forms V: Vanity's Curves", price: "$1,800", dims: "Reclaimed wood, backlit, 12 x 60 x 4 in" },
-    "fire-in-the-sky": { name: "Fire in the Sky", price: "$11,500", dims: "Acrylic, 4-panel, 22 x 120 in" },
-    "atoll": { name: "Atoll", price: "$8,500", dims: "Acrylic on canvas, 36 x 96 in" },
-    "sexy": { name: "Sexy", price: "$7,500", dims: "Welded stainless steel, burnished, custom pedestal" },
-    "capulin-stone-table-1": { name: "Capulin Stone Table No. 1", price: "$3,800", dims: "Iron sandstone, hand-fabricated steel, 24H x 28L x 12W in, approx. 200 lbs" },
+    "illuminated-forms-1": { name: "Illuminated Forms I: Shadow and Light", price: "$6,500", dims: "Reclaimed steel, backlit, 44 x 26 x 5 in", shipping: "freight_blanket" },
+    "illuminated-forms-2": { name: "Illuminated Forms II: Vanity", price: "$6,500", dims: "Hand-carved, cast, backlit, no reflection", shipping: "freight_blanket" },
+    "illuminated-forms-3": { name: "Illuminated Forms III: Resonance", price: "$3,200", dims: "Reclaimed wood, backlit, 60 x 12 x 4 in", shipping: "freight_blanket" },
+    "illuminated-forms-4": { name: "Illuminated Forms IV: Vanity's Echo", price: "$4,800", dims: "Wood, steel, LED, freestanding, 12 x 12 x 48 in", shipping: "freight_blanket" },
+    "illuminated-forms-5": { name: "Illuminated Forms V: Vanity's Curves", price: "$1,800", dims: "Reclaimed wood, backlit, 12 x 60 x 4 in", shipping: "freight_blanket" },
+    "fire-in-the-sky": { name: "Fire in the Sky", price: "$11,500", dims: "Acrylic, 4-panel, 22 x 120 in", shipping: "freight_crated" },
+    "atoll": { name: "Atoll", price: "$8,500", dims: "Acrylic on canvas, 36 x 96 in", shipping: "freight_crated" },
+    "sexy": { name: "Sexy", price: "$7,500", dims: "Welded stainless steel, burnished, custom pedestal", shipping: "freight_crated" },
+    "capulin-stone-table-1": { name: "Capulin Stone Table No. 1", price: "$3,800", dims: "Iron sandstone, hand-fabricated steel, 24H x 28L x 12W in, approx. 200 lbs", shipping: "freight_crated" },
+    "original-gano-elevator": { name: "Gano Elevator (Original)", price: "$550", dims: "Watercolor on 140lb archival watercolor paper, 8 x 8 in, signed, framed", shipping: "parcel" },
+    "original-international-truck": { name: "International Truck (Original)", price: "$550", dims: "Watercolor on 140lb archival watercolor paper, 8 x 8 in, signed, framed", shipping: "parcel" },
+    "original-left-behind": { name: "Left Behind (Blue Shoe) (Original)", price: "$550", dims: "Watercolor on 140lb archival watercolor paper, 8 x 8 in, signed, framed", shipping: "parcel" },
+    "original-phillips-66": { name: "Phillips 66 Station (Original)", price: "$550", dims: "Watercolor on 140lb archival watercolor paper, 8 x 8 in, signed, framed", shipping: "parcel" },
   };
 
   const params = new URLSearchParams(window.location.search);
@@ -199,6 +203,17 @@
     document.getElementById('piece-dimensions').textContent = piece.dims;
     document.getElementById('piece-price').textContent = piece.price;
     document.getElementById('btn-price').textContent = piece.price;
+
+    // Parcel-shipped pieces (small, light — shipping baked into price)
+    // skip the two-charge freight-quote flow entirely. Only
+    // freight_blanket/freight_crated pieces get the "billed separately"
+    // disclosure and follow-up-quote messaging.
+    if (piece.shipping === 'parcel') {
+      document.getElementById('disclosure-text').textContent =
+        'Taxes will be added at checkout. Free US shipping is included — nothing further will be charged.';
+      document.getElementById('success-text').textContent =
+        "Your piece is confirmed and will ship free within the continental US. A confirmation email is on its way — nothing further will be charged.";
+    }
   }
 
   document.getElementById('checkout-form').addEventListener('submit', async (e) => {
