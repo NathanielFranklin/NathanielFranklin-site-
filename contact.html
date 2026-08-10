@@ -425,14 +425,52 @@
 
   <div class="page-wrap">
 
-    <h1 class="page-title">The best way to reach me<br><em>is directly.</em></h1>
-    <p class="page-sub">Whether it's a question about the art, a stay, or anything else — I read every message personally and respond the same day, usually within a few hours.</p>
+    <h1 class="page-title" id="pageTitle">The best way to reach me<br><em>is directly.</em></h1>
+    <p class="page-sub" id="pageSub">Whether it's a question about the art, a stay, or anything else — I read every message personally and respond the same day, usually within a few hours.</p>
+
+    <div id="piecePreview" class="piece-preview" style="display:none;"></div>
+
+    <form id="inquiryForm" class="inquiry-form">
+      <div class="field">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" required placeholder="Your name" />
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required placeholder="you@example.com" />
+      </div>
+      <div class="field">
+        <label for="topic">What's this about?</label>
+        <select id="topic" name="topic" required>
+          <option value="" disabled selected>Choose one</option>
+          <option value="art">The Art</option>
+          <option value="stay">A Stay</option>
+          <option value="other">Something Else</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="piece">Reference (optional)</label>
+        <input type="text" id="piece" name="piece" placeholder="A specific piece, print, or booking" />
+      </div>
+      <div class="field">
+        <label for="message">Message</label>
+        <textarea id="message" name="message" required placeholder="Tell me what's on your mind"></textarea>
+      </div>
+      <button type="submit" class="btn-submit" id="submitBtn">Send Message</button>
+      <p id="formError" style="display:none; color:#d97a6a; font-size:.85rem; margin-top:.5rem;"></p>
+    </form>
+
+    <div id="successMsg" class="success-msg" style="display:none;">
+      <p>Thank you — your message is on its way. I read every note personally, and I'll be in touch soon.</p>
+      <p class="sig">— Nathaniel</p>
+    </div>
 
     <div class="contact-options">
-      <a href="mailto:nathanielfranklin@mac.com" class="contact-option">
-        <span class="contact-label">Email</span>
-        <span class="contact-value">nathanielfranklin@mac.com</span>
-      </a>
+      <div class="contact-option" style="cursor:default;">
+        <span class="contact-label">Prefer email?</span>
+        <span class="contact-value" style="font-size:1rem;">Art &amp; originals — <a href="mailto:art@nathanielfranklin.com" style="color:var(--rust-pale);">art@nathanielfranklin.com</a></span>
+        <span class="contact-value" style="font-size:1rem;">Stays &amp; the ranch — <a href="mailto:stays@nathanielfranklin.com" style="color:var(--rust-pale);">stays@nathanielfranklin.com</a></span>
+      </div>
     </div>
 
   </div>
@@ -492,6 +530,7 @@
 
     if (piece) {
       document.getElementById('piece').value = piece;
+      document.getElementById('topic').value = 'art'; // every entry in PIECES is art-business context
 
       const data = PIECES[piece] || {};
 
@@ -539,6 +578,46 @@
       document.getElementById('inquiryForm').style.display = 'none';
       document.getElementById('successMsg').style.display = 'block';
     }
+
+    document.getElementById('inquiryForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const submitBtn = document.getElementById('submitBtn');
+      const errorEl = document.getElementById('formError');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending…';
+      errorEl.style.display = 'none';
+
+      try {
+        const res = await fetch('/.netlify/functions/send-inquiry', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: document.getElementById('name').value,
+            email: document.getElementById('email').value,
+            topic: document.getElementById('topic').value,
+            piece: document.getElementById('piece').value,
+            message: document.getElementById('message').value,
+          }),
+        });
+
+        if (!res.ok) {
+          const data = await res.json().catch(() => ({}));
+          errorEl.textContent = data.error || 'Something went wrong. Please try again, or email directly using the addresses below.';
+          errorEl.style.display = 'block';
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Send Message';
+          return;
+        }
+
+        document.getElementById('inquiryForm').style.display = 'none';
+        document.getElementById('successMsg').style.display = 'block';
+      } catch (err) {
+        errorEl.textContent = 'Something went wrong. Please try again, or email directly using the addresses below.';
+        errorEl.style.display = 'block';
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Send Message';
+      }
+    });
   </script>
 
 </body>
