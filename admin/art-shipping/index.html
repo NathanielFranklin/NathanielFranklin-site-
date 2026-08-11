@@ -129,6 +129,7 @@
         card.className = 'order-card';
         const itemPrice = (order.itemPriceCents / 100).toFixed(2);
         const needsQuote = order.status === 'paid_pending_shipping_quote';
+        const isStuck = order.status === 'awaiting_payment';
 
         card.innerHTML = `
           <div class="status-tag">${order.status.replaceAll('_', ' ')}</div>
@@ -139,7 +140,15 @@
             ${order.shippingAddress.city}, ${order.shippingAddress.state} ${order.shippingAddress.postalCode}<br>
             Item paid: $${itemPrice} &middot; ${order.dimensions || ''}
           </div>
-          ${needsQuote ? `
+          ${isStuck ? `
+            <div class="result err" style="margin-bottom:0.6rem;">
+              Stuck at "awaiting payment" — verify this PaymentIntent shows
+              "succeeded" in Stripe before finalizing. This checks Stripe again
+              itself before doing anything, but confirm first regardless.
+            </div>
+            <button onclick="finalizeOrder('${order.orderId}')">Verify &amp; finalize order</button>
+            <div class="result" id="result-${order.orderId}"></div>
+          ` : needsQuote ? `
             <div class="quote-row">
               <input type="number" step="0.01" placeholder="Freight quote $" id="quote-${order.orderId}" />
               <button onclick="chargeShipping('${order.orderId}')">Charge shipping</button>
@@ -150,6 +159,56 @@
         `;
         container.appendChild(card);
       });
+    }
+
+    async function finalizeOrder(orderId) {
+      const resultEl = document.getElementById('result-' + orderId);
+      resultEl.textContent = 'Verifying with Stripe and finalizing...';
+      resultEl.className = 'result';
+
+      // Re-fetch the order to get its PaymentIntent ID fresh — the order
+      // list in memory could theoretically be stale by the time this is
+      // clicked, and store-art-order.mts needs the exact paymentIntentId
+      // to cross-check against what's on file for this order.
+      const secret = document.getElementById('adminSecret').value;
+      const listRes = await fetch('/.netlify/functions/list-art-orders', {
+        headers: { 'x-admin-secret': secret }
+      });
+      if (!listRes.ok) {
+        resultEl.textContent = 'Could not re-verify order — try reloading orders first.';
+        resultEl.className = 'result err';
+        return;
+      }
+      const { orders: freshOrders } = await listRes.json();
+      const order = freshOrders.find((o) => o.orderId === orderId);
+      if (!order || !order.itemPaymentIntentId) {
+        resultEl.textContent = 'No PaymentIntent on file for this order — cannot finalize.';
+        resultEl.className = 'result err';
+        return;
+      }
+
+      // store-art-order.mts independently re-verifies against Stripe
+      // (paymentIntent.status === "succeeded") before doing anything —
+      // this call can't finalize an order that hasn't actually been paid,
+      // no matter what's clicked here.
+      const res = await fetch('/.netlify/functions/store-art-order', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          orderId,
+          paymentIntentId: order.itemPaymentIntentId,
+        }),
+      });
+
+      const data = await res.json().catch(() => ({}));
+      if (res.ok) {
+        resultEl.textContent = 'Finalized. Buyer confirmation and seller alert sent.';
+        resultEl.className = 'result ok';
+        setTimeout(loadOrders, 1500);
+      } else {
+        resultEl.textContent = data.error || 'Could not finalize — check Stripe directly.';
+        resultEl.className = 'result err';
+      }
     }
 
     async function chargeShipping(orderId) {
