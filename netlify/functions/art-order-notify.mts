@@ -81,9 +81,14 @@ async function handleOriginalSale(paymentIntent: Stripe.PaymentIntent) {
   const isParcel = order.shippingMethod === "parcel";
 
   await sendNotification({
-    subject: `Original sold — $${amount} — ${order.pieceName}`,
+    subject: `[Backup confirmation] Original sold — $${amount} — ${order.pieceName}`,
     body:
       `Original artwork sold.\n\n` +
+      `(This is the redundant webhook-based confirmation — you should also ` +
+      `receive a separate, fuller order email from art@nathanielfranklin.com ` +
+      `for this same sale. Two emails, one order — this exists as a backup ` +
+      `in case that one doesn't arrive. A separate scheduled check watches ` +
+      `for orders that get stuck instead — see check-stuck-orders.mts.)\n\n` +
       `Piece: ${order.pieceName}\n` +
       `Amount: $${amount}\n` +
       `Buyer: ${order.buyerName} <${order.buyerEmail}>\n` +
