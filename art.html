@@ -791,6 +791,34 @@
 
     .nav-sig-wrap { display: flex; flex-direction: column; gap: 0.15rem; }
     .nav-tagline { font-family: 'Cormorant Garamond', serif; font-size: 0.75rem; font-weight: 300; font-style: italic; letter-spacing: 0.12em; color: #F2EDE4; white-space: nowrap; padding-left: 1px; }
+
+    .cs-selector { display:flex; flex-direction:column; gap:.85rem; margin-top:.5rem; }
+    .cs-step-label {
+      font-family:'Cormorant Garamond',serif;
+      font-size:.85rem;
+      letter-spacing:.05em;
+      text-transform:uppercase;
+      color:var(--dust);
+      display:block;
+      margin-bottom:.4rem;
+    }
+    .cs-options { display:flex; flex-wrap:wrap; gap:.5rem; }
+    .cs-opt-btn {
+      font-family:'Cormorant Garamond',serif;
+      font-size:.9rem;
+      background:var(--cream);
+      border:1px solid var(--line);
+      color:var(--dark);
+      padding:.5rem .9rem;
+      cursor:pointer;
+      transition:all .2s ease;
+    }
+    .cs-opt-btn:hover { border-color:var(--rust); }
+    .cs-opt-btn.selected {
+      background:var(--rust);
+      color:var(--bone);
+      border-color:var(--rust);
+    }
   </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-8NTZNGH9ER"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-8NTZNGH9ER');</script></head>
 
@@ -921,14 +949,52 @@
           <p class="card-category">Acrylic on Canvas · 24″ × 36″ · Original</p>
           <h3 class="card-title">Capulin Sunset No. 1</h3>
           <p class="card-desc">The volcano at last light — orange, teal, deep violet. Textured surface. The sky over this land does not repeat itself.</p>
-          <p style="font-family:'Bebas Neue',sans-serif; font-size:.65rem; letter-spacing:.18em; color:var(--rust-pale); margin-bottom:.5rem;">2026 Music from Angel Fire · Official Season Artwork</p>
-          <p style="font-family:'Bebas Neue',sans-serif; font-size:.65rem; letter-spacing:.18em; color:var(--dust); margin-bottom:.75rem;">Original available via Music from Angel Fire silent auction · Summer 2026</p>
+          <div id="capulinFestivalBanner" style="padding:1rem 1.1rem; background:var(--rust); border-left:3px solid var(--bone); margin-bottom:.75rem;">
+            <p style="font-family:'Bebas Neue',sans-serif; font-size:.65rem; letter-spacing:.2em; color:var(--bone); margin-bottom:.35rem;">2026 Music from Angel Fire · Official Festival Artwork</p>
+            <p style="font-family:'Cormorant Garamond',serif; font-size:.92rem; color:rgba(242,237,228,0.9); line-height:1.5; margin-bottom:.5rem;">Bidding is open now — starts at <strong>$4,800</strong>, $100 increments, closes <strong>12:00pm Wed, Aug 26</strong>. Winner announced at the final concert, if they choose.</p>
+            <p style="font-family:'Cormorant Garamond',serif; font-size:.88rem; color:rgba(242,237,228,0.85); line-height:1.5;">To bid: call the festival office at <a href="tel:5753773233" style="color:var(--bone); text-decoration:underline;">575-377-3233</a> or email <a href="mailto:info@musicfromangelfire.org" style="color:var(--bone); text-decoration:underline;">info@musicfromangelfire.org</a></p>
+            <p id="capulinCountdown" style="font-family:'Bebas Neue',sans-serif; font-size:.78rem; letter-spacing:.08em; color:var(--bone); margin-top:.6rem; padding-top:.6rem; border-top:1px solid rgba(242,237,228,0.2);"></p>
+          </div>
           <div class="card-footer" style="flex-direction:column; align-items:stretch; gap:.5rem;">
             <div style="display:flex; align-items:center; justify-content:space-between; gap:.75rem;">
-              <span class="card-price por">Original — Auction</span>
-              <a href="inquire.html?piece=Capulin Sunset No. 1" class="btn btn-primary">Auction Info</a>
+              <span class="card-price por" id="capulinPriceLabel">Original — Auction</span>
+              <a href="https://musicfromangelfire.org/" target="_blank" rel="noopener" class="btn btn-primary" id="capulinAuctionBtn">Auction Info</a>
             </div>
-            <a href="prints.html#capulin-sunset" class="btn btn-ghost" style="text-align:center; font-size:.68rem;">Canvas Prints from $350 →</a>
+            <button type="button" id="csToggle" class="btn btn-ghost" style="text-align:center; font-size:.68rem; cursor:pointer; width:100%; border:1px solid rgba(196,114,74,0.4); background:transparent; color:var(--rust-pale); padding:.65rem 1rem;">Canvas Prints from $350 — Choose Size &amp; Finish →</button>
+
+            <div id="csWidget" style="display:none; margin-top:.5rem; padding-top:1rem; border-top:1px solid rgba(212,202,184,.1);">
+              <div class="cs-selector">
+                <div class="cs-step">
+                  <span class="cs-step-label">Size</span>
+                  <div class="cs-options" id="cs-size-options">
+                    <button class="cs-opt-btn" data-size="12x24">12″ × 24″</button>
+                    <button class="cs-opt-btn" data-size="15x30">15″ × 30″</button>
+                    <button class="cs-opt-btn" data-size="24x48">24″ × 48″ — True Scale</button>
+                  </div>
+                </div>
+
+                <div class="cs-step" id="cs-medium-step" style="display:none;">
+                  <span class="cs-step-label">Medium</span>
+                  <div class="cs-options" id="cs-medium-options"></div>
+                </div>
+
+                <div class="cs-step" id="cs-finish-step" style="display:none;">
+                  <span class="cs-step-label">Finish</span>
+                  <div class="cs-options" id="cs-finish-options">
+                    <button class="cs-opt-btn" data-finish="unframed">Unframed</button>
+                    <button class="cs-opt-btn" data-finish="framed">Framed &amp; Signed</button>
+                  </div>
+                </div>
+
+                <div id="cs-summary" style="display:none; margin-top:.75rem;">
+                  <div style="display:flex; align-items:center; gap:.75rem;">
+                    <span id="cs-price-label" style="font-family:'Cormorant Garamond',serif; font-size:.95rem; color:var(--dust); min-width:90px;"></span>
+                    <a href="#" id="cs-purchase-link" class="btn btn-primary" style="flex:1; text-align:center; padding:.65rem 1rem;" target="_blank" rel="noopener">Purchase</a>
+                  </div>
+                  <p id="cs-fine-print" style="font-family:'Cormorant Garamond',serif; font-size:.85rem; color:var(--dust); margin-top:.5rem;"></p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -1414,5 +1480,186 @@
     });
   </script>
 
+  <script>
+  (function() {
+    var DATA = {
+      "12x24": {
+        label: "12″ × 24″",
+        mediums: {
+          giclee: {
+            label: "Giclée Paper",
+            note: "Archival giclée on fine art paper, hand-varnished when framed.",
+            unframed: { price: 150, link: "https://buy.stripe.com/4gMbJ17yQ5xb0a8epnb3q0g" },
+            framed:   { price: 350, link: "https://buy.stripe.com/14A6oH2ew0cR8GEgxvb3q0h" }
+          },
+          canvas: {
+            label: "Gallery Wrap Canvas",
+            note: "Stretched gallery wrap canvas, ready to hang.",
+            unframed: { price: 225, link: "https://buy.stripe.com/bJefZh2ew6Bfe0Y953b3q0i" },
+            framed:   { price: 500, link: "https://buy.stripe.com/8x2dR9g5m9NrbSQ80Zb3q0j" }
+          }
+        }
+      },
+      "15x30": {
+        label: "15″ × 30″",
+        mediums: {
+          canvas: {
+            label: "Gallery Wrap Canvas",
+            note: "Gallery Wrap Canvas · 1.5″ Deep",
+            unframed: { price: 350, link: "https://buy.stripe.com/28E28rdXeaRv3mk953b3q0e" },
+            framed:   { price: 675, link: "https://buy.stripe.com/cNi9AT9GY8Jn6yw0yxb3q0f" }
+          }
+        }
+      },
+      "24x48": {
+        label: "24″ × 48″ — True Original Scale",
+        mediums: {
+          canvas: {
+            label: "Gallery Wrap Canvas",
+            note: "Full-scale reproduction — same dimensions as the original painting.",
+            unframed: { price: 800, link: "https://buy.stripe.com/8x200j8CU7Fj6ywchfb3q0k" },
+            framed:   { price: 1400, link: "https://buy.stripe.com/8x2eVd9GY1gV5us0yxb3q0o" }
+          },
+          giclee: {
+            label: "Giclée Paper",
+            note: "Ships in flat box, framed and ready to hang",
+            unframed: { price: 575, link: "https://buy.stripe.com/eVqeVd9GY9Nr6yw1CBb3q0m" },
+            framed:   { price: 1275, link: "https://buy.stripe.com/8x200j4mE8Jne0Yepnb3q0p" }
+          }
+        }
+      }
+    };
+
+    var selectedSize = null, selectedMedium = null, selectedFinish = null;
+
+    var sizeOptionsEl = document.getElementById('cs-size-options');
+    var mediumStepEl = document.getElementById('cs-medium-step');
+    var mediumOptionsEl = document.getElementById('cs-medium-options');
+    var finishStepEl = document.getElementById('cs-finish-step');
+    var finishOptionsEl = document.getElementById('cs-finish-options');
+    var summaryEl = document.getElementById('cs-summary');
+    var priceLabelEl = document.getElementById('cs-price-label');
+    var purchaseLinkEl = document.getElementById('cs-purchase-link');
+    var finePrintEl = document.getElementById('cs-fine-print');
+    var toggleBtn = document.getElementById('csToggle');
+    var widgetEl = document.getElementById('csWidget');
+
+    // Auction close check — once bidding closes, swap the banner/button to
+    // a SOLD state and push attention toward prints instead of removing
+    // the story entirely. Update this date if the festival ever changes it.
+    var AUCTION_CLOSE = new Date('2026-08-26T12:00:00-06:00');
+    var festivalBanner = document.getElementById('capulinFestivalBanner');
+    var priceLabel = document.getElementById('capulinPriceLabel');
+    var auctionBtn = document.getElementById('capulinAuctionBtn');
+    var countdownEl = document.getElementById('capulinCountdown');
+
+    function showSoldState() {
+      festivalBanner.innerHTML =
+        '<p style="font-family:\'Bebas Neue\',sans-serif; font-size:.65rem; letter-spacing:.2em; color:var(--bone); margin-bottom:.35rem;">2026 Music from Angel Fire · Official Festival Artwork</p>' +
+        '<p style="font-family:\'Cormorant Garamond\',serif; font-size:.92rem; color:rgba(242,237,228,0.9); line-height:1.5;">This original has been auctioned and sold — thank you to everyone who bid. Prints and canvas editions remain available below.</p>';
+      if (priceLabel) priceLabel.textContent = 'Original — SOLD';
+      if (auctionBtn) auctionBtn.style.display = 'none';
+      if (toggleBtn) {
+        toggleBtn.style.background = 'var(--rust)';
+        toggleBtn.style.color = 'var(--bone)';
+        toggleBtn.style.borderColor = 'var(--rust)';
+      }
+    }
+
+    function updateCountdown() {
+      if (!countdownEl) return;
+      var msLeft = AUCTION_CLOSE - new Date();
+      if (msLeft <= 0) {
+        clearInterval(countdownTimer);
+        showSoldState();
+        return;
+      }
+      var totalMinutes = Math.floor(msLeft / 60000);
+      var days = Math.floor(totalMinutes / 1440);
+      var hours = Math.floor((totalMinutes % 1440) / 60);
+      var minutes = totalMinutes % 60;
+      countdownEl.textContent = 'Bidding closes in ' + days + 'd ' + hours + 'h ' + minutes + 'm';
+    }
+
+    var countdownTimer;
+    if (festivalBanner) {
+      if (new Date() >= AUCTION_CLOSE) {
+        showSoldState();
+      } else {
+        updateCountdown();
+        countdownTimer = setInterval(updateCountdown, 60000);
+      }
+    }
+
+    toggleBtn.addEventListener('click', function() {
+      var showing = widgetEl.style.display === 'block';
+      widgetEl.style.display = showing ? 'none' : 'block';
+      toggleBtn.textContent = showing
+        ? 'Canvas Prints from $350 — Choose Size & Finish →'
+        : 'Hide Options ↑';
+    });
+
+    function highlight(container, attr, value) {
+      container.querySelectorAll('.cs-opt-btn').forEach(function(btn) {
+        btn.classList.toggle('selected', btn.getAttribute(attr) === value);
+      });
+    }
+
+    sizeOptionsEl.addEventListener('click', function(e) {
+      var btn = e.target.closest('.cs-opt-btn');
+      if (!btn) return;
+      selectedSize = btn.getAttribute('data-size');
+      highlight(sizeOptionsEl, 'data-size', selectedSize);
+      selectedMedium = null; selectedFinish = null;
+      finishStepEl.style.display = 'none';
+      summaryEl.style.display = 'none';
+
+      var mediums = DATA[selectedSize].mediums;
+      var keys = Object.keys(mediums);
+      mediumOptionsEl.innerHTML = '';
+      keys.forEach(function(key) {
+        var b = document.createElement('button');
+        b.className = 'cs-opt-btn';
+        b.setAttribute('data-medium', key);
+        b.textContent = mediums[key].label;
+        mediumOptionsEl.appendChild(b);
+      });
+      mediumStepEl.style.display = 'block';
+
+      if (keys.length === 1) {
+        selectedMedium = keys[0];
+        highlight(mediumOptionsEl, 'data-medium', selectedMedium);
+        finishStepEl.style.display = 'block';
+      }
+    });
+
+    mediumOptionsEl.addEventListener('click', function(e) {
+      var btn = e.target.closest('.cs-opt-btn');
+      if (!btn) return;
+      selectedMedium = btn.getAttribute('data-medium');
+      highlight(mediumOptionsEl, 'data-medium', selectedMedium);
+      selectedFinish = null;
+      summaryEl.style.display = 'none';
+      finishStepEl.style.display = 'block';
+    });
+
+    finishOptionsEl.addEventListener('click', function(e) {
+      var btn = e.target.closest('.cs-opt-btn');
+      if (!btn) return;
+      selectedFinish = btn.getAttribute('data-finish');
+      highlight(finishOptionsEl, 'data-finish', selectedFinish);
+
+      var mediumData = DATA[selectedSize].mediums[selectedMedium];
+      var finishData = mediumData[selectedFinish];
+
+      priceLabelEl.textContent = '$' + finishData.price.toLocaleString() + (selectedFinish === 'framed' ? ' · signed' : ' · unsigned');
+      purchaseLinkEl.href = finishData.link;
+      purchaseLinkEl.textContent = 'Purchase — $' + finishData.price.toLocaleString();
+
+      finePrintEl.textContent = mediumData.note;
+      summaryEl.style.display = 'block';
+    });
+  })();
+  </script>
 </body>
 </html>

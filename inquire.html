@@ -312,6 +312,36 @@
       .piece-thumb img { height: 200px; }
     }
 
+    /* FESTIVAL / AUCTION BANNER — deliberately bolder than the standard
+       piece-preview box so it reads as the lead, not a footnote */
+    .festival-banner {
+      padding: 1.75rem 2rem;
+      background: var(--rust);
+      border-left: 3px solid var(--bone);
+      margin-bottom: 1.5rem;
+    }
+    .festival-eyebrow {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: .75rem;
+      letter-spacing: .25em;
+      color: var(--bone);
+      margin-bottom: .5rem;
+    }
+    .festival-headline {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 400;
+      color: var(--bone);
+      margin-bottom: .6rem;
+      line-height: 1.25;
+    }
+    .festival-body {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      color: rgba(242,237,228,0.9);
+      line-height: 1.6;
+    }
+
     @media (max-width: 600px) {
       nav { padding: 1rem 1.25rem; }
       .nav-links { gap: 1.25rem; }
@@ -394,6 +424,7 @@
     <h1 class="page-title" id="pageTitle">You're one step away<br><em>from owning this piece</em></h1>
     <p class="page-sub" id="pageSub">This is an original, one-of-a-kind work. Once it's gone, it's gone. Please fill out the form below and I'll reach out personally — usually within a few hours — to get you everything you need to make it yours.</p>
 
+    <div id="festivalBanner" style="display:none;" class="festival-banner"></div>
     <div id="piecePreview" style="display:none; margin-bottom:2.5rem;"></div>
 
     <!-- NETLIFY FORM -->
@@ -489,7 +520,7 @@
       'The Chopper': { img: 'choppergallery.jpg', price: 'Price on Request' },
       'Atoll': { img: 'atoll-insitu.png', price: '$8,500' },
       'Fire in the Sky': { img: 'IMG_6885.jpeg', price: '$11,500' },
-      'Capulin Sunset No. 1': { img: 'capulin-sunset-1-insitu.jpeg', price: 'Prints & canvas available' },
+      'Capulin Sunset No. 1': { img: 'capulin-sunset-1-insitu.jpeg', price: 'Original: Live Auction · 2026 Music from Angel Fire', festivalAuction: true },
       'Illuminated Forms II: Vanity': { img: 'vanity-detail.jpeg', price: '$6,500' },
       'Illuminated Forms III: Resonance': { img: 'ill_forms-Resonance.jpeg', price: '$3,200' },
       "Illuminated Forms IV: Vanity's Echo": { img: "ill_forms-vanitys-echo.jpg", price: "$4,800" },
@@ -518,6 +549,52 @@
         document.getElementById('pageSub').textContent = "Fill out the form below and I'll be in touch personally — usually within a few hours — with everything you need to make it yours.";
       }
 
+      // Festival auction piece — Capulin Sunset No. 1
+      if (data.festivalAuction) {
+        // Update this date if the festival ever changes it.
+        var AUCTION_CLOSE = new Date('2026-08-26T12:00:00-06:00');
+        var auctionOpen = new Date() < AUCTION_CLOSE;
+        const banner = document.getElementById('festivalBanner');
+
+        if (auctionOpen) {
+          document.getElementById('pageTitle').innerHTML = "Capulin Sunset No. 1 is<br><em>headed to auction</em>";
+          document.getElementById('pageSub').textContent = "This original is the official 2026 Music from Angel Fire artwork — exhibited and auctioned live at festival concerts across New Mexico. Bidding is open now, details below. Leave your info if you'd like me to follow up personally, or contact the festival directly to bid.";
+          banner.innerHTML = `
+            <p class="festival-eyebrow">2026 Music from Angel Fire · Official Festival Artwork</p>
+            <p class="festival-headline">Bidding is open now — starts at $4,800, $100 increments, closes 12:00pm Wed, Aug 26.</p>
+            <p class="festival-body">Winner announced at the final concert, if they choose. It is not available for direct purchase through this site — the original goes to the highest bidder through the festival. Prints and canvas editions remain available separately if you'd like to own a version now.</p>
+            <p class="festival-body" style="margin-top:.75rem;">To bid directly: call the festival office at <a href="tel:5753773233" style="color:var(--bone); text-decoration:underline;">575-377-3233</a>, email <a href="mailto:info@musicfromangelfire.org" style="color:var(--bone); text-decoration:underline;">info@musicfromangelfire.org</a>, or visit <a href="https://musicfromangelfire.org/" target="_blank" rel="noopener" style="color:var(--bone); text-decoration:underline;">musicfromangelfire.org</a>.</p>
+            <p id="capulinCountdown" style="font-family:'Bebas Neue',sans-serif; font-size:.85rem; letter-spacing:.08em; color:var(--bone); margin-top:.75rem; padding-top:.75rem; border-top:1px solid rgba(242,237,228,0.2);"></p>
+          `;
+
+          var countdownEl = document.getElementById('capulinCountdown');
+          function updateInquireCountdown() {
+            var msLeft = AUCTION_CLOSE - new Date();
+            if (msLeft <= 0) {
+              clearInterval(inquireCountdownTimer);
+              location.reload(); // re-render the page into the sold state below
+              return;
+            }
+            var totalMinutes = Math.floor(msLeft / 60000);
+            var days = Math.floor(totalMinutes / 1440);
+            var hours = Math.floor((totalMinutes % 1440) / 60);
+            var minutes = totalMinutes % 60;
+            countdownEl.textContent = 'Bidding closes in ' + days + 'd ' + hours + 'h ' + minutes + 'm';
+          }
+          updateInquireCountdown();
+          var inquireCountdownTimer = setInterval(updateInquireCountdown, 60000);
+        } else {
+          document.getElementById('pageTitle').innerHTML = "Capulin Sunset No. 1<br><em>has been sold</em>";
+          document.getElementById('pageSub').textContent = "This original was auctioned through the 2026 Music from Angel Fire festival and has found its home. Prints and canvas editions remain available if you'd like a version of your own.";
+          banner.innerHTML = `
+            <p class="festival-eyebrow">2026 Music from Angel Fire · Official Festival Artwork</p>
+            <p class="festival-headline">This original has been auctioned and sold.</p>
+            <p class="festival-body">Thank you to everyone who bid — the piece found its home through the festival auction. Prints and canvas editions of Capulin Sunset No. 1 remain available <a href="prints.html#capulin-sunset" style="color:var(--bone); text-decoration:underline;">here</a>.</p>
+          `;
+        }
+        banner.style.display = 'block';
+      }
+
       // Visit inquiry
       if (data.visit) {
         document.getElementById('pageTitle').innerHTML = "Plan a Visit to<br><em>Prairie Punk Gallery</em>";
@@ -544,7 +621,7 @@
               <p class="piece-label">You're inquiring about</p>
               <h2 class="piece-name">${piece}</h2>
               ${priceHtml}
-              <p class="piece-next">${data.print ? "I'm thrilled that you want to own a piece of my artwork! Fill out the form below and I'll get back to you personally — usually within a few hours — with sizing options, availability, and anything else you need. I want this to be a fun and fulfilling journey together!" : "I'm thrilled that you want to own an original piece of my artwork. Due to the scale of my work, the complexity of crating, shipping, and the associated costs — I'd love to have a personal conversation about the piece, provide any relevant details, answer any questions, and be certain that we're on the same page moving forward. I want this to be a fun and fulfilling journey together!"}</p>
+              <p class="piece-next">${data.print ? "I'm thrilled that you want to own a piece of my artwork! Fill out the form below and I'll get back to you personally — usually within a few hours — with sizing options, availability, and anything else you need. I want this to be a fun and fulfilling journey together!" : data.festivalAuction ? "Want a heads-up on bidding, or details on where to see it before the festival? Leave your info below and I'll follow up personally." : "I'm thrilled that you want to own an original piece of my artwork. Due to the scale of my work, the complexity of crating, shipping, and the associated costs — I'd love to have a personal conversation about the piece, provide any relevant details, answer any questions, and be certain that we're on the same page moving forward. I want this to be a fun and fulfilling journey together!"}</p>
             </div>
           </div>
         `;
