@@ -101,7 +101,14 @@ async function handlePrintSale(session: Stripe.Checkout.Session) {
   const amount = ((session.amount_total ?? 0) / 100).toFixed(2);
   const buyerName = session.customer_details?.name || "unknown";
   const buyerEmail = session.customer_details?.email || "unknown";
-  const addr = (session as any).shipping_details?.address;
+  // Stripe moved shipping_details from the top level of the Checkout
+  // Session into collected_information.shipping_details as of the
+  // 2025-03-31 API update. Check the new location first, fall back to
+  // the old one in case this webhook is ever running on an older
+  // pinned API version.
+  const addr =
+    (session as any).collected_information?.shipping_details?.address ||
+    (session as any).shipping_details?.address;
   const shipTo = addr
     ? `${addr.line1}${addr.line2 ? ", " + addr.line2 : ""}, ${addr.city}, ${addr.state} ${addr.postal_code}`
     : "no shipping address on file";
