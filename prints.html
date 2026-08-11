@@ -1145,13 +1145,15 @@
       perEl.textContent = qty > 1 ? `$${ppp} each` : '';
       nextEl.textContent = nextTierMessage(qty);
 
-      const names = selected.map(cb => {
-        const card = cb.closest('.print-card');
-        return card.querySelector('.card-title').textContent.trim() + ' (unframed)';
-      }).join(', ');
+      // client_reference_id only allows alphanumeric/dash/underscore —
+      // Stripe silently drops anything else (spaces, commas, parens),
+      // so we use each card's data-id (already kebab-case) instead of
+      // its display name, joined with "__" and tagged "unframed" at the end.
+      const slugs = selected.map(cb => cb.closest('.print-card').dataset.id);
+      const refId = [...slugs, 'unframed'].join('__');
 
       const linkKey = qty >= 5 ? 5 : qty;
-      const stripeUrl = `${STRIPE_LINKS[linkKey]}?client_reference_id=${encodeURIComponent(names)}`;
+      const stripeUrl = `${STRIPE_LINKS[linkKey]}?client_reference_id=${encodeURIComponent(refId)}`;
       btn.href = stripeUrl;
       btn.classList.remove('disabled');
     }

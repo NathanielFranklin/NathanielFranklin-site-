@@ -58,14 +58,46 @@ export default async (req: Request, context: Context) => {
   return new Response(JSON.stringify({ received: true }), { status: 200 });
 };
 
+// Piece name lookup — keys must match the data-id values on the
+// .print-card elements in prints.html / prints-framed.html exactly.
+// If a new piece is added to either page, add its data-id/name pair here too.
+const PIECE_NAMES: Record<string, string> = {
+  "gano-elevator": "Gano Elevator",
+  "abilene-purina": "Abilene Purina",
+  "international-truck": "International Truck",
+  "left-behind": "Left Behind (Blue Shoe)",
+  "larkin-general": "Larkin General",
+  "phillips-66": 'Phillips 66 Station "Lights On"',
+  "general-store-farley": "General Store — Farley",
+  "nara-visa": "Nara Visa",
+};
+
 async function handlePrintSale(session: Stripe.Checkout.Session) {
   // Payment Links from prints.html/prints-framed.html always set this.
   // If it's missing, this checkout.session.completed event came from
   // something else on the account — ignore it rather than send a blank
   // notification.
-  if (!session.client_reference_id) return;
+  if (!session.client_reference_id) {
+    console.error(
+      `art-order-notify: checkout.session.completed with no client_reference_id ` +
+      `(session ${session.id}) — piece mapping failed, check manually.`
+    );
+    return;
+  }
 
-  const pieces = session.client_reference_id;
+  // Format built client-side: one or more kebab-case data-id slugs joined
+  // by "__", with a trailing "framed"/"unframed" tag — e.g.
+  // "gano-elevator__left-behind__framed". client_reference_id only allows
+  // alphanumeric/dash/underscore, which is why raw display names (with
+  // spaces/commas/parens) never worked — Stripe silently drops those.
+  const rawParts = session.client_reference_id.split("__");
+  const lastPart = rawParts[rawParts.length - 1];
+  const isFramingTag = lastPart === "framed" || lastPart === "unframed";
+  const framing = isFramingTag ? lastPart : "unknown finish";
+  const slugs = isFramingTag ? rawParts.slice(0, -1) : rawParts;
+
+  const pieceNames = slugs.map((slug) => PIECE_NAMES[slug] || `Unknown piece (${slug})`);
+  const pieces = `${pieceNames.join(", ")} (${framing})`;
   const amount = ((session.amount_total ?? 0) / 100).toFixed(2);
   const buyerName = session.customer_details?.name || "unknown";
   const buyerEmail = session.customer_details?.email || "unknown";
