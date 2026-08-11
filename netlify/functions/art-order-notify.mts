@@ -2,21 +2,25 @@ import type { Context } from "@netlify/functions";
 import Stripe from "stripe";
 import { getStore } from "@netlify/blobs";
 
-// Single webhook endpoint covering BOTH sale types on the FranklinFab
-// Stripe account:
-//   - Print Payment Links (prints.html / prints-framed.html)
-//       -> fires checkout.session.completed
-//       -> client_reference_id already contains the piece names, set by
-//          updateCart() in both prints pages
-//   - Original artwork (checkout.html -> create-art-order.mts)
-//       -> uses PaymentIntents directly, not Checkout Sessions
-//       -> fires payment_intent.succeeded
-//       -> full order (buyer, shipping, piece, shippingMethod) is pulled
-//          from the "art-orders" Blobs store using metadata.order_id,
-//          the same record create-art-order.mts already writes
+// Webhook endpoint for ORIGINAL ARTWORK sales only (checkout.html ->
+// create-art-order.mts -> PaymentIntent -> payment_intent.succeeded).
 //
-// No fulfillment-relevant data has to be re-derived or guessed — both
-// handlers just read what the existing checkout flows already captured.
+// Print sale notifications (prints.html / prints-framed.html) now live
+// entirely in stripe-webhook-prints.mts + lib/send-order-notification.mts
+// — this file's Stripe webhook endpoint (ART_STRIPE_WEBHOOK_SECRET) has
+// had checkout.session.completed unsubscribed in the Stripe dashboard,
+// leaving only payment_intent.succeeded active here. Do not re-subscribe
+// this endpoint to checkout.session.completed — that would resurrect the
+// duplicate-email bug this cleanup resolved (see chat history circa
+// Aug 2026 for the full debugging trail if this ever needs revisiting).
+//
+// KNOWN OPEN ITEM, not yet addressed: this file's handleOriginalSale()
+// below and store-art-order.mts's own sendOrderNotification() call both
+// fire on the same successful original-art payment — likely the same
+// dual-notifier duplication pattern print sales had, just unconfirmed
+// since no original-art test purchase has been run recently. Worth the
+// same treatment (pick one, retire the other) next time art sales come
+// up — flagged here so it isn't a surprise.
 
 const stripe = new Stripe(process.env.ART_STRIPE_SECRET_KEY as string);
 // No apiVersion pin needed — this file only calls stripe.webhooks.constructEvent(),
@@ -43,9 +47,7 @@ export default async (req: Request, context: Context) => {
   }
 
   try {
-    if (event.type === "checkout.session.completed") {
-      await handlePrintSale(event.data.object as Stripe.Checkout.Session);
-    } else if (event.type === "payment_intent.succeeded") {
+    if (event.type === "payment_intent.succeeded") {
       await handleOriginalSale(event.data.object as Stripe.PaymentIntent);
     }
   } catch (err) {
@@ -57,73 +59,6 @@ export default async (req: Request, context: Context) => {
 
   return new Response(JSON.stringify({ received: true }), { status: 200 });
 };
-
-// Piece name lookup — keys must match the data-id values on the
-// .print-card elements in prints.html / prints-framed.html exactly.
-// If a new piece is added to either page, add its data-id/name pair here too.
-const PIECE_NAMES: Record<string, string> = {
-  "gano-elevator": "Gano Elevator",
-  "abilene-purina": "Abilene Purina",
-  "international-truck": "International Truck",
-  "left-behind": "Left Behind (Blue Shoe)",
-  "larkin-general": "Larkin General",
-  "phillips-66": 'Phillips 66 Station "Lights On"',
-  "general-store-farley": "General Store — Farley",
-  "nara-visa": "Nara Visa",
-};
-
-async function handlePrintSale(session: Stripe.Checkout.Session) {
-  // Payment Links from prints.html/prints-framed.html always set this.
-  // If it's missing, this checkout.session.completed event came from
-  // something else on the account — ignore it rather than send a blank
-  // notification.
-  if (!session.client_reference_id) {
-    console.error(
-      `art-order-notify: checkout.session.completed with no client_reference_id ` +
-      `(session ${session.id}) — piece mapping failed, check manually.`
-    );
-    return;
-  }
-
-  // Format built client-side: one or more kebab-case data-id slugs joined
-  // by "__", with a trailing "framed"/"unframed" tag — e.g.
-  // "gano-elevator__left-behind__framed". client_reference_id only allows
-  // alphanumeric/dash/underscore, which is why raw display names (with
-  // spaces/commas/parens) never worked — Stripe silently drops those.
-  const rawParts = session.client_reference_id.split("__");
-  const lastPart = rawParts[rawParts.length - 1];
-  const isFramingTag = lastPart === "framed" || lastPart === "unframed";
-  const framing = isFramingTag ? lastPart : "unknown finish";
-  const slugs = isFramingTag ? rawParts.slice(0, -1) : rawParts;
-
-  const pieceNames = slugs.map((slug) => PIECE_NAMES[slug] || `Unknown piece (${slug})`);
-  const pieces = `${pieceNames.join(", ")} (${framing})`;
-  const amount = ((session.amount_total ?? 0) / 100).toFixed(2);
-  const buyerName = session.customer_details?.name || "unknown";
-  const buyerEmail = session.customer_details?.email || "unknown";
-  // Stripe moved shipping_details from the top level of the Checkout
-  // Session into collected_information.shipping_details as of the
-  // 2025-03-31 API update. Check the new location first, fall back to
-  // the old one in case this webhook is ever running on an older
-  // pinned API version.
-  const addr =
-    (session as any).collected_information?.shipping_details?.address ||
-    (session as any).shipping_details?.address;
-  const shipTo = addr
-    ? `${addr.line1}${addr.line2 ? ", " + addr.line2 : ""}, ${addr.city}, ${addr.state} ${addr.postal_code}`
-    : "no shipping address on file";
-
-  await sendNotification({
-    subject: `Print order — $${amount} — ${pieces}`,
-    body:
-      `New print order.\n\n` +
-      `Pieces: ${pieces}\n` +
-      `Amount: $${amount}\n` +
-      `Buyer: ${buyerName} <${buyerEmail}>\n` +
-      `Ship to: ${shipTo}\n\n` +
-      `Fulfill from stock or send to print.`,
-  });
-}
 
 async function handleOriginalSale(paymentIntent: Stripe.PaymentIntent) {
   const orderId = paymentIntent.metadata?.order_id;

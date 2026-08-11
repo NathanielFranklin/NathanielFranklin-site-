@@ -4,13 +4,11 @@
  * Listens for Stripe's `checkout.session.completed` event on the print
  * order Payment Links (FranklinFab account — same account as original art).
  *
- * WHY THIS FILE HAS TO EXIST: Payment Links checkout has no server-side
- * touchpoint you control the way create-art-order.mts / store-art-order.mts
- * do for original art. A webhook is the only reliable way to know a print
- * order happened at all, and it's what finally surfaces `client_reference_id`
- * (the encoded print name(s)) — which lives on the Checkout Session object,
- * not the Payment/Charge object, which is why it wasn't visible in the
- * Stripe Payments dashboard before.
+ * This is now the SOLE notifier for print sales — art-order-notify.mts's
+ * print handler (checkout.session.completed) has been disabled at the
+ * Stripe webhook-endpoint level (that endpoint now only receives
+ * payment_intent.succeeded, for original art). Do not re-enable both at
+ * once — every print sale would send duplicate seller/buyer emails again.
  *
  * SETUP REQUIRED (one-time, in the Stripe dashboard, FranklinFab account):
  *   1. Developers -> Webhooks -> Add endpoint
@@ -24,23 +22,66 @@
  *   STRIPE_WEBHOOK_SECRET_PRINTS   (new — from the webhook setup above)
  *   SENDGRID_API_KEY               (already in use)
  *
- * ASSUMPTION FLAG: I don't know prints.html's exact encoding of
- * `client_reference_id` (comma-separated names? JSON? one print vs many?).
- * Rather than guess a parser that could silently mis-split real order data,
- * this passes the raw string through as-is in both emails — it was already
- * meant to be a human-readable reference, so this stays robust regardless
- * of the exact format. If you'd like structured parsing instead (e.g. a
- * proper item list with per-print pricing), send me the prints.html cart
- * code that builds this field and I'll tighten this up.
+ * client_reference_id format, set client-side in prints.html /
+ * prints-framed.html: one or more kebab-case print-card data-id values
+ * joined by "__", with a trailing "framed"/"unframed" tag — e.g.
+ * "gano-elevator__left-behind__framed". client_reference_id only allows
+ * alphanumeric/dash/underscore (Stripe silently drops anything else,
+ * which is why free-text names never worked here previously).
+ *
+ * PIECE_NAMES below must stay in sync with the data-id values on both
+ * pages' .print-card elements — add new pieces to both places together.
  */
 
 import type { Context } from "@netlify/functions";
 import Stripe from "stripe";
-import { sendOrderNotification } from "./lib/send-order-notification.mts";
+import { sendOrderNotification, type ShippingAddress } from "./lib/send-order-notification.mts";
 
 const stripe = new Stripe(process.env.ART_STRIPE_SECRET_KEY as string, {
   apiVersion: "2026-06-24.dahlia",
 });
+
+const PIECE_NAMES: Record<string, string> = {
+  "gano-elevator": "Gano Elevator",
+  "abilene-purina": "Abilene Purina",
+  "international-truck": "International Truck",
+  "left-behind": "Left Behind (Blue Shoe)",
+  "larkin-general": "Larkin General",
+  "phillips-66": 'Phillips 66 Station "Lights On"',
+  "general-store-farley": "General Store — Farley",
+  "nara-visa": "Nara Visa",
+};
+
+function decodePieces(raw: string): { label: string; framing: string } {
+  const parts = raw.split("__");
+  const last = parts[parts.length - 1];
+  const isFramingTag = last === "framed" || last === "unframed";
+  const framing = isFramingTag ? last : "unknown finish";
+  const slugs = isFramingTag ? parts.slice(0, -1) : parts;
+  const names = slugs.map((slug) => PIECE_NAMES[slug] || `Unknown piece (${slug})`);
+  return { label: `${names.join(", ")} (${framing})`, framing };
+}
+
+function extractShippingAddress(session: Stripe.Checkout.Session): ShippingAddress | undefined {
+  // Stripe moved shipping_details from the top level of the Checkout
+  // Session into collected_information.shipping_details as of the
+  // 2025-03-31 API update. Check the new location first, fall back to
+  // the old one in case this ever runs on an older pinned API version.
+  const addr =
+    (session as any).collected_information?.shipping_details?.address ||
+    (session as any).shipping_details?.address;
+
+  if (!addr) return undefined;
+
+  return {
+    line1: addr.line1 || "",
+    line2: addr.line2 || undefined,
+    city: addr.city || "",
+    state: addr.state || "",
+    postalCode: addr.postal_code || "",
+    country: addr.country || undefined,
+  };
+}
 
 export default async (req: Request, _ctx: Context) => {
   if (req.method !== "POST") {
@@ -79,10 +120,21 @@ export default async (req: Request, _ctx: Context) => {
   const amount = (session.amount_total ?? 0) / 100;
   const currency = session.currency || "usd";
 
-  // Raw reference string — see ASSUMPTION FLAG above. Falls back to a
-  // generic label if a session somehow comes through without it, so the
-  // seller alert still fires rather than silently failing.
-  const printsDescription = session.client_reference_id || "Print order (no reference id on session)";
+  if (!session.client_reference_id) {
+    console.error(
+      `stripe-webhook-prints: checkout.session.completed with no client_reference_id ` +
+      `(session ${session.id}) — piece mapping failed, check manually.`
+    );
+  }
+
+  const { label: printsDescription, framing } = session.client_reference_id
+    ? decodePieces(session.client_reference_id)
+    : { label: "Print order (no reference id on session)", framing: "unknown finish" };
+
+  const shippingAddress = extractShippingAddress(session);
+  if (!shippingAddress) {
+    console.error(`stripe-webhook-prints: no shipping address found on session ${session.id}`);
+  }
 
   try {
     await sendOrderNotification({
@@ -93,8 +145,11 @@ export default async (req: Request, _ctx: Context) => {
       items: [{ name: printsDescription }],
       amount,
       currency,
+      shippingAddress,
       shippingNote:
-        "Unframed editions ship direct. Framed editions are artist framed at Prairie Punk Gallery with floating frame, varnished and signed.",
+        framing === "framed"
+          ? "Framed editions are artist framed at Prairie Punk Gallery with a floating frame, varnished and signed."
+          : "Unframed editions ship direct from the ranch.",
     });
   } catch (notifyErr) {
     // Never fail the webhook response over a notification error — Stripe
