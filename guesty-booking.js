@@ -578,10 +578,11 @@ function renderCalendar(modal) {
     const isBooked  = calDay && calDay.status === 'booked';
     const isUnavail = calDay && calDay.status === 'unavailable';
     const selectingOut = modal._selecting === 'out';
-    // A booked date is only a valid checkout if every night between check-in and
-    // that date is available — no blocked nights in the range allowed.
+    // A date is a valid checkout if all nights strictly between checkIn and that
+    // date are available. The checkout date itself may be booked (next guest
+    // checks in that day) — Guesty marks it booked but it's a valid checkout.
     let isValidCheckout = false;
-    if (selectingOut && modal._checkIn && isBooked && dateStr > modal._checkIn) {
+    if (selectingOut && modal._checkIn && dateStr > modal._checkIn) {
       let allClear = true;
       let cur = new Date(modal._checkIn + 'T00:00:00');
       cur.setDate(cur.getDate() + 1);
@@ -590,9 +591,13 @@ function renderCalendar(modal) {
         if (d2 && d2.status !== 'available') { allClear = false; break; }
         cur.setDate(cur.getDate() + 1);
       }
-      isValidCheckout = allClear;
+      // Valid checkout if range is clear AND the date itself is available or booked
+      // (booked = next guest's check-in, which is a legitimate checkout date)
+      if (allClear && (!calDay || calDay.status === 'available' || calDay.status === 'booked')) {
+        isValidCheckout = true;
+      }
     }
-    const isDisabled = isPast || isUnavail || (isBooked && !isValidCheckout);
+    const isDisabled = isPast || isUnavail || (selectingOut && dateStr > modal._checkIn ? !isValidCheckout : isBooked);
     const isCI    = modal._checkIn  === dateStr;
     const isCO    = modal._checkOut === dateStr;
     const inRange = modal._checkIn && modal._checkOut &&
@@ -602,7 +607,7 @@ function renderCalendar(modal) {
     let cls = 'nf-cal-day';
     if (isPast)                            cls += ' nf-cal-past';
     else if (isUnavail)                    cls += ' nf-cal-unavailable';
-    else if (isBooked && !isValidCheckout) cls += ' nf-cal-unavailable';
+    else if (isBooked && !(selectingOut && isValidCheckout)) cls += ' nf-cal-unavailable';
     if (isCI)        cls += ' nf-cal-checkin';
     else if (isCO)   cls += ' nf-cal-checkout';
     else if (inRange) cls += ' nf-cal-in-range';

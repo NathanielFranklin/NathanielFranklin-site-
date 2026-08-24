@@ -334,8 +334,9 @@ function renderCalendar() {
     const isBooked= calDay && calDay.status === 'booked';
     const isUnavl = calDay && calDay.status === 'unavailable';
 
+    const selectingOut = cal.selecting === 'out';
     let isValidCO = false;
-    if (cal.selecting === 'out' && cal.checkIn && isBooked && ds > cal.checkIn) {
+    if (selectingOut && cal.checkIn && ds > cal.checkIn) {
       let ok = true, cur = new Date(cal.checkIn + 'T00:00:00');
       cur.setDate(cur.getDate() + 1);
       while (toDateStr(cur) < ds) {
@@ -343,15 +344,19 @@ function renderCalendar() {
         if (d2 && d2.status !== 'available') { ok = false; break; }
         cur.setDate(cur.getDate() + 1);
       }
-      isValidCO = ok;
+      // Checkout date itself can be booked (next guest's check-in) — that's valid
+      if (ok && (!calDay || calDay.status === 'available' || calDay.status === 'booked')) {
+        isValidCO = true;
+      }
     }
 
-    const disabled = isPast || isUnavl || (isBooked && !isValidCO);
+    const disabled = isPast || isUnavl || (selectingOut && ds > cal.checkIn ? !isValidCO : isBooked);
     const isCI = cal.checkIn === ds, isCO = cal.checkOut === ds;
     const inRange = cal.checkIn && cal.checkOut && ds > cal.checkIn && ds < cal.checkOut;
 
     let cls = 'nf-cal-day';
-    if (isPast || (isUnavl || (isBooked && !isValidCO))) cls += isPast ? ' nf-cal-past' : ' nf-cal-unavailable';
+    if (isPast) cls += ' nf-cal-past';
+    else if (isUnavl || (isBooked && !(selectingOut && isValidCO))) cls += ' nf-cal-unavailable';
     if (isCI) cls += ' nf-cal-checkin';
     else if (isCO) cls += ' nf-cal-checkout';
     else if (inRange) cls += ' nf-cal-in-range';
