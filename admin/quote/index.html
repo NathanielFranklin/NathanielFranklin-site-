@@ -75,6 +75,8 @@
   .nf-cal-day { width: 100%; aspect-ratio: 1; border: none; background: none; color: var(--bone); font-family: 'Source Serif 4', serif; font-size: .82rem; cursor: pointer; border-radius: 0; transition: background .15s; position: relative; }
   .nf-cal-day:hover:not(:disabled) { background: rgba(139,58,26,.3); }
   .nf-cal-day.nf-cal-unavailable { color: rgba(242,237,228,.2); cursor: not-allowed; text-decoration: line-through; }
+  .nf-cal-day.nf-cal-checkout-only { color: rgba(242,237,228,.4); cursor: pointer; border: 1px dashed rgba(212,202,184,.3); }
+  .nf-cal-day.nf-cal-checkout-only:hover { background: rgba(139,58,26,.3); color: var(--bone); }
   .nf-cal-day.nf-cal-past { color: rgba(242,237,228,.15); cursor: not-allowed; }
   .nf-cal-day.nf-cal-checkin { background: var(--rust); color: var(--bone); border-radius: 2px 0 0 2px; }
   .nf-cal-day.nf-cal-checkout { background: var(--rust); color: var(--bone); border-radius: 0 2px 2px 0; }
@@ -335,8 +337,13 @@ function renderCalendar() {
     const isUnavl = calDay && calDay.status === 'unavailable';
 
     const selectingOut = cal.selecting === 'out';
+
+    // A booked date is a valid checkout if all nights between checkIn and that
+    // date are available. Always check this when checkIn is set, regardless of
+    // whether we're actively selecting checkout — so the visual is always correct.
     let isValidCO = false;
-    if (selectingOut && cal.checkIn && ds > cal.checkIn) {
+    let isCheckoutOnly = false; // booked date valid only as checkout, not check-in
+    if (cal.checkIn && ds > cal.checkIn && isBooked) {
       let ok = true, cur = new Date(cal.checkIn + 'T00:00:00');
       cur.setDate(cur.getDate() + 1);
       while (toDateStr(cur) < ds) {
@@ -344,19 +351,19 @@ function renderCalendar() {
         if (d2 && d2.status !== 'available') { ok = false; break; }
         cur.setDate(cur.getDate() + 1);
       }
-      // Checkout date itself can be booked (next guest's check-in) — that's valid
-      if (ok && (!calDay || calDay.status === 'available' || calDay.status === 'booked')) {
-        isValidCO = true;
-      }
+      if (ok) { isValidCO = true; isCheckoutOnly = true; }
+    } else if (selectingOut && cal.checkIn && ds > cal.checkIn && !isBooked) {
+      isValidCO = true; // available dates are always valid checkouts
     }
 
-    const disabled = isPast || isUnavl || (selectingOut && ds > cal.checkIn ? !isValidCO : isBooked);
+    const disabled = isPast || isUnavl || (isBooked && !isCheckoutOnly);
     const isCI = cal.checkIn === ds, isCO = cal.checkOut === ds;
     const inRange = cal.checkIn && cal.checkOut && ds > cal.checkIn && ds < cal.checkOut;
 
     let cls = 'nf-cal-day';
     if (isPast) cls += ' nf-cal-past';
-    else if (isUnavl || (isBooked && !(selectingOut && isValidCO))) cls += ' nf-cal-unavailable';
+    else if (isUnavl) cls += ' nf-cal-unavailable';
+    else if (isCheckoutOnly && !isCO) cls += ' nf-cal-checkout-only';
     if (isCI) cls += ' nf-cal-checkin';
     else if (isCO) cls += ' nf-cal-checkout';
     else if (inRange) cls += ' nf-cal-in-range';
