@@ -297,6 +297,11 @@ function buildModalHTML() {
   color: rgba(242,237,228,.2); cursor: not-allowed;
   text-decoration: line-through;
 }
+.nf-cal-day.nf-cal-checkout-only {
+  color: rgba(242,237,228,.4); cursor: pointer;
+  border: 1px dashed rgba(212,202,184,.3);
+}
+.nf-cal-day.nf-cal-checkout-only:hover { background: rgba(139,58,26,.3); color: #F2EDE4; }
 .nf-cal-day.nf-cal-past { color: rgba(242,237,228,.15); cursor: not-allowed; }
 .nf-cal-day.nf-cal-selected {
   background: #8B3A1A; color: #F2EDE4;
@@ -578,11 +583,12 @@ function renderCalendar(modal) {
     const isBooked  = calDay && calDay.status === 'booked';
     const isUnavail = calDay && calDay.status === 'unavailable';
     const selectingOut = modal._selecting === 'out';
-    // A date is a valid checkout if all nights strictly between checkIn and that
-    // date are available. The checkout date itself may be booked (next guest
-    // checks in that day) — Guesty marks it booked but it's a valid checkout.
+    // A booked date is a valid checkout if all nights between checkIn and that
+    // date are available. Always evaluate when checkIn is set so the visual
+    // is correct regardless of whether we're actively selecting checkout.
     let isValidCheckout = false;
-    if (selectingOut && modal._checkIn && dateStr > modal._checkIn) {
+    let isCheckoutOnly = false;
+    if (modal._checkIn && dateStr > modal._checkIn && isBooked) {
       let allClear = true;
       let cur = new Date(modal._checkIn + 'T00:00:00');
       cur.setDate(cur.getDate() + 1);
@@ -591,13 +597,9 @@ function renderCalendar(modal) {
         if (d2 && d2.status !== 'available') { allClear = false; break; }
         cur.setDate(cur.getDate() + 1);
       }
-      // Valid checkout if range is clear AND the date itself is available or booked
-      // (booked = next guest's check-in, which is a legitimate checkout date)
-      if (allClear && (!calDay || calDay.status === 'available' || calDay.status === 'booked')) {
-        isValidCheckout = true;
-      }
+      if (allClear) { isValidCheckout = true; isCheckoutOnly = true; }
     }
-    const isDisabled = isPast || isUnavail || (selectingOut && dateStr > modal._checkIn ? !isValidCheckout : isBooked);
+    const isDisabled = isPast || isUnavail || (isBooked && !isCheckoutOnly);
     const isCI    = modal._checkIn  === dateStr;
     const isCO    = modal._checkOut === dateStr;
     const inRange = modal._checkIn && modal._checkOut &&
@@ -607,7 +609,8 @@ function renderCalendar(modal) {
     let cls = 'nf-cal-day';
     if (isPast)                            cls += ' nf-cal-past';
     else if (isUnavail)                    cls += ' nf-cal-unavailable';
-    else if (isBooked && !(selectingOut && isValidCheckout)) cls += ' nf-cal-unavailable';
+    else if (isCheckoutOnly && !isCO)      cls += ' nf-cal-checkout-only';
+    else if (isBooked)                     cls += ' nf-cal-unavailable';
     if (isCI)        cls += ' nf-cal-checkin';
     else if (isCO)   cls += ' nf-cal-checkout';
     else if (inRange) cls += ' nf-cal-in-range';
