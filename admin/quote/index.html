@@ -364,6 +364,7 @@ function renderCalendar() {
     if (isPast) cls += ' nf-cal-past';
     else if (isUnavl) cls += ' nf-cal-unavailable';
     else if (isCheckoutOnly && !isCO) cls += ' nf-cal-checkout-only';
+    else if (isBooked) cls += ' nf-cal-unavailable';
     if (isCI) cls += ' nf-cal-checkin';
     else if (isCO) cls += ' nf-cal-checkout';
     else if (inRange) cls += ' nf-cal-in-range';
