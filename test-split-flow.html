@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>TEST — Split Payment Flow (Casita)</title>
+<style>
+  body { font-family: monospace; max-width: 640px; margin: 40px auto; background: #1C1714; color: #F2EDE4; padding: 0 20px; }
+  input { display: block; width: 100%; margin: 6px 0 14px; padding: 8px; background: #2a231e; border: 1px solid #444; color: #fff; }
+  #card-element { padding: 10px; border: 1px solid #444; background: #2a231e; margin-bottom: 14px; }
+  button { padding: 10px 20px; background: #8B3A1A; color: #fff; border: none; cursor: pointer; }
+  pre { white-space: pre-wrap; background: #000; padding: 14px; margin-top: 20px; font-size: 12px; }
+  h2 { color: #C4724A; }
+</style>
+</head>
+<body>
+  <h2>TEST — Casita split payment flow</h2>
+  <p>Not linked from any live page. Delete after testing. Uses real card + real (small) charges.</p>
+
+  <input id="firstName" placeholder="First name" value="Nathaniel">
+  <input id="lastName" placeholder="Last name" value="Franklin">
+  <input id="email" placeholder="Email">
+  <input id="phone" placeholder="Phone">
+  <input id="checkIn" type="date" value="2026-11-15">
+  <input id="checkOut" type="date" value="2026-11-19">
+
+  <div id="card-element"></div>
+  <button id="submit">Run Test</button>
+
+  <pre id="output">Results will appear here…</pre>
+
+  <script src="https://js.stripe.com/v3/"></script>
+  <script>
+    // Same publishable key used in guesty-booking.js
+    const stripe = Stripe('pk_live_51QNJjTLWkIrYPcBlR0Jq16lRdBiSRn3TjcCpIBLopzuVTpTdKatbhLxOi1C9ms9hkG5Qy6FMxrmW6UqJEuZGiKDj00U6OCkndt');
+    const elements = stripe.elements({ mode: 'payment', amount: 100, currency: 'usd', setup_future_usage: 'off_session', payment_method_types: ['card'] });
+    const payment = elements.create('payment', { layout: 'tabs' });
+    payment.mount('#card-element');
+
+    document.getElementById('submit').addEventListener('click', async () => {
+      const out = document.getElementById('output');
+      out.textContent = 'Running…';
+
+      try {
+        const { error: submitError } = await elements.submit();
+        if (submitError) { out.textContent = 'Stripe error: ' + submitError.message; return; }
+
+        const { confirmationToken, error } = await stripe.createConfirmationToken({
+          elements,
+          params: {
+            payment_method_data: {
+              billing_details: {
+                name: document.getElementById('firstName').value + ' ' + document.getElementById('lastName').value,
+                email: document.getElementById('email').value,
+              },
+            },
+          },
+        });
+        if (error) { out.textContent = 'Stripe error: ' + error.message; return; }
+
+        const res = await fetch('/.netlify/functions/test-split-flow', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            confirmationToken: confirmationToken.id,
+            firstName: document.getElementById('firstName').value,
+            lastName: document.getElementById('lastName').value,
+            email: document.getElementById('email').value,
+            phone: document.getElementById('phone').value,
+            checkIn: document.getElementById('checkIn').value,
+            checkOut: document.getElementById('checkOut').value,
+          }),
+        });
+        const data = await res.json();
+        out.textContent = JSON.stringify(data, null, 2);
+      } catch (err) {
+        out.textContent = 'Error: ' + err.message;
+      }
+    });
+  </script>
+</body>
+</html>
