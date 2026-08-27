@@ -20,7 +20,16 @@ const OAPI_AUTH_URL = 'https://open-api.guesty.com/oauth2/token';
 
 const CASITA_ID = '673b92adc70ccf00135d0146';
 
+// Simple in-memory cache — persists across invocations on a warm function
+// instance, reducing how often we hit Guesty's token renewal limit during
+// repeated test runs. Not a substitute for a durable cache in production
+// (your live guesty.js proxy already handles that via its own mechanism).
+let cachedBeToken: { token: string; expiresAt: number } | null = null;
+let cachedOapiToken: { token: string; expiresAt: number } | null = null;
+
 async function getBeApiToken() {
+  if (cachedBeToken && cachedBeToken.expiresAt > Date.now()) return cachedBeToken.token;
+
   const res = await fetch(BE_AUTH_URL, {
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' },
@@ -32,10 +41,13 @@ async function getBeApiToken() {
   });
   const data = await res.json();
   if (!res.ok) throw new Error(`BE-API auth failed: ${JSON.stringify(data)}`);
+  cachedBeToken = { token: data.access_token, expiresAt: Date.now() + (data.expires_in ? data.expires_in * 1000 : 23 * 60 * 60 * 1000) };
   return data.access_token as string;
 }
 
 async function getOpenApiToken() {
+  if (cachedOapiToken && cachedOapiToken.expiresAt > Date.now()) return cachedOapiToken.token;
+
   const res = await fetch(OAPI_AUTH_URL, {
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' },
@@ -48,6 +60,7 @@ async function getOpenApiToken() {
   });
   const data = await res.json();
   if (!res.ok) throw new Error(`Open API auth failed: ${JSON.stringify(data)}`);
+  cachedOapiToken = { token: data.access_token, expiresAt: Date.now() + (data.expires_in ? data.expires_in * 1000 : 23 * 60 * 60 * 1000) };
   return data.access_token as string;
 }
 
