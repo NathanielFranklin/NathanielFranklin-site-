@@ -95,7 +95,9 @@ export default async (req: Request) => {
     steps.inquiryReservation = inquiry; // check "status" here — reserved vs confirmed
 
     const reservationId = inquiry._id;
-    const guestId = inquiry.guestId;
+    const guestId = inquiry.guestId || inquiry.guests?.[0]?.id;
+    steps.extractedGuestId = guestId;
+    if (!guestId) throw new Error('Could not extract a guestId from the inquiry response — check the "guests" array shape.');
 
     // ── Step 4: Open API auth ────────────────────────────────────────
     const oapiToken = await getOpenApiToken();
