@@ -134,6 +134,17 @@ export default async (req: Request) => {
     const guestyPaymentMethodId = attached._id;
     if (!guestyPaymentMethodId) throw new Error('Payment method attached but no _id returned.');
 
+    // ── Step 6.5: Approve the reservation (reserved → confirmed) ──────
+    // Scheduled payments likely only hold against a confirmed reservation —
+    // an inquiry/reserved status may cause Guesty to process everything immediately.
+    const approveRes = await fetch(`${OAPI_BASE}/reservations/${reservationId}/approve`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${oapiToken}`, 'Content-Type': 'application/json' },
+    });
+    const approved = await approveRes.json();
+    steps.approveReservation = { ok: approveRes.ok, result: approved };
+    if (!approveRes.ok) throw new Error(`Reservation approval failed: ${JSON.stringify(approved)}`);
+
     // ── Step 7: Post an immediate small deposit ($1) ──────────────────
     const depositRes = await fetch(`${OAPI_BASE}/reservations/${reservationId}/payments`, {
       method: 'POST',
