@@ -13,15 +13,15 @@
 </style>
 </head>
 <body>
-  <h2>TEST — Casita split payment flow</h2>
+  <h2>TEST — Casita split payment flow (v2, Open API attach)</h2>
   <p>Not linked from any live page. Delete after testing. Uses real card + real (small) charges.</p>
 
   <input id="firstName" placeholder="First name" value="Nathaniel">
   <input id="lastName" placeholder="Last name" value="Franklin">
   <input id="email" placeholder="Email">
   <input id="phone" placeholder="Phone">
-  <input id="checkIn" type="date" value="2026-11-15">
-  <input id="checkOut" type="date" value="2026-11-19">
+  <input id="checkIn" type="date" value="2026-12-01">
+  <input id="checkOut" type="date" value="2026-12-05">
 
   <div id="card-element"></div>
   <button id="submit">Run Test</button>
@@ -30,7 +30,6 @@
 
   <script src="https://js.stripe.com/v3/"></script>
   <script>
-    // Same publishable key used in guesty-booking.js
     const stripe = Stripe('pk_live_51QNJjTLWkIrYPcBlR0Jq16lRdBiSRn3TjcCpIBLopzuVTpTdKatbhLxOi1C9ms9hkG5Qy6FMxrmW6UqJEuZGiKDj00U6OCkndt');
     const elements = stripe.elements({ mode: 'payment', amount: 100, currency: 'usd', setup_future_usage: 'off_session', payment_method_types: ['card'] });
     const payment = elements.create('payment', { layout: 'tabs' });
@@ -44,14 +43,15 @@
         const { error: submitError } = await elements.submit();
         if (submitError) { out.textContent = 'Stripe error: ' + submitError.message; return; }
 
-        const { confirmationToken, error } = await stripe.createConfirmationToken({
+        // IMPORTANT: createPaymentMethod (not createConfirmationToken) —
+        // Guesty's Open API "attach payment method" endpoint needs a real
+        // pm_... PaymentMethod id, not a ctoken_... ConfirmationToken id.
+        const { paymentMethod, error } = await stripe.createPaymentMethod({
           elements,
           params: {
-            payment_method_data: {
-              billing_details: {
-                name: document.getElementById('firstName').value + ' ' + document.getElementById('lastName').value,
-                email: document.getElementById('email').value,
-              },
+            billing_details: {
+              name: document.getElementById('firstName').value + ' ' + document.getElementById('lastName').value,
+              email: document.getElementById('email').value,
             },
           },
         });
@@ -61,7 +61,7 @@
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            confirmationToken: confirmationToken.id,
+            stripePaymentMethodId: paymentMethod.id,
             firstName: document.getElementById('firstName').value,
             lastName: document.getElementById('lastName').value,
             email: document.getElementById('email').value,

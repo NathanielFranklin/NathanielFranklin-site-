@@ -1,11 +1,13 @@
 // netlify/functions/test-split-flow.mts
 //
 // TEMPORARY TEST FUNCTION — not part of the live booking flow.
-// Verifies whether:
-//   1) Creating a reservation via BE-API "inquiry" avoids an immediate charge
-//   2) Guesty Open API credentials work
-//   3) POST /reservations/{id}/payments can post an immediate deposit
-//      and a scheduled second payment against that reservation
+// Corrected flow based on Guesty's documented "External Stripe Token" pattern:
+//   1) BE-API: create quote + inquiry reservation (holds dates, no charge)
+//   2) Open API: look up paymentProviderId for the listing's connected Stripe account
+//   3) Open API: attach a real Stripe PaymentMethod (pm_...) to the guest,
+//      linked to the reservation, via POST /guests/{id}/payment-methods
+//   4) Open API: post an immediate deposit + a scheduled balance payment
+//      via POST /reservations/{id}/payments
 //
 // Delete this file (and test-split-flow.html) once the test is done.
 
@@ -19,7 +21,6 @@ const OAPI_AUTH_URL = 'https://open-api.guesty.com/oauth2/token';
 const CASITA_ID = '673b92adc70ccf00135d0146';
 
 async function getBeApiToken() {
-  // BE-API — the credentials already powering live guest bookings.
   const res = await fetch(BE_AUTH_URL, {
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' },
@@ -35,7 +36,6 @@ async function getBeApiToken() {
 }
 
 async function getOpenApiToken() {
-  // Open API — separate OAuth Application, separate credentials.
   const res = await fetch(OAPI_AUTH_URL, {
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' },
@@ -56,7 +56,8 @@ export default async (req: Request) => {
 
   try {
     const body = await req.json();
-    const { confirmationToken, firstName, lastName, email, phone, checkIn, checkOut } = body;
+    const { stripePaymentMethodId, firstName, lastName, email, phone, checkIn, checkOut } = body;
+    if (!stripePaymentMethodId) throw new Error('Missing stripePaymentMethodId (expected a pm_... id)');
 
     // ── Step 1: BE-API auth ──────────────────────────────────────────
     const beToken = await getBeApiToken();
@@ -80,46 +81,65 @@ export default async (req: Request) => {
     const quoteId = quote._id;
     const ratePlanId = quote.rates?.ratePlans?.[0]?.ratePlan?._id;
 
-    // ── Step 3: Create reservation via INQUIRY (not instant-charge) ──
+    // ── Step 3: Create reservation via INQUIRY (holds dates, no charge) ─
+    // No ccToken passed here — payment is handled entirely through Open API below.
     const inquiryRes = await fetch(`${BE_API_BASE}/reservations/quotes/${quoteId}/inquiry`, {
       method: 'POST',
       headers: { Authorization: `Bearer ${beToken}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({
         ratePlanId,
-        ccToken: confirmationToken,
         guest: { firstName, lastName, email, phone },
       }),
     });
     const inquiry = await inquiryRes.json();
     if (!inquiryRes.ok) throw new Error(`Inquiry failed: ${JSON.stringify(inquiry)}`);
-    steps.inquiryReservation = inquiry; // check "status" here — reserved vs confirmed
+    steps.inquiryReservation = { id: inquiry._id, status: inquiry.status, guests: inquiry.guests };
 
     const reservationId = inquiry._id;
     const guestId = inquiry.guestId || inquiry.guests?.[0]?.id;
+    if (!guestId) throw new Error('Could not extract a guestId from the inquiry response.');
     steps.extractedGuestId = guestId;
-    if (!guestId) throw new Error('Could not extract a guestId from the inquiry response — check the "guests" array shape.');
 
     // ── Step 4: Open API auth ────────────────────────────────────────
     const oapiToken = await getOpenApiToken();
     steps.openApiAuth = 'OK';
 
-    // ── Step 5: Look up the guest's saved payment method ─────────────
-    const pmRes = await fetch(`${OAPI_BASE}/guests/${guestId}/payment-methods?reservationId=${reservationId}`, {
-      headers: { Authorization: `Bearer ${oapiToken}` },
+    // ── Step 5: Look up paymentProviderId for this listing's Stripe account ─
+    const providerRes = await fetch(
+      `${OAPI_BASE}/payment-providers/provider-by-listing?listingId=${CASITA_ID}`,
+      { headers: { Authorization: `Bearer ${oapiToken}` } }
+    );
+    const provider = await providerRes.json();
+    if (!providerRes.ok) throw new Error(`Payment provider lookup failed: ${JSON.stringify(provider)}`);
+    steps.paymentProvider = { paymentProviderId: provider.paymentProviderId, providerType: provider.providerType, accountName: provider.accountName };
+
+    const paymentProviderId = provider.paymentProviderId;
+    if (!paymentProviderId) throw new Error('No paymentProviderId returned — is a Stripe account connected to this listing in Guesty?');
+
+    // ── Step 6: Attach the real Stripe PaymentMethod (pm_...) to the guest ─
+    const attachRes = await fetch(`${OAPI_BASE}/guests/${guestId}/payment-methods`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${oapiToken}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        stripeCardToken: stripePaymentMethodId,
+        paymentProviderId,
+        reservationId,
+        reuse: true,
+      }),
     });
-    const paymentMethods = await pmRes.json();
-    if (!pmRes.ok) throw new Error(`Payment method lookup failed: ${JSON.stringify(paymentMethods)}`);
-    steps.paymentMethods = paymentMethods;
+    const attached = await attachRes.json();
+    steps.attachPaymentMethod = { ok: attachRes.ok, result: attached };
+    if (!attachRes.ok) throw new Error(`Attaching payment method failed: ${JSON.stringify(attached)}`);
 
-    const paymentMethodId = paymentMethods?.[0]?._id;
-    if (!paymentMethodId) throw new Error('No saved payment method found on guest — inquiry may not have stored the card.');
+    const guestyPaymentMethodId = attached._id;
+    if (!guestyPaymentMethodId) throw new Error('Payment method attached but no _id returned.');
 
-    // ── Step 6: Post an immediate small deposit ($1) ──────────────────
+    // ── Step 7: Post an immediate small deposit ($1) ──────────────────
     const depositRes = await fetch(`${OAPI_BASE}/reservations/${reservationId}/payments`, {
       method: 'POST',
       headers: { Authorization: `Bearer ${oapiToken}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        paymentMethod: { method: 'STRIPE', saveForFutureUse: true, id: paymentMethodId },
+        paymentMethod: { method: 'STRIPE', saveForFutureUse: true, id: guestyPaymentMethodId },
         amount: 1,
         note: 'TEST — immediate deposit',
       }),
@@ -127,13 +147,13 @@ export default async (req: Request) => {
     const deposit = await depositRes.json();
     steps.immediateDeposit = { ok: depositRes.ok, result: deposit };
 
-    // ── Step 7: Post a scheduled payment 5 minutes from now ───────────
+    // ── Step 8: Post a scheduled payment 5 minutes from now ───────────
     const soon = new Date(Date.now() + 5 * 60 * 1000).toISOString();
     const scheduledRes = await fetch(`${OAPI_BASE}/reservations/${reservationId}/payments`, {
       method: 'POST',
       headers: { Authorization: `Bearer ${oapiToken}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        paymentMethod: { method: 'STRIPE', saveForFutureUse: true, id: paymentMethodId },
+        paymentMethod: { method: 'STRIPE', saveForFutureUse: true, id: guestyPaymentMethodId },
         amount: 1,
         shouldBePaidAt: soon,
         note: 'TEST — scheduled second payment',
@@ -143,11 +163,9 @@ export default async (req: Request) => {
     steps.scheduledPayment = { ok: scheduledRes.ok, result: scheduled, scheduledFor: soon };
 
     steps.reservationIdForCleanup = reservationId;
-    steps.SUMMARY = 'If inquiryReservation.status was NOT "confirmed" and no charge appeared until Step 6, the inquiry+Open-API-payments pattern works. Cancel this test reservation manually in the Guesty dashboard.';
+    steps.SUMMARY = 'If attachPaymentMethod, immediateDeposit, and scheduledPayment all show ok:true, the full split-payment architecture works end to end. Cancel this test reservation manually in Guesty after checking.';
 
-    return new Response(JSON.stringify(steps, null, 2), {
-      headers: { 'Content-Type': 'application/json' },
-    });
+    return new Response(JSON.stringify(steps, null, 2), { headers: { 'Content-Type': 'application/json' } });
   } catch (err: any) {
     return new Response(JSON.stringify({ error: err.message, stepsCompleted: steps }, null, 2), {
       status: 500,
