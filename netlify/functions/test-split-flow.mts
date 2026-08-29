@@ -171,23 +171,30 @@ export default async (req: Request) => {
     const deposit = await depositRes.json();
     steps.immediateDeposit = { ok: depositRes.ok, result: deposit };
 
-    // ── Step 8: Post a scheduled payment 5 minutes from now ───────────
-    const soon = new Date(Date.now() + 5 * 60 * 1000).toISOString();
+    // ── Step 8: Post a scheduled payment for TOMORROW ─────────────────
+    // Guesty's docs specify shouldBePaidAt as a plain YYYY-MM-DD date, not
+    // a timestamp — and scheduling appears to work at day granularity.
+    // "5 minutes from now" shares today's date with the immediate charge,
+    // so Guesty can't tell them apart. Use tomorrow's date instead.
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    const scheduledDateStr = tomorrow.toISOString().split('T')[0]; // YYYY-MM-DD
+
     const scheduledRes = await fetch(`${OAPI_BASE}/reservations/${reservationId}/payments`, {
       method: 'POST',
       headers: { Authorization: `Bearer ${oapiToken}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({
         paymentMethod: { method: 'STRIPE', saveForFutureUse: true, id: guestyPaymentMethodId },
         amount: 1,
-        shouldBePaidAt: soon,
-        note: 'TEST — scheduled second payment',
+        shouldBePaidAt: scheduledDateStr,
+        note: 'TEST — scheduled second payment (tomorrow)',
       }),
     });
     const scheduled = await scheduledRes.json();
-    steps.scheduledPayment = { ok: scheduledRes.ok, result: scheduled, scheduledFor: soon };
+    steps.scheduledPayment = { ok: scheduledRes.ok, result: scheduled, scheduledFor: scheduledDateStr };
 
     steps.reservationIdForCleanup = reservationId;
-    steps.SUMMARY = 'If attachPaymentMethod, immediateDeposit, and scheduledPayment all show ok:true, the full split-payment architecture works end to end. Cancel this test reservation manually in Guesty after checking.';
+    steps.SUMMARY = 'Check the scheduledPayment result: it should show status "PENDING", not "SUCCEEDED". Come back tomorrow (after the scheduled date) and check Stripe/Guesty to confirm it fired on its own. Cancel this test reservation manually in Guesty when done.';
 
     return new Response(JSON.stringify(steps, null, 2), { headers: { 'Content-Type': 'application/json' } });
   } catch (err: any) {
