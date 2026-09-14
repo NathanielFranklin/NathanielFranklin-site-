@@ -123,39 +123,11 @@ export async function getQuote(propertySlug, checkIn, checkOut, guests = 2, coup
 }
 
 // ─── RESERVATION ────────────────────────────────────────────────────────────
-// Creates a reservation in Guesty. Guesty syncs this to Airbnb/VRBO
-// calendars automatically, preventing double-bookings.
-//
-// guestInfo: { firstName, lastName, email, phone }
-// quoteData: the raw quote object returned by getQuote()
-// paymentToken: Stripe PaymentMethod ID (from Stripe.js confirmCardPayment)
-
-export async function createReservation(propertySlug, checkIn, checkOut, guests, guestInfo, quoteData, paymentToken, ratePlanId) {
-  // Use quoteId from the quote response
-  const quoteId = quoteData.raw?._id;
-  if (!quoteId) throw new Error('No quote ID available — cannot create reservation');
-
-  // Guesty BE-API: POST /reservations/quotes/{quoteId}/instant-charge
-  // paymentToken is a Stripe ConfirmationToken ID (ctoken_...)
-const reservationRes = await apiPost(`/reservations/quotes/${quoteId}/instant-charge`, {
-  confirmationToken: paymentToken,
-  ratePlanId,
-  guest: {
-    firstName: guestInfo.firstName,
-    lastName:  guestInfo.lastName,
-    email:     guestInfo.email,
-    phone:     guestInfo.phone || '',
-  },
-});
-
-  return {
-    confirmationCode:  reservationRes.reservation?.confirmationCode ?? reservationRes.confirmationCode,
-    reservationId:     reservationRes.reservation?._id              ?? reservationRes._id,
-    status:            reservationRes.reservation?.status           ?? reservationRes.status,
-    paymentMethodId:   reservationRes.payment?.paymentMethodId      ?? null,
-    totalCharged:      reservationRes.payment?.amount               ?? null,
-  };
-}
+// Reservation creation now happens server-side in
+// netlify/functions/create-split-booking.mts — see handleBookStep below.
+// That function creates the Guesty reservation, attaches the card, approves
+// it, and charges it (splitting + scheduling the balance if the booking
+// qualifies). It is the sole source of truth for what gets charged.
 
 // ─── BOOKING WIDGET ─────────────────────────────────────────────────────────
 // Drop-in UI component. Call initBookingWidget(propertySlug) from any
@@ -997,9 +969,14 @@ function initGuestStep(modal, propertySlug) {
 function mountStripe(modal, propertySlug, pk) {
   const stripe = Stripe(pk);
 
-  // ── Split payment detection ──────────────────────────────────────────────
-  // Trigger: check-in is 30+ days from today
-  // First charge: 50% of total · Second charge: remaining 50% at 30 days before check-in
+  // ── Split payment estimate — DISPLAY ONLY ────────────────────────────────
+  // This no longer determines what gets charged. create-split-booking.mts
+  // recomputes isSplit/amounts itself from a fresh server-side quote and is
+  // the sole source of truth for the actual charge. This client estimate
+  // only sets the amount shown on the Stripe Payment Element while the guest
+  // is entering their card — if it's ever wrong, the guest sees a slightly
+  // off preview, not an incorrect charge.
+  // Trigger: check-in is 30+ days from today, 3+ nights
   const todayD    = new Date(); todayD.setHours(0,0,0,0);
   const checkInD  = new Date(modal._checkIn + 'T00:00:00');
   const daysOut   = Math.round((checkInD - todayD) / 86400000);
@@ -1022,7 +999,7 @@ function mountStripe(modal, propertySlug, pk) {
   modal._daysOut          = daysOut;
   // ────────────────────────────────────────────────────────────────────────
 
-  const elements = stripe.elements({ appearance: stripeAppearance(), mode: 'payment', amount: firstChargeCents, currency: 'usd', setup_future_usage: 'off_session', payment_method_types: ['card'] });
+  const elements = stripe.elements({ appearance: stripeAppearance(), mode: 'payment', amount: firstChargeCents, currency: 'usd', setup_future_usage: 'off_session', payment_method_types: ['card'], paymentMethodCreation: 'manual' });
   const payment  = elements.create('payment', { layout: 'tabs' });
 
   payment.mount('#nf-card-element');
@@ -1055,7 +1032,7 @@ async function handleBookStep(modal, propertySlug, stripe, elements) {
   modal.querySelector('#nf-btn-book').textContent = 'Processing…';
 
 try {
-  // Step 1: Submit elements first (required by Stripe before createConfirmationToken)
+  // Step 1: Submit elements first (required by Stripe before createPaymentMethod)
   const { error: submitError } = await elements.submit();
   if (submitError) {
     setError(errEl, submitError.message);
@@ -1064,54 +1041,56 @@ try {
     return;
   }
 
-  // Step 2: Now safe to create ConfirmationToken
-  const { confirmationToken, error } = await stripe.createConfirmationToken({
+  // Step 2: Create a real Stripe PaymentMethod (pm_...) — NOT a
+  // ConfirmationToken. Guesty's Open API "attach payment method" endpoint
+  // requires a pm_... id; a ctoken_... id will silently fail to attach.
+  const { paymentMethod, error } = await stripe.createPaymentMethod({
     elements,
     params: {
-      payment_method_data: {
-        billing_details: { name: first + ' ' + last, email },
-      },
+      billing_details: { name: first + ' ' + last, email },
     },
   });
 
     if (error) throw new Error(error.message);
 
-const confirmation = await createReservation(
-  propertySlug,
-  modal._checkIn,
-  modal._checkOut,
-  modal._guests,
-  { firstName: first, lastName: last, email, phone },
-  modal._quote,
-  confirmationToken.id,
-  modal._quote?.raw?.rates?.ratePlans?.[0]?.ratePlan?._id
-);
+    // Step 3: Hand off to create-split-booking — it fetches its own fresh
+    // quote, creates the reservation, attaches the card, approves it, and
+    // charges (splitting + scheduling the balance if the booking qualifies).
+    // The numbers it returns are authoritative — this is the only place
+    // isSplit/amounts/secondChargeDate get decided.
+    const bookRes = await fetch('/.netlify/functions/create-split-booking', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        propertySlug,
+        checkIn: modal._checkIn,
+        checkOut: modal._checkOut,
+        guestsCount: modal._guests,
+        coupon: modal._coupon || null,
+        stripePaymentMethodId: paymentMethod.id,
+        firstName: first,
+        lastName: last,
+        email,
+        phone,
+      }),
+    });
+    const confirmation = await bookRes.json();
 
-    // ── Store pending second charge if split payment ─────────────────────
-    if (modal._isSplit && confirmation.paymentMethodId) {
-      try {
-        await fetch('/.netlify/functions/store-pending-charge', {
-          method:  'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            reservationId:       confirmation.reservationId,
-            confirmationCode:    confirmation.confirmationCode,
-            guestEmail:          email,
-            guestName:           first + ' ' + last,
-            propertySlug,
-            checkIn:             modal._checkIn,
-            secondChargeAmount:  modal._totalCents - modal._firstChargeCents,
-            secondChargeDate:    modal._secondChargeDate,
-            guestyPaymentMethodId: confirmation.paymentMethodId,
-            status:              'pending',
-          }),
-        });
-      } catch (blobErr) {
-        // Non-fatal — log but don't block confirmation screen
-        console.error('Failed to store pending charge:', blobErr);
+    if (!bookRes.ok) {
+      if (confirmation.needsManualReview) {
+        // A charge succeeded but the booking didn't finish cleanly.
+        // The ops team has already been alerted server-side — tell the
+        // guest their payment went through and they'll hear from us,
+        // rather than showing a generic "please try again" that would
+        // invite a duplicate charge.
+        setError(errEl, "Your payment was received, but we need to finish setting up your reservation manually. We'll email you a confirmation shortly — no need to try again.");
+      } else {
+        setError(errEl, confirmation.error || 'Something went wrong. Please try again.');
       }
+      modal.querySelector('#nf-btn-book').disabled = false;
+      modal.querySelector('#nf-btn-book').textContent = 'Complete Reservation →';
+      return;
     }
-    // ────────────────────────────────────────────────────────────────────
 
     // ── Send branded booking confirmation email ──────────────────────────
     try {
@@ -1126,12 +1105,12 @@ const confirmation = await createReservation(
           checkIn:          modal._checkIn,
           checkOut:         modal._checkOut,
           nights:           modal._quote.nights,
-          total:            modal._quote.total,
+          total:            confirmation.totalAmount,
           currency:         modal._quote.currency,
-          isSplit:          modal._isSplit || false,
-          firstChargeAmt:   modal._isSplit ? modal._firstChargeCents / 100 : modal._quote.total,
-          secondChargeAmt:  modal._isSplit ? (modal._totalCents - modal._firstChargeCents) / 100 : null,
-          secondChargeDate: modal._isSplit ? modal._secondChargeDate : null,
+          isSplit:          confirmation.isSplit,
+          firstChargeAmt:   confirmation.firstChargeAmount,
+          secondChargeAmt:  confirmation.secondChargeAmount,
+          secondChargeDate: confirmation.secondChargeDate,
         }),
       });
     } catch (emailErr) {
@@ -1140,13 +1119,14 @@ const confirmation = await createReservation(
     }
     // ────────────────────────────────────────────────────────────────────
 
-    // Update confirmation screen
+    // Update confirmation screen — using the SERVER's numbers, not the
+    // client-side estimate computed at mount time.
     modal.querySelector('#nf-confirm-code').textContent = confirmation.confirmationCode;
-    if (modal._isSplit) {
-      const secondFormatted = new Date(modal._secondChargeDate + 'T00:00:00')
+    if (confirmation.isSplit) {
+      const secondFormatted = new Date(confirmation.secondChargeDate + 'T00:00:00')
         .toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
-      const secondAmt = formatCurrency((modal._totalCents - modal._firstChargeCents) / 100, modal._quote.currency);
-      const firstAmt  = formatCurrency(modal._firstChargeCents / 100, modal._quote.currency);
+      const secondAmt = formatCurrency(confirmation.secondChargeAmount, modal._quote.currency);
+      const firstAmt  = formatCurrency(confirmation.firstChargeAmount, modal._quote.currency);
       const splitNote = modal.querySelector('#nf-confirm-split-note');
       if (splitNote) {
         splitNote.style.display = 'block';

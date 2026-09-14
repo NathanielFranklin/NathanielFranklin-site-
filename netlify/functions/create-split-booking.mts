@@ -124,7 +124,69 @@ async function withRetry<T>(fn: () => Promise<T>, attempts = 4, baseDelayMs = 12
   throw lastErr;
 }
 
+// If anything fails partway through, release the reservation instead of
+// leaving it sitting on the calendar forever (inquiry reservations have
+// no automatic expiration — reservedUntil: -1, confirmed via live test).
+// /decline only works on 'reserved' status; a reservation already moved to
+// 'confirmed' via /approve needs the general cancel endpoint instead.
+//
+// CRITICAL: only call this when no payment has succeeded yet. Canceling a
+// reservation the guest was already charged for would release the dates
+// while keeping their money — worse than leaving it alone. See sendOpsAlert
+// below for the path once money has actually moved.
+async function releaseReservation(reservationId: string, wasApproved: boolean, oapiToken: string) {
+  try {
+    if (wasApproved) {
+      await fetch(`${OAPI_BASE}/reservations/${reservationId}`, {
+        method: 'PUT',
+        headers: { Authorization: `Bearer ${oapiToken}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status: 'canceled' }),
+      });
+    } else {
+      await fetch(`${OAPI_BASE}/reservations/${reservationId}/decline`, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${oapiToken}` },
+      });
+    }
+    return true;
+  } catch {
+    return false; // best-effort — never let cleanup failure mask the original error
+  }
+}
+
+// A guest has been charged but the booking flow didn't finish cleanly.
+// This needs a human, now — not a queued task. Plain internal alert via
+// the SendGrid account already in use elsewhere on the site.
+async function sendOpsAlert(subject: string, details: Record<string, unknown>) {
+  const to = process.env.STAYS_NOTIFY_EMAIL; // stays@ — hospitality alerts, separate from art's ORDER_NOTIFY_EMAIL
+  const from = process.env.SENDGRID_FROM_EMAIL;
+  const apiKey = process.env.SENDGRID_API_KEY;
+  if (!to || !from || !apiKey) return false; // can't send — caller still returns needsManualReview in its response
+
+  try {
+    const res = await fetch('https://api.sendgrid.com/v3/mail/send', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        personalizations: [{ to: [{ email: to }] }],
+        from: { email: from },
+        subject,
+        content: [{ type: 'text/plain', value: Object.entries(details).map(([k, v]) => `${k}: ${v}`).join('\n') }],
+      }),
+    });
+    return res.ok;
+  } catch {
+    return false;
+  }
+}
+
 export default async (req: Request) => {
+  let reservationId: string | null = null;
+  let approved = false;
+  let paymentTaken = false;
+  let oapiTokenForCleanup: string | null = null;
+  let guestEmailForAlert: string | null = null;
+
   try {
     const body = await req.json();
     const {
@@ -132,6 +194,9 @@ export default async (req: Request) => {
       checkIn,        // YYYY-MM-DD
       checkOut,       // YYYY-MM-DD
       guestsCount,
+      coupon,         // optional — must be reapplied here since this function
+                       // fetches its own fresh quote, independent of whatever
+                       // the browser displayed
       stripePaymentMethodId, // pm_... from stripe.createPaymentMethod() on the front end
       firstName, lastName, email, phone,
     } = body;
@@ -147,7 +212,10 @@ export default async (req: Request) => {
     const quoteRes = await fetch(`${BE_API_BASE}/reservations/quotes`, {
       method: 'POST',
       headers: { Authorization: `Bearer ${beToken}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ listingId, checkInDateLocalized: checkIn, checkOutDateLocalized: checkOut, guestsCount }),
+      body: JSON.stringify({
+        listingId, checkInDateLocalized: checkIn, checkOutDateLocalized: checkOut, guestsCount,
+        ...(coupon ? { coupons: coupon } : {}),
+      }),
     });
     const quote = await quoteRes.json();
     if (!quoteRes.ok) throw new Error(`Quote failed: ${JSON.stringify(quote)}`);
@@ -173,12 +241,14 @@ export default async (req: Request) => {
     const inquiry = await inquiryRes.json();
     if (!inquiryRes.ok) throw new Error(`Inquiry failed: ${JSON.stringify(inquiry)}`);
 
-    const reservationId = inquiry._id;
+    reservationId = inquiry._id; // tracked from here on for cleanup-on-failure
+    guestEmailForAlert = email;
     const guestId = inquiry.guestId || inquiry.guests?.[0]?.id;
     if (!guestId) throw new Error('No guestId on inquiry response.');
 
     // ── 2–4. Open API: payment provider, attach card, approve ──────────
     const oapiToken = await getOpenApiToken();
+    oapiTokenForCleanup = oapiToken;
     const paymentProviderId = await getPaymentProviderId(listingId, oapiToken);
 
     const attached = await withRetry(async () => {
@@ -198,6 +268,7 @@ export default async (req: Request) => {
       headers: { Authorization: `Bearer ${oapiToken}` },
     });
     if (!approveRes.ok) throw new Error(`Reservation approval failed: ${JSON.stringify(await approveRes.json())}`);
+    approved = true; // from this point, cleanup must use cancel, not decline
 
     // ── 5–6. Determine split, post payment(s) ───────────────────────────
     const checkInDate = new Date(checkIn + 'T00:00:00');
@@ -222,6 +293,7 @@ export default async (req: Request) => {
     });
     const firstPayment = await firstPaymentRes.json();
     if (!firstPaymentRes.ok) throw new Error(`First payment failed: ${JSON.stringify(firstPayment)}`);
+    paymentTaken = true; // from here on, cleanup must NOT cancel — see releaseReservation note
 
     let secondChargeDate: string | null = null;
     let secondPayment: unknown = null;
@@ -262,7 +334,28 @@ export default async (req: Request) => {
     }), { headers: { 'Content-Type': 'application/json' } });
 
   } catch (err: any) {
-    return new Response(JSON.stringify({ error: err.message }), {
+    let cleanedUp: boolean | 'not-attempted' = 'not-attempted';
+    let alertSent = false;
+
+    if (paymentTaken) {
+      // Money already moved — do NOT cancel. Alert a human immediately instead.
+      alertSent = await sendOpsAlert('URGENT — booking payment taken but flow failed', {
+        reservationId,
+        guestEmail: guestEmailForAlert,
+        error: err.message,
+        action: 'Guest was charged but the booking did not complete cleanly. Check Guesty and Stripe for this reservation and follow up with the guest directly.',
+      });
+    } else if (reservationId && oapiTokenForCleanup) {
+      cleanedUp = await releaseReservation(reservationId, approved, oapiTokenForCleanup);
+    }
+
+    return new Response(JSON.stringify({
+      error: err.message,
+      reservationId,
+      reservationReleased: cleanedUp === true,
+      needsManualReview: paymentTaken,
+      opsAlertSent: alertSent,
+    }), {
       status: 500,
       headers: { 'Content-Type': 'application/json' },
     });
