@@ -40,6 +40,8 @@
   <label>Guests</label>
   <input id="guestsCount" type="number" value="2">
 
+  <label><input id="testMode" type="checkbox" checked style="display:inline-block;width:auto;margin-right:6px;"> Test mode — charge $1.00 + $1.00 instead of real stay price</label>
+
   <label>Card</label>
   <div id="card-element"></div>
   <button id="submit">Run Test Booking</button>
@@ -80,6 +82,7 @@
             checkIn: document.getElementById('checkIn').value,
             checkOut: document.getElementById('checkOut').value,
             guestsCount: parseInt(document.getElementById('guestsCount').value, 10),
+            testMode: document.getElementById('testMode').checked,
             stripePaymentMethodId: paymentMethod.id,
             firstName: document.getElementById('firstName').value,
             lastName: document.getElementById('lastName').value,

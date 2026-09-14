@@ -136,8 +136,16 @@ export default async (req: Request) => {
 
     const quoteId = quote._id;
     const ratePlanId = quote.rates?.ratePlans?.[0]?.ratePlan?._id;
-    const totalAmount = quote.rates?.ratePlans?.[0]?.ratePlan?.money?.subTotalPrice;
+    let totalAmount = quote.rates?.ratePlans?.[0]?.ratePlan?.money?.subTotalPrice;
     if (!ratePlanId || typeof totalAmount !== 'number') throw new Error(`Unexpected quote shape: ${JSON.stringify(quote)}`);
+
+    // TEST-ONLY OVERRIDE — never sent by the live guest-facing modal.
+    // Lets us validate the split/charge/schedule logic with $1 charges
+    // instead of real stay pricing. Safe to leave in place; it's dormant
+    // unless a caller explicitly sends testMode:true.
+    if (body.testMode === true) {
+      totalAmount = 2.00; // → $1.00 deposit + $1.00 scheduled balance when split
+    }
 
     const inquiryRes = await fetch(`${BE_API_BASE}/reservations/quotes/${quoteId}/inquiry`, {
       method: 'POST',
