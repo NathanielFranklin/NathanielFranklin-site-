@@ -97,6 +97,36 @@ export default async (req: Request, _ctx: Context) => {
        </div>`
     : '';
 
+  // Plain-text alternative — sending HTML-only is a common spam signal,
+  // particularly for Apple Mail/iCloud. This mirrors the HTML content.
+  const paymentText = isSplit
+    ? `Charged today (50% deposit): ${money(firstChargeAmt)}\nBalance due ${fmt(secondChargeDate)}: ${money(secondChargeAmt)} (charged automatically, no action needed)`
+    : `Total charged: ${money(total)}`;
+
+  const text = `You're confirmed.
+
+Hi ${guestName},
+
+Your reservation at ${propertyName} is confirmed. We look forward to welcoming you to ${propertyLocation}.
+
+Confirmation code: ${confirmationCode}
+
+Property: ${propertyName}
+Check-in: ${checkInFmt}
+Check-out: ${checkOutFmt}
+Nights: ${nights}
+
+${paymentText}
+
+Check-in instructions and door codes will be sent closer to your arrival.
+Questions? Reply to this email or reach us at stays@nathanielfranklin.com.
+
+See you soon.
+— Nathaniel
+
+© 2026 Nathaniel Franklin · Northeastern New Mexico
+https://nathanielfranklin.com`;
+
   const html = `
 <!DOCTYPE html>
 <html lang="en">
@@ -229,7 +259,10 @@ export default async (req: Request, _ctx: Context) => {
           name:  'Nathaniel Franklin · Stay in the West',
         },
         subject: `You're confirmed — ${propertyName} · ${confirmationCode}`,
-        content: [{ type: 'text/html', value: html }],
+        content: [
+          { type: 'text/plain', value: text },
+          { type: 'text/html', value: html },
+        ],
       }),
     });
 
