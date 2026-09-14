@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>TEST — create-split-booking (production function)</title>
+<style>
+  body { font-family: monospace; max-width: 640px; margin: 40px auto; background: #1C1714; color: #F2EDE4; padding: 0 20px; }
+  input, select { display: block; width: 100%; margin: 6px 0 14px; padding: 8px; background: #2a231e; border: 1px solid #444; color: #fff; }
+  #card-element { padding: 10px; border: 1px solid #444; background: #2a231e; margin-bottom: 14px; }
+  button { padding: 10px 20px; background: #8B3A1A; color: #fff; border: none; cursor: pointer; }
+  pre { white-space: pre-wrap; background: #000; padding: 14px; margin-top: 20px; font-size: 12px; }
+  h2 { color: #C4724A; }
+  label { font-size: 12px; color: #A89880; }
+</style>
+</head>
+<body>
+  <h2>TEST — create-split-booking.mts (production function)</h2>
+  <p>Not linked from any live page. Delete after testing. Calls the real production endpoint with real (small) charges.</p>
+
+  <label>Property</label>
+  <select id="propertySlug">
+    <option value="casita">Casita</option>
+    <option value="gallery-house">Gallery House</option>
+    <option value="carriage-house">Carriage House</option>
+    <option value="bunkhouse">Bunkhouse</option>
+  </select>
+
+  <label>First / Last name</label>
+  <input id="firstName" value="Nathaniel">
+  <input id="lastName" value="Franklin">
+
+  <label>Email / Phone (required by Guesty)</label>
+  <input id="email" placeholder="you@example.com">
+  <input id="phone" placeholder="+1...">
+
+  <label>Check-in / Check-out</label>
+  <input id="checkIn" type="date" value="2026-11-01">
+  <input id="checkOut" type="date" value="2026-11-10">
+
+  <label>Guests</label>
+  <input id="guestsCount" type="number" value="2">
+
+  <label>Card</label>
+  <div id="card-element"></div>
+  <button id="submit">Run Test Booking</button>
+
+  <pre id="output">Results will appear here…</pre>
+
+  <script src="https://js.stripe.com/v3/"></script>
+  <script>
+    const stripe = Stripe('pk_live_51QNJjTLWkIrYPcBlR0Jq16lRdBiSRn3TjcCpIBLopzuVTpTdKatbhLxOi1C9ms9hkG5Qy6FMxrmW6UqJEuZGiKDj00U6OCkndt');
+    const elements = stripe.elements({ mode: 'payment', amount: 100, currency: 'usd', setup_future_usage: 'off_session', payment_method_types: ['card'], paymentMethodCreation: 'manual' });
+    const payment = elements.create('payment', { layout: 'tabs' });
+    payment.mount('#card-element');
+
+    document.getElementById('submit').addEventListener('click', async () => {
+      const out = document.getElementById('output');
+      out.textContent = 'Running…';
+
+      try {
+        const { error: submitError } = await elements.submit();
+        if (submitError) { out.textContent = 'Stripe error: ' + submitError.message; return; }
+
+        const { paymentMethod, error } = await stripe.createPaymentMethod({
+          elements,
+          params: {
+            billing_details: {
+              name: document.getElementById('firstName').value + ' ' + document.getElementById('lastName').value,
+              email: document.getElementById('email').value,
+            },
+          },
+        });
+        if (error) { out.textContent = 'Stripe error: ' + error.message; return; }
+
+        const res = await fetch('/.netlify/functions/create-split-booking', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            propertySlug: document.getElementById('propertySlug').value,
+            checkIn: document.getElementById('checkIn').value,
+            checkOut: document.getElementById('checkOut').value,
+            guestsCount: parseInt(document.getElementById('guestsCount').value, 10),
+            stripePaymentMethodId: paymentMethod.id,
+            firstName: document.getElementById('firstName').value,
+            lastName: document.getElementById('lastName').value,
+            email: document.getElementById('email').value,
+            phone: document.getElementById('phone').value,
+          }),
+        });
+        const data = await res.json();
+        out.textContent = JSON.stringify(data, null, 2);
+      } catch (err) {
+        out.textContent = 'Error: ' + err.message;
+      }
+    });
+  </script>
+</body>
+</html>

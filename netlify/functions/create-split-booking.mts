@@ -1,0 +1,245 @@
+// netlify/functions/create-split-booking.mts
+//
+// PRODUCTION — replaces instant-charge for the booking flow.
+//
+// Validated sequence (proven via test-split-flow.mts, Aug 27–29 2026):
+//   1. BE-API:    create an "inquiry" reservation — holds the dates, no charge fires
+//   2. Open API:  look up the listing's connected Stripe paymentProviderId
+//   3. Open API:  attach a real Stripe PaymentMethod (pm_...) to the guest
+//   4. Open API:  approve the reservation (reserved → confirmed) — REQUIRED,
+//                 scheduled payments do not hold correctly against a
+//                 "reserved"-status reservation (confirmed via live test)
+//   5. Open API:  post the first payment (full amount, or 50% if split)
+//   6. Open API:  if split, post the second payment with shouldBePaidAt as a
+//                 YYYY-MM-DD date (NOT a timestamp — Guesty schedules at day
+//                 granularity; a same-day timestamp is treated as "now")
+//
+// CURRENT BUSINESS RULE (unchanged from live site — do not edit here without
+// updating this comment; the 14-day balance-offset change is a separate,
+// deliberately deferred pass):
+//   Split trigger:      nights >= 3 AND daysUntilCheckIn >= 30
+//   Second charge date: checkIn minus 30 days
+//
+// NOT YET WIRED IN:
+//   - Confirmation email — reuse the existing SendGrid template/sender used
+//     elsewhere on the site rather than duplicating it here. Left as a single
+//     clearly-marked TODO below; do not invent a new email design.
+//   - Front-end call site (guesty-booking.js still calls instant-charge) —
+//     that's the next stage, done separately once this function is verified
+//     in isolation the same way the test script was.
+
+import type { Config } from '@netlify/functions';
+import { getStore } from '@netlify/blobs';
+
+const BE_API_BASE = 'https://booking.guesty.com/api';
+const BE_AUTH_URL = 'https://booking.guesty.com/oauth2/token';
+const OAPI_BASE = 'https://open-api.guesty.com/v1';
+const OAPI_AUTH_URL = 'https://open-api.guesty.com/oauth2/token';
+
+const PROPERTIES: Record<string, string> = {
+  'gallery-house': '673b92cd084d66001239b814',
+  'carriage-house': '673b92b8aec484008278efff',
+  'casita': '673b92adc70ccf00135d0146',
+  'bunkhouse': '673b92c36c25ee001148e649',
+};
+
+// ── Token caching (Netlify Blobs) — separate store from the existing
+// BE-API proxy's "guesty-cache", so this cannot collide with or disturb it. ──
+const tokenStore = getStore('guesty-open-api-tokens');
+
+async function getCachedToken(key: string, fetcher: () => Promise<{ token: string; expiresIn: number }>) {
+  const cached = await tokenStore.get(key, { type: 'json' }) as { token: string; expiresAt: number } | null;
+  if (cached && cached.expiresAt > Date.now()) return cached.token;
+
+  const fresh = await fetcher();
+  await tokenStore.setJSON(key, { token: fresh.token, expiresAt: Date.now() + fresh.expiresIn * 1000 - 60_000 });
+  return fresh.token;
+}
+
+async function getBeApiToken() {
+  return getCachedToken('be-api', async () => {
+    const res = await fetch(BE_AUTH_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' },
+      body: new URLSearchParams({
+        grant_type: 'client_credentials',
+        client_id: process.env.GUESTY_CLIENT_ID || '',
+        client_secret: process.env.GUESTY_CLIENT_SECRET || '',
+      }),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(`BE-API auth failed: ${JSON.stringify(data)}`);
+    return { token: data.access_token, expiresIn: data.expires_in || 82800 };
+  });
+}
+
+async function getOpenApiToken() {
+  return getCachedToken('open-api', async () => {
+    const res = await fetch(OAPI_AUTH_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' },
+      body: new URLSearchParams({
+        grant_type: 'client_credentials',
+        scope: 'open-api',
+        client_id: process.env.GUESTY_OAPI_CLIENT_ID || '',
+        client_secret: process.env.GUESTY_OAPI_CLIENT_SECRET || '',
+      }),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(`Open API auth failed: ${JSON.stringify(data)}`);
+    return { token: data.access_token, expiresIn: data.expires_in || 82800 };
+  });
+}
+
+// paymentProviderId rarely changes — cache it per listing to save an Open API call per booking.
+async function getPaymentProviderId(listingId: string, oapiToken: string) {
+  const cacheKey = `payment-provider:${listingId}`;
+  const cached = await tokenStore.get(cacheKey, { type: 'text' });
+  if (cached) return cached;
+
+  const res = await fetch(`${OAPI_BASE}/payment-providers/provider-by-listing?listingId=${listingId}`, {
+    headers: { Authorization: `Bearer ${oapiToken}` },
+  });
+  const data = await res.json();
+  if (!res.ok || !data.paymentProviderId) throw new Error(`Payment provider lookup failed: ${JSON.stringify(data)}`);
+  await tokenStore.set(cacheKey, data.paymentProviderId);
+  return data.paymentProviderId as string;
+}
+
+export default async (req: Request) => {
+  try {
+    const body = await req.json();
+    const {
+      propertySlug,
+      checkIn,        // YYYY-MM-DD
+      checkOut,       // YYYY-MM-DD
+      guestsCount,
+      stripePaymentMethodId, // pm_... from stripe.createPaymentMethod() on the front end
+      firstName, lastName, email, phone,
+    } = body;
+
+    const listingId = PROPERTIES[propertySlug];
+    if (!listingId) throw new Error(`Unknown propertySlug: ${propertySlug}`);
+    if (!stripePaymentMethodId) throw new Error('Missing stripePaymentMethodId');
+    if (!email || !phone) throw new Error('guest.email and guest.phone are required by Guesty');
+
+    // ── 1. BE-API: quote + inquiry reservation ─────────────────────────
+    const beToken = await getBeApiToken();
+
+    const quoteRes = await fetch(`${BE_API_BASE}/reservations/quotes`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${beToken}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ listingId, checkInDateLocalized: checkIn, checkOutDateLocalized: checkOut, guestsCount }),
+    });
+    const quote = await quoteRes.json();
+    if (!quoteRes.ok) throw new Error(`Quote failed: ${JSON.stringify(quote)}`);
+
+    const quoteId = quote._id;
+    const ratePlanId = quote.rates?.ratePlans?.[0]?.ratePlan?._id;
+    const totalAmount = quote.rates?.ratePlans?.[0]?.ratePlan?.money?.subTotalPrice;
+    if (!ratePlanId || typeof totalAmount !== 'number') throw new Error(`Unexpected quote shape: ${JSON.stringify(quote)}`);
+
+    const inquiryRes = await fetch(`${BE_API_BASE}/reservations/quotes/${quoteId}/inquiry`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${beToken}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ratePlanId, guest: { firstName, lastName, email, phone } }),
+    });
+    const inquiry = await inquiryRes.json();
+    if (!inquiryRes.ok) throw new Error(`Inquiry failed: ${JSON.stringify(inquiry)}`);
+
+    const reservationId = inquiry._id;
+    const guestId = inquiry.guestId || inquiry.guests?.[0]?.id;
+    if (!guestId) throw new Error('No guestId on inquiry response.');
+
+    // ── 2–4. Open API: payment provider, attach card, approve ──────────
+    const oapiToken = await getOpenApiToken();
+    const paymentProviderId = await getPaymentProviderId(listingId, oapiToken);
+
+    const attachRes = await fetch(`${OAPI_BASE}/guests/${guestId}/payment-methods`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${oapiToken}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ stripeCardToken: stripePaymentMethodId, paymentProviderId, reservationId, reuse: true }),
+    });
+    const attached = await attachRes.json();
+    if (!attachRes.ok || !attached._id) throw new Error(`Attaching payment method failed: ${JSON.stringify(attached)}`);
+    const guestyPaymentMethodId = attached._id;
+
+    const approveRes = await fetch(`${OAPI_BASE}/reservations/${reservationId}/approve`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${oapiToken}` },
+    });
+    if (!approveRes.ok) throw new Error(`Reservation approval failed: ${JSON.stringify(await approveRes.json())}`);
+
+    // ── 5–6. Determine split, post payment(s) ───────────────────────────
+    const checkInDate = new Date(checkIn + 'T00:00:00');
+    const checkOutDate = new Date(checkOut + 'T00:00:00');
+    const nights = Math.round((checkOutDate.getTime() - checkInDate.getTime()) / 86_400_000);
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    const daysOut = Math.round((checkInDate.getTime() - today.getTime()) / 86_400_000);
+    const isSplit = nights >= 3 && daysOut >= 30; // LOCKED policy — see header comment
+
+    const totalCents = Math.round(totalAmount * 100);
+    const firstChargeCents = isSplit ? Math.round(totalCents * 0.5) : totalCents;
+    const firstChargeAmount = firstChargeCents / 100;
+
+    const firstPaymentRes = await fetch(`${OAPI_BASE}/reservations/${reservationId}/payments`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${oapiToken}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        paymentMethod: { method: 'STRIPE', saveForFutureUse: true, id: guestyPaymentMethodId },
+        amount: firstChargeAmount,
+        note: isSplit ? '50% deposit at booking' : 'Full payment at booking',
+      }),
+    });
+    const firstPayment = await firstPaymentRes.json();
+    if (!firstPaymentRes.ok) throw new Error(`First payment failed: ${JSON.stringify(firstPayment)}`);
+
+    let secondChargeDate: string | null = null;
+    let secondPayment: unknown = null;
+
+    if (isSplit) {
+      const secondDate = new Date(checkInDate);
+      secondDate.setDate(secondDate.getDate() - 30); // LOCKED — 14-day change is a separate pass
+      secondChargeDate = secondDate.toISOString().split('T')[0]; // YYYY-MM-DD — required format
+
+      const secondChargeCents = totalCents - firstChargeCents;
+      const secondPaymentRes = await fetch(`${OAPI_BASE}/reservations/${reservationId}/payments`, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${oapiToken}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          paymentMethod: { method: 'STRIPE', saveForFutureUse: true, id: guestyPaymentMethodId },
+          amount: secondChargeCents / 100,
+          shouldBePaidAt: secondChargeDate,
+          note: '50% balance — auto-scheduled',
+        }),
+      });
+      secondPayment = await secondPaymentRes.json();
+      if (!secondPaymentRes.ok) throw new Error(`Scheduled second payment failed: ${JSON.stringify(secondPayment)}`);
+    }
+
+    // TODO (next pass, not this one): send confirmation email via the
+    // existing SendGrid sender/template used elsewhere on the site —
+    // do not build a new email design here.
+
+    return new Response(JSON.stringify({
+      reservationId,
+      confirmationCode: inquiry.confirmationCode,
+      isSplit,
+      totalAmount,
+      firstChargeAmount,
+      secondChargeAmount: isSplit ? (totalCents - firstChargeCents) / 100 : null,
+      secondChargeDate,
+      firstPaymentStatus: firstPayment?.money?.payments?.slice(-1)?.[0]?.status,
+    }), { headers: { 'Content-Type': 'application/json' } });
+
+  } catch (err: any) {
+    return new Response(JSON.stringify({ error: err.message }), {
+      status: 500,
+      headers: { 'Content-Type': 'application/json' },
+    });
+  }
+};
+
+export const config: Config = {
+  path: '/.netlify/functions/create-split-booking',
+};
