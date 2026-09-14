@@ -106,6 +106,24 @@ async function getPaymentProviderId(listingId: string, oapiToken: string) {
   return data.paymentProviderId as string;
 }
 
+// Guesty's own docs warn that acting on a reservation via Open API
+// immediately after creating it via BE-API can race ahead of replication —
+// "Reservation not found" shortly after creation. Retry with backoff.
+async function withRetry<T>(fn: () => Promise<T>, attempts = 4, baseDelayMs = 1200): Promise<T> {
+  let lastErr: unknown;
+  for (let i = 0; i < attempts; i++) {
+    try {
+      return await fn();
+    } catch (err: any) {
+      lastErr = err;
+      const notFound = /reservation not found/i.test(err?.message || '');
+      if (!notFound || i === attempts - 1) throw err;
+      await new Promise((r) => setTimeout(r, baseDelayMs * Math.pow(2, i)));
+    }
+  }
+  throw lastErr;
+}
+
 export default async (req: Request) => {
   try {
     const body = await req.json();
@@ -163,13 +181,16 @@ export default async (req: Request) => {
     const oapiToken = await getOpenApiToken();
     const paymentProviderId = await getPaymentProviderId(listingId, oapiToken);
 
-    const attachRes = await fetch(`${OAPI_BASE}/guests/${guestId}/payment-methods`, {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${oapiToken}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ stripeCardToken: stripePaymentMethodId, paymentProviderId, reservationId, reuse: true }),
+    const attached = await withRetry(async () => {
+      const attachRes = await fetch(`${OAPI_BASE}/guests/${guestId}/payment-methods`, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${oapiToken}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ stripeCardToken: stripePaymentMethodId, paymentProviderId, reservationId, reuse: true }),
+      });
+      const data = await attachRes.json();
+      if (!attachRes.ok || !data._id) throw new Error(`Attaching payment method failed: ${JSON.stringify(data)}`);
+      return data;
     });
-    const attached = await attachRes.json();
-    if (!attachRes.ok || !attached._id) throw new Error(`Attaching payment method failed: ${JSON.stringify(attached)}`);
     const guestyPaymentMethodId = attached._id;
 
     const approveRes = await fetch(`${OAPI_BASE}/reservations/${reservationId}/approve`, {
