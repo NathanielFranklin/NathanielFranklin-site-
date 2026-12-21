@@ -1,3 +1,6 @@
+/stays        https://book.nathanielfranklin.com  301!
+/stays.html   https://book.nathanielfranklin.com  301!
+/stays/*      https://book.nathanielfranklin.com  301!
 /inquire    /inquire.html    200!
 /prints     /prints.html     200!
 /prints-framed  /prints-framed.html  200!
